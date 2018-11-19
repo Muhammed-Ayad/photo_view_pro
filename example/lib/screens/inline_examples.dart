@@ -23,13 +23,15 @@ class InlineExamples extends StatelessWidget {
                   style: const TextStyle(fontSize: 18.0),
                 ),
               ),
-              ClipRect(
-                child: Container(
-                  margin: const EdgeInsets.symmetric(vertical: 20.0),
-                  height: 300.0,
-                  child: const PhotoView(
+              Container(
+                margin: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+                height: 200.0,
+                child: ClipRect(
+                  child: PhotoView(
                     imageProvider: const AssetImage("assets/large-image.jpg"),
-                    maxScale: PhotoViewComputedScale.covered,
+                    maxScale: PhotoViewComputedScale.covered * 2.0,
+                    minScale: PhotoViewComputedScale.contained * 0.8,
+                    initialScale: PhotoViewComputedScale.covered,
                   ),
                 ),
               )
