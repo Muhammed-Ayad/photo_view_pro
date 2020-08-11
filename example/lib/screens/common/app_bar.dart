@@ -48,3 +48,38 @@ class ExampleAppBar extends StatelessWidget {
             )));
   }
 }
+
+class ExampleAppBarLayout extends StatelessWidget {
+  const ExampleAppBarLayout({
+    Key key,
+    @required this.title,
+    this.showGoBack,
+    this.child,
+  }) : super(key: key);
+
+  final String title;
+  final bool showGoBack;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+      body: Container(
+        height: MediaQuery.of(context).size.height,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            ExampleAppBar(
+              title: title,
+              showGoBack: showGoBack,
+            ),
+            Expanded(
+              child: child,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
