@@ -287,12 +287,21 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
     }
   }
 
+  /// The fractional page, or null before the PageView has been laid out
+  /// (reading [PageController.page] earlier throws or returns null depending
+  /// on the Flutter version).
+  double? get _currentPage {
+    if (!_controller.hasClients || !_controller.position.hasContentDimensions) {
+      return null;
+    }
+    return _controller.page;
+  }
+
   int get actualPage {
     if (!_controller.hasClients) {
       return 0;
     }
-    // `page` is null until the first layout of the PageView.
-    return _controller.page?.floor() ?? _controller.initialPage;
+    return _currentPage?.floor() ?? _controller.initialPage;
   }
 
   int get itemCount {
@@ -403,11 +412,11 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
       animation: _controller,
       child: ClipRect(child: photoView),
       builder: (context, child) {
-        if (widget.pageGap == 0.0 || !_controller.hasClients) {
+        if (widget.pageGap == 0.0 || _currentPage == null) {
           return child!;
         }
 
-        final page = _controller.page ?? actualPage.toDouble();
+        final page = _currentPage ?? actualPage.toDouble();
         final pageDelta = page - page.roundToDouble();
         if (pageDelta.abs() < 0.001) {
           return child!;

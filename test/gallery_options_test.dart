@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:photo_view_pro/photo_view_pro.dart';
 
-Widget _gallery({double gap = 0, LoadingBuilder? loading}) => Directionality(
+Widget _gallery({double gap = 0}) => Directionality(
       textDirection: TextDirection.ltr,
       child: Align(
         alignment: Alignment.topLeft,
