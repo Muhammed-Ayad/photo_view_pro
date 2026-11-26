@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+import 'dart:ui' show Size;
+
 /// A class that work as a enum. It overloads the operator `*` saving the double as a multiplier.
 ///
 /// ```
@@ -16,6 +19,43 @@ class PhotoViewComputedScale {
   static const contained = const PhotoViewComputedScale._internal('contained');
   static const covered = const PhotoViewComputedScale._internal('covered');
 
+  /// The scale at which the child's width exactly fills the viewport width
+  /// (the height may overflow or leave bars). Useful for long vertical
+  /// images, which should fill the screen width and scroll vertically.
+  static const fitWidth = const PhotoViewComputedScale._internal('fitWidth');
+
+  /// The scale at which the child's height exactly fills the viewport height.
+  static const fitHeight = const PhotoViewComputedScale._internal('fitHeight');
+
+  /// The child at its natural size (scale 1.0).
+  static const original = const PhotoViewComputedScale._internal('original');
+
+  /// The pixel scale for the given viewport and child sizes, including the
+  /// multiplier. Handy for sliders or UI that needs the concrete number
+  /// (see issues #550 and #533).
+  double resolve(Size viewport, Size child) {
+    final double base;
+    switch (_value) {
+      case 'contained':
+        base = math.min(
+            viewport.width / child.width, viewport.height / child.height);
+        break;
+      case 'covered':
+        base = math.max(
+            viewport.width / child.width, viewport.height / child.height);
+        break;
+      case 'fitWidth':
+        base = viewport.width / child.width;
+        break;
+      case 'fitHeight':
+        base = viewport.height / child.height;
+        break;
+      default:
+        base = 1.0;
+    }
+    return base * multiplier;
+  }
+
   PhotoViewComputedScale operator *(double multiplier) {
     return PhotoViewComputedScale._internal(_value, multiplier);
   }
@@ -29,8 +69,9 @@ class PhotoViewComputedScale {
       identical(this, other) ||
       other is PhotoViewComputedScale &&
           runtimeType == other.runtimeType &&
-          _value == other._value;
+          _value == other._value &&
+          multiplier == other.multiplier;
 
   @override
-  int get hashCode => _value.hashCode;
+  int get hashCode => _value.hashCode ^ multiplier.hashCode;
 }

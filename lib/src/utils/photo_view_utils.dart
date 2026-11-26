@@ -16,7 +16,7 @@ double getScaleForScaleState(
       return _clampSize(scaleBoundaries.initialScale, scaleBoundaries);
     case PhotoViewScaleState.covering:
       return _clampSize(
-          _scaleForCovering(
+          scaleForCovering(
               scaleBoundaries.outerSize, scaleBoundaries.childSize),
           scaleBoundaries);
     case PhotoViewScaleState.originalSize:
@@ -41,50 +41,26 @@ class ScaleBoundaries {
   final Size outerSize;
   final Size childSize;
 
+  double _resolve(dynamic value) {
+    assert(value is num || value is PhotoViewComputedScale);
+    if (value is PhotoViewComputedScale) {
+      return value.resolve(outerSize, childSize);
+    }
+    return (value as num).toDouble();
+  }
+
   double get minScale {
-    assert(_minScale is double || _minScale is PhotoViewComputedScale);
-    if (_minScale == PhotoViewComputedScale.contained) {
-      return _scaleForContained(outerSize, childSize) *
-          (_minScale as PhotoViewComputedScale).multiplier; // ignore: avoid_as
-    }
-    if (_minScale == PhotoViewComputedScale.covered) {
-      return _scaleForCovering(outerSize, childSize) *
-          (_minScale as PhotoViewComputedScale).multiplier; // ignore: avoid_as
-    }
-    assert(_minScale >= 0.0);
-    return _minScale;
+    final double value = _resolve(_minScale);
+    assert(value >= 0.0);
+    return value;
   }
 
   double get maxScale {
-    assert(_maxScale is double || _maxScale is PhotoViewComputedScale);
-    if (_maxScale == PhotoViewComputedScale.contained) {
-      return (_scaleForContained(outerSize, childSize) *
-              (_maxScale as PhotoViewComputedScale) // ignore: avoid_as
-                  .multiplier)
-          .clamp(minScale, double.infinity);
-    }
-    if (_maxScale == PhotoViewComputedScale.covered) {
-      return (_scaleForCovering(outerSize, childSize) *
-              (_maxScale as PhotoViewComputedScale) // ignore: avoid_as
-                  .multiplier)
-          .clamp(minScale, double.infinity);
-    }
-    return _maxScale.clamp(minScale, double.infinity);
+    return _resolve(_maxScale).clamp(minScale, double.infinity).toDouble();
   }
 
   double get initialScale {
-    assert(_initialScale is double || _initialScale is PhotoViewComputedScale);
-    if (_initialScale == PhotoViewComputedScale.contained) {
-      return _scaleForContained(outerSize, childSize) *
-          (_initialScale as PhotoViewComputedScale) // ignore: avoid_as
-              .multiplier;
-    }
-    if (_initialScale == PhotoViewComputedScale.covered) {
-      return _scaleForCovering(outerSize, childSize) *
-          (_initialScale as PhotoViewComputedScale) // ignore: avoid_as
-              .multiplier;
-    }
-    return _initialScale.clamp(minScale, maxScale);
+    return _resolve(_initialScale).clamp(minScale, maxScale).toDouble();
   }
 
   @override
@@ -107,7 +83,7 @@ class ScaleBoundaries {
       childSize.hashCode;
 }
 
-double _scaleForContained(Size size, Size childSize) {
+double scaleForContained(Size size, Size childSize) {
   final double imageWidth = childSize.width;
   final double imageHeight = childSize.height;
 
@@ -117,7 +93,7 @@ double _scaleForContained(Size size, Size childSize) {
   return math.min(screenWidth / imageWidth, screenHeight / imageHeight);
 }
 
-double _scaleForCovering(Size size, Size childSize) {
+double scaleForCovering(Size size, Size childSize) {
   final double imageWidth = childSize.width;
   final double imageHeight = childSize.height;
 
