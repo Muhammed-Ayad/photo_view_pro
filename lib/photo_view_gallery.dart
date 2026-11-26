@@ -11,6 +11,7 @@ import 'package:photo_view_pro/photo_view.dart'
         PhotoViewImageScaleEndCallback,
         PhotoViewImageScaleStartCallback,
         PhotoViewImageScaleUpdateCallback,
+        PhotoViewImageLongPressCallback,
         ScaleStateCycle;
 
 import 'package:photo_view_pro/src/controller/photo_view_controller.dart';
@@ -365,6 +366,7 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             onScaleEnd: pageOption.onScaleEnd,
             onScaleStart: pageOption.onScaleStart,
             onScaleUpdate: pageOption.onScaleUpdate,
+            onLongPress: pageOption.onLongPress,
             gestureDetectorBehavior: pageOption.gestureDetectorBehavior,
             tightMode: pageOption.tightMode,
             filterQuality: pageOption.filterQuality,
@@ -397,6 +399,7 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             onScaleEnd: pageOption.onScaleEnd,
             onScaleStart: pageOption.onScaleStart,
             onScaleUpdate: pageOption.onScaleUpdate,
+            onLongPress: pageOption.onLongPress,
             gestureDetectorBehavior: pageOption.gestureDetectorBehavior,
             tightMode: pageOption.tightMode,
             filterQuality: pageOption.filterQuality,
@@ -464,6 +467,7 @@ class PhotoViewGalleryPageOptions {
     this.onScaleEnd,
     this.onScaleStart,
     this.onScaleUpdate,
+    this.onLongPress,
     this.gestureDetectorBehavior,
     this.tightMode,
     this.filterQuality,
@@ -491,6 +495,7 @@ class PhotoViewGalleryPageOptions {
     this.onScaleEnd,
     this.onScaleStart,
     this.onScaleUpdate,
+    this.onLongPress,
     this.gestureDetectorBehavior,
     this.tightMode,
     this.filterQuality,
@@ -544,9 +549,11 @@ class PhotoViewGalleryPageOptions {
   /// Mirror to [PhotoView.onScaleEnd]
   /// Mirror to [PhotoView.onScaleStart]
   /// Mirror to [PhotoView.onScaleUpdate]
+  /// Mirror to [PhotoView.onLongPress]
   final PhotoViewImageScaleEndCallback? onScaleEnd;
   final PhotoViewImageScaleStartCallback? onScaleStart;
   final PhotoViewImageScaleUpdateCallback? onScaleUpdate;
+  final PhotoViewImageLongPressCallback? onLongPress;
 
   /// Mirror to [PhotoView.gestureDetectorBehavior]
   final HitTestBehavior? gestureDetectorBehavior;

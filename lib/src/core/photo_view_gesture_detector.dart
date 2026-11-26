@@ -15,6 +15,7 @@ class PhotoViewGestureDetector extends StatelessWidget {
     this.child,
     this.onTapUp,
     this.onTapDown,
+    this.onLongPressStart,
     this.behavior,
   }) : super(key: key);
 
@@ -28,6 +29,7 @@ class PhotoViewGestureDetector extends StatelessWidget {
 
   final GestureTapUpCallback? onTapUp;
   final GestureTapDownCallback? onTapDown;
+  final GestureLongPressStartCallback? onLongPressStart;
 
   final Widget? child;
 
@@ -50,6 +52,16 @@ class PhotoViewGestureDetector extends StatelessWidget {
           instance
             ..onTapDown = onTapDown
             ..onTapUp = onTapUp;
+        },
+      );
+    }
+
+    if (onLongPressStart != null) {
+      gestures[LongPressGestureRecognizer] =
+          GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
+        () => LongPressGestureRecognizer(debugOwner: this),
+        (LongPressGestureRecognizer instance) {
+          instance.onLongPressStart = onLongPressStart;
         },
       );
     }

@@ -27,6 +27,11 @@ class PhotoViewComputedScale {
   /// The scale at which the child's height exactly fills the viewport height.
   static const fitHeight = const PhotoViewComputedScale._internal('fitHeight');
 
+  /// Like [contained], but never enlarges: a child smaller than the viewport
+  /// stays at its natural size (scale 1.0), a larger one shrinks to fit.
+  static const containedNoScaleUp =
+      const PhotoViewComputedScale._internal('containedNoScaleUp');
+
   /// The child at its natural size (scale 1.0).
   static const original = const PhotoViewComputedScale._internal('original');
 
@@ -39,6 +44,12 @@ class PhotoViewComputedScale {
       case 'contained':
         base = math.min(
             viewport.width / child.width, viewport.height / child.height);
+        break;
+      case 'containedNoScaleUp':
+        base = math.min(
+            1.0,
+            math.min(
+                viewport.width / child.width, viewport.height / child.height));
         break;
       case 'covered':
         base = math.max(

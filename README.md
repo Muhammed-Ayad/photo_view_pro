@@ -115,6 +115,8 @@ PhotoView(
 | `loop` | Gallery | `false` | wraps around |
 | `onScaleStart`, `onScaleUpdate` | PhotoView, page options | none | scale gesture callbacks |
 | `PhotoViewComputedScale.fitWidth/fitHeight/original` | scales | n/a | more computed scales; `.resolve(viewport, child)` returns the number |
+| `onLongPress` | PhotoView, page options | none | long press with position and controller value |
+| `PhotoViewComputedScale.containedNoScaleUp` | scales | n/a | fit inside the viewport but never enlarge small content |
 | `controller.localToChild(point)` | controller | n/a | viewer point to child point |
 
 Behavior changes to know about when moving from photo_view:

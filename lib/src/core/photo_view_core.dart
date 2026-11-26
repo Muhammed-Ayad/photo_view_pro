@@ -9,6 +9,7 @@ import 'package:photo_view_pro/photo_view.dart'
         PhotoViewImageScaleEndCallback,
         PhotoViewImageScaleStartCallback,
         PhotoViewImageScaleUpdateCallback,
+        PhotoViewImageLongPressCallback,
         ScaleStateCycle;
 import 'package:photo_view_pro/src/controller/photo_view_controller_base.dart';
 import 'package:photo_view_pro/src/controller/photo_view_controller_delegate.dart';
@@ -41,6 +42,7 @@ class PhotoViewCore extends StatefulWidget {
     required this.onScaleEnd,
     required this.onScaleStart,
     required this.onScaleUpdate,
+    required this.onLongPress,
     required this.gestureDetectorBehavior,
     required this.controller,
     required this.scaleBoundaries,
@@ -69,6 +71,7 @@ class PhotoViewCore extends StatefulWidget {
     this.onScaleEnd,
     this.onScaleStart,
     this.onScaleUpdate,
+    this.onLongPress,
     this.gestureDetectorBehavior,
     required this.controller,
     required this.scaleBoundaries,
@@ -107,6 +110,7 @@ class PhotoViewCore extends StatefulWidget {
   final PhotoViewImageScaleEndCallback? onScaleEnd;
   final PhotoViewImageScaleStartCallback? onScaleStart;
   final PhotoViewImageScaleUpdateCallback? onScaleUpdate;
+  final PhotoViewImageLongPressCallback? onLongPress;
 
   final HitTestBehavior? gestureDetectorBehavior;
   final bool tightMode;
@@ -485,6 +489,10 @@ class PhotoViewCoreState extends State<PhotoViewCore>
               onScaleStart: onScaleStart,
               onScaleUpdate: onScaleUpdate,
               onScaleEnd: onScaleEnd,
+              onLongPressStart: widget.onLongPress == null
+                  ? null
+                  : (details) =>
+                      widget.onLongPress!(context, details, controller.value),
               hitDetector: this,
               onTapUp: widget.onTapUp != null
                   ? (details) => widget.onTapUp!(context, details, value)

@@ -262,6 +262,7 @@ class PhotoView extends StatefulWidget {
     this.onScaleEnd,
     this.onScaleStart,
     this.onScaleUpdate,
+    this.onLongPress,
     this.customSize,
     this.gestureDetectorBehavior,
     this.tightMode,
@@ -304,6 +305,7 @@ class PhotoView extends StatefulWidget {
     this.onScaleEnd,
     this.onScaleStart,
     this.onScaleUpdate,
+    this.onLongPress,
     this.customSize,
     this.gestureDetectorBehavior,
     this.tightMode,
@@ -410,6 +412,7 @@ class PhotoView extends StatefulWidget {
   final PhotoViewImageScaleEndCallback? onScaleEnd;
   final PhotoViewImageScaleStartCallback? onScaleStart;
   final PhotoViewImageScaleUpdateCallback? onScaleUpdate;
+  final PhotoViewImageLongPressCallback? onLongPress;
 
   /// [HitTestBehavior] to be passed to the internal gesture detector.
   final HitTestBehavior? gestureDetectorBehavior;
@@ -561,6 +564,7 @@ class _PhotoViewState extends State<PhotoView>
                 onScaleEnd: widget.onScaleEnd,
                 onScaleStart: widget.onScaleStart,
                 onScaleUpdate: widget.onScaleUpdate,
+                onLongPress: widget.onLongPress,
                 outerSize: computedOuterSize,
                 gestureDetectorBehavior: widget.gestureDetectorBehavior,
                 tightMode: widget.tightMode,
@@ -593,6 +597,7 @@ class _PhotoViewState extends State<PhotoView>
                 onScaleEnd: widget.onScaleEnd,
                 onScaleStart: widget.onScaleStart,
                 onScaleUpdate: widget.onScaleUpdate,
+                onLongPress: widget.onLongPress,
                 outerSize: computedOuterSize,
                 gestureDetectorBehavior: widget.gestureDetectorBehavior,
                 tightMode: widget.tightMode,
@@ -660,6 +665,13 @@ typedef PhotoViewImageScaleStartCallback = Function(
 typedef PhotoViewImageScaleUpdateCallback = Function(
   BuildContext context,
   ScaleUpdateDetails details,
+  PhotoViewControllerValue controllerValue,
+);
+
+/// A type definition for a callback when a user long presses the content
+typedef PhotoViewImageLongPressCallback = Function(
+  BuildContext context,
+  LongPressStartDetails details,
   PhotoViewControllerValue controllerValue,
 );
 

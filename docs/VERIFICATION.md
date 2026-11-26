@@ -5,7 +5,7 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 76, How-to, see docs: 5
+Summary: Added (verified): 14, Fixed (verified): 3, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 73, How-to, see docs: 7
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#192](https://github.com/bluefireteam/photo_view/issues/192) | [BUG] PhotoView turns in black when zooming bigger than screen size | not yet | Not done | - | Not investigated yet. |
 | [#195](https://github.com/bluefireteam/photo_view/issues/195) | Make fling deceleration customizable | not yet | Not done | - | Not investigated yet. |
 | [#216](https://github.com/bluefireteam/photo_view/issues/216) | [BUG] in gallery, tap is always panning when zoomed | no | Not done | issue_triage2_test.dart: #216 | Not reproduced: a zoomed gallery page pans its image first and does not change page (tested with a touch drag). Real devices or fling may differ. |
-| [#220](https://github.com/bluefireteam/photo_view/issues/220) | [BUG] Wrapping PhotoViewGallery.builder inside GestureDetector, make GestureDetector not working on iOS | not yet | Not done | - | Not investigated yet. |
+| [#220](https://github.com/bluefireteam/photo_view/issues/220) | [BUG] Wrapping PhotoViewGallery.builder inside GestureDetector, make GestureDetector not working on iOS | no | How-to, see docs | long_press_test.dart | Same as #358: built-in `onLongPress`. The wrapping problem itself was not tested. |
 | [#253](https://github.com/bluefireteam/photo_view/issues/253) | Rotated image should be scrollable naturally | not yet | Not done | - | Not investigated yet. |
 | [#256](https://github.com/bluefireteam/photo_view/issues/256) | Support for HEIF and HEIC formats | not yet | Not done | - | Not investigated yet. |
 | [#262](https://github.com/bluefireteam/photo_view/issues/262) | Make tap positons regard the image, not the screen. | n/a | Added (verified) | callbacks_and_coordinates_test.dart: localToChild | `controller.localToChild(point)`. |
@@ -41,7 +41,7 @@ Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#341](https://github.com/bluefireteam/photo_view/issues/341) | Exception occurs. | not yet | Not done | - | Not investigated yet. |
 | [#346](https://github.com/bluefireteam/photo_view/issues/346) | Flutter Web: Can't swipe images in Gallery | not yet | Not done | - | Not investigated yet. |
 | [#347](https://github.com/bluefireteam/photo_view/issues/347) | Question: How to reload failed image? | not yet | Not done | - | Not investigated yet. |
-| [#358](https://github.com/bluefireteam/photo_view/issues/358) | [BUG]Wrapping PhotoViewGallery.builder inside GestureDetector, make GestureDetector onLongPress not working on iOS | not yet | Not done | - | Not investigated yet. |
+| [#358](https://github.com/bluefireteam/photo_view/issues/358) | [BUG]Wrapping PhotoViewGallery.builder inside GestureDetector, make GestureDetector onLongPress not working on iOS | no | How-to, see docs | long_press_test.dart | Use the built-in `onLongPress` instead of wrapping the gallery in a GestureDetector. The wrapping problem itself was not tested. |
 | [#359](https://github.com/bluefireteam/photo_view/issues/359) | Show Assets from Multi image picker in PhotoViewGallery | not yet | Not done | - | Not investigated yet. |
 | [#362](https://github.com/bluefireteam/photo_view/issues/362) | Panning problem with a text widget | not yet | Not done | - | Not investigated yet. |
 | [#367](https://github.com/bluefireteam/photo_view/issues/367) | Pass all page options directly to the page. | not yet | Not done | - | Not investigated yet. |
@@ -99,7 +99,7 @@ Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#544](https://github.com/bluefireteam/photo_view/issues/544) | hello, when I use custom child,the image size can not be set | not yet | Not done | - | Not investigated yet. |
 | [#545](https://github.com/bluefireteam/photo_view/issues/545) | Do you support displaying long images(支持超长图片展示吗) | n/a | Added (verified) | computed_scale_test.dart: initialScale: fitWidth | Long images: use `fitWidth`. |
 | [#546](https://github.com/bluefireteam/photo_view/issues/546) | Example for getting pixel location on image, on onTap | n/a | Added (verified) | callbacks_and_coordinates_test.dart: localToChild | `controller.localToChild(tap.localPosition)` gives the pixel in the image. |
-| [#548](https://github.com/bluefireteam/photo_view/issues/548) | How to support longPress gesture on Gallery exmaple? | not yet | Not done | - | Not investigated yet. |
+| [#548](https://github.com/bluefireteam/photo_view/issues/548) | How to support longPress gesture on Gallery exmaple? | n/a | Added (verified) | long_press_test.dart: onLongPress fires with the pressed position | `onLongPress` on PhotoView and gallery page options. |
 | [#550](https://github.com/bluefireteam/photo_view/issues/550) | Get value of ComputedScale to be used in sliders | n/a | Added (verified) | computed_scale_test.dart | `PhotoViewComputedScale.resolve(viewport, child)` returns the concrete scale. |
 | [#552](https://github.com/bluefireteam/photo_view/issues/552) | Is it possible to overlap another image? | not yet | Not done | - | Not investigated yet. |
 | [#555](https://github.com/bluefireteam/photo_view/issues/555) | Viewing Stacks | not yet | Not done | - | Not investigated yet. |
@@ -109,7 +109,7 @@ Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#559](https://github.com/bluefireteam/photo_view/issues/559) | Can you provide callbacks for onScaleStart and onScaleUpdate events | n/a | Added (verified) | callbacks_and_coordinates_test.dart: onScaleStart and onScaleUpdate | `onScaleStart` / `onScaleUpdate` callbacks. |
 | [#562](https://github.com/bluefireteam/photo_view/issues/562) | [When image is zoomed and you scroll the image the scroll stuck image not scrolling smoothly] | not yet | Not done | - | Not investigated yet. |
 | [#565](https://github.com/bluefireteam/photo_view/issues/565) | [BUG] On iOS, The long image shows the height being pressed. It looks flat | not yet | Not done | - | Not investigated yet. |
-| [#566](https://github.com/bluefireteam/photo_view/issues/566) | Fit image in the screen width. Don't stretch small, don't extend large beyond screen size. | n/a | Added (verified) | computed_scale_test.dart: initialScale: fitWidth | `initialScale: PhotoViewComputedScale.fitWidth`. |
+| [#566](https://github.com/bluefireteam/photo_view/issues/566) | Fit image in the screen width. Don't stretch small, don't extend large beyond screen size. | n/a | Added (verified) | computed_scale_test.dart: initialScale fitWidth; long_press_test.dart: containedNoScaleUp | `fitWidth` fills the width; `containedNoScaleUp` never enlarges small images. |
 | [#569](https://github.com/bluefireteam/photo_view/issues/569) | tester.pumpAndSettle(...) times out when PhotoViewGallery is in widget tree | not yet | Not done | - | Not investigated yet. |
 | [#570](https://github.com/bluefireteam/photo_view/issues/570) | [BUG] _ImageWrapperState.build Null check operator used on a null value | no | Related change, not proven | image_wrapper_test.dart: switching provider after an error does not crash | Same as #443. |
 | [#573](https://github.com/bluefireteam/photo_view/issues/573) | [BUG] Hero animation breaks when source image fails (CachedNetworkImage / errorBuilder) | not yet | Not done | - | Not investigated yet. |

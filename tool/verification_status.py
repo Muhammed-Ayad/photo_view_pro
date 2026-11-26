@@ -43,6 +43,10 @@ STATUS = {
  510: ('no','open','issue_triage2_test.dart: #510','Not reproduced: with `enableRotation: false` a twisting pinch gave rotation 0.0 (viewer inside a Stack). Reporter may use a different setup.'),
  485: ('yes','question','issue_triage2_test.dart: #485','Double tap resets rotation to 0. That is how the scale-state animation works. Not changed; tell us if you want to keep the rotation.'),
  216: ('no','open','issue_triage2_test.dart: #216','Not reproduced: a zoomed gallery page pans its image first and does not change page (tested with a touch drag). Real devices or fling may differ.'),
+ 548: ('n/a','feature','long_press_test.dart: onLongPress fires with the pressed position','`onLongPress` on PhotoView and gallery page options.'),
+ 358: ('no','question','long_press_test.dart','Use the built-in `onLongPress` instead of wrapping the gallery in a GestureDetector. The wrapping problem itself was not tested.'),
+ 220: ('no','question','long_press_test.dart','Same as #358: built-in `onLongPress`. The wrapping problem itself was not tested.'),
+ 566: ('n/a','feature','computed_scale_test.dart: initialScale fitWidth; long_press_test.dart: containedNoScaleUp','`fitWidth` fills the width; `containedNoScaleUp` never enlarges small images.'),
 }
 
 # Problems found by us while testing (not open upstream issues).

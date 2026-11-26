@@ -19,7 +19,8 @@ Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credit
 ### Added
 - `enableDoubleTap`, `wheelAction`, `enableKeyboard`, gallery `loop`.
 - `onScaleStart`, `onScaleUpdate`, `controller.localToChild`.
-- `PhotoViewComputedScale.fitWidth`, `fitHeight`, `original`, `resolve`.
+- `PhotoViewComputedScale.fitWidth`, `fitHeight`, `original`, `containedNoScaleUp`, `resolve`.
+- `onLongPress`.
 
 ### Changed
 - Package name is `photo_view_pro`; import `package:photo_view_pro/photo_view_pro.dart`.

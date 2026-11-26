@@ -28,6 +28,7 @@ class ImageWrapper extends StatefulWidget {
     required this.onScaleEnd,
     required this.onScaleStart,
     required this.onScaleUpdate,
+    required this.onLongPress,
     required this.outerSize,
     required this.gestureDetectorBehavior,
     required this.tightMode,
@@ -62,6 +63,7 @@ class ImageWrapper extends StatefulWidget {
   final PhotoViewImageScaleEndCallback? onScaleEnd;
   final PhotoViewImageScaleStartCallback? onScaleStart;
   final PhotoViewImageScaleUpdateCallback? onScaleUpdate;
+  final PhotoViewImageLongPressCallback? onLongPress;
   final Size outerSize;
   final HitTestBehavior? gestureDetectorBehavior;
   final bool? tightMode;
@@ -220,6 +222,7 @@ class _ImageWrapperState extends State<ImageWrapper> {
       onScaleEnd: widget.onScaleEnd,
       onScaleStart: widget.onScaleStart,
       onScaleUpdate: widget.onScaleUpdate,
+      onLongPress: widget.onLongPress,
       gestureDetectorBehavior: widget.gestureDetectorBehavior,
       tightMode: widget.tightMode ?? false,
       filterQuality: widget.filterQuality ?? FilterQuality.none,
@@ -274,6 +277,7 @@ class CustomChildWrapper extends StatelessWidget {
     this.onScaleEnd,
     this.onScaleStart,
     this.onScaleUpdate,
+    this.onLongPress,
     required this.outerSize,
     this.gestureDetectorBehavior,
     required this.tightMode,
@@ -307,6 +311,7 @@ class CustomChildWrapper extends StatelessWidget {
   final PhotoViewImageScaleEndCallback? onScaleEnd;
   final PhotoViewImageScaleStartCallback? onScaleStart;
   final PhotoViewImageScaleUpdateCallback? onScaleUpdate;
+  final PhotoViewImageLongPressCallback? onLongPress;
   final Size outerSize;
   final HitTestBehavior? gestureDetectorBehavior;
   final bool? tightMode;
@@ -344,6 +349,7 @@ class CustomChildWrapper extends StatelessWidget {
       onScaleEnd: onScaleEnd,
       onScaleStart: onScaleStart,
       onScaleUpdate: onScaleUpdate,
+      onLongPress: onLongPress,
       gestureDetectorBehavior: gestureDetectorBehavior,
       tightMode: tightMode ?? false,
       filterQuality: filterQuality ?? FilterQuality.none,
