@@ -22,5 +22,5 @@ out = ["# Verification table", "",
 out += ["", "## Extra problems found while testing", "", "| Problem | Reproduced | Status | Test | Note |", "|---|---|---|---|---|"]
 for title, rep, st, test, note in EXTRA:
     out.append(f"| {title} | {rep} | {label[st]} | {test} | {note} |")
-open(os.path.join(root, 'docs/VERIFICATION.md'), 'w').write("\n".join(out) + "\n")
+open(os.path.join(root, 'doc/VERIFICATION.md'), 'w').write("\n".join(out) + "\n")
 print(counts)

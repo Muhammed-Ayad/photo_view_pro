@@ -23,7 +23,7 @@ Run all versions: `tool/local_matrix.sh <version|current>` (copies lib/test to /
 - Double-tap-and-drag zoom (#425, #434).
 - Engine pivot assumes `basePosition` is the centre (wheel zoom when basePosition differs): reproduce first.
 - More tests for #571 (drag pan, trackpad pinch) - cursor, gap and loadingBuilder tests are done.
-- Reproduce and triage the remaining ~80 issues in `docs/VERIFICATION.md`
+- Reproduce and triage the remaining ~80 issues in `doc/VERIFICATION.md`
   (edit `tool/verification_status.py`, run `python3 tool/gen_verification.py`).
 - Review forks (photo_view_plus, extended_image, photo_zoom) for fixes to carry over.
 - README and CHANGELOG are written (update as features land); still: `example/README.md`, screenshots, API doc comments for new members.

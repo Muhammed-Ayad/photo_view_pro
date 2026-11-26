@@ -9,7 +9,7 @@ Based on [`photo_view`](https://github.com/bluefireteam/photo_view) (MIT).
 See [Credits](#credits).
 
 > Status: pre-release (`1.0.0-dev`), private repository, not on pub.dev.
-> What is proven and what is not is listed in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+> What is proven and what is not is listed in [doc/VERIFICATION.md](doc/VERIFICATION.md).
 
 ## Features
 
@@ -140,7 +140,7 @@ stable on Linux, plus stable on Windows and macOS. Results so far (local run):
 78 tests pass on 3.10.6, 3.19.6, 3.27.4 and 3.50.1.
 
 Rule for fixes: reproduce with a failing test first, then fix. Every issue and its status
-is in [docs/VERIFICATION.md](docs/VERIFICATION.md). Anything not proven is marked so.
+is in [doc/VERIFICATION.md](doc/VERIFICATION.md). Anything not proven is marked so.
 
 ## Example
 
