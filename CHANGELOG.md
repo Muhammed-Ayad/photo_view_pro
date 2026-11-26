@@ -23,7 +23,7 @@ Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credit
 
 ### Changed
 - Package name is `photo_view_pro`; import `package:photo_view_pro/photo_view_pro.dart`.
-- No Material dependency. Minimum Dart 2.19 and Flutter 3.7.
+- No Material dependency. Minimum Dart 3.0 and Flutter 3.10 (the oldest version tested).
 - Transform matrix built so it compiles on every supported Flutter version.
 
 <a name="0.15.0"></a>
