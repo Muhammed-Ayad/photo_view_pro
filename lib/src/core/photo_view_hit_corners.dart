@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import 'package:photo_view/src/controller/photo_view_controller_delegate.dart'
+import 'package:photo_view_pro/src/controller/photo_view_controller_delegate.dart'
     show PhotoViewControllerDelegate;
 
 mixin HitCornersDetector on PhotoViewControllerDelegate {

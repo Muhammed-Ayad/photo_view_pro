@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:photo_view/src/controller/photo_view_controller_base.dart';
-import 'package:photo_view/src/controller/photo_view_controller_delegate.dart';
-import 'package:photo_view/src/utils/ignorable_change_notifier.dart';
+import 'package:photo_view_pro/src/controller/photo_view_controller_base.dart';
+import 'package:photo_view_pro/src/controller/photo_view_controller_delegate.dart';
+import 'package:photo_view_pro/src/utils/ignorable_change_notifier.dart';
 
 /// The default implementation of [PhotoViewControllerBase].
 ///

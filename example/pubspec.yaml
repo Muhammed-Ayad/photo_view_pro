@@ -8,7 +8,7 @@ environment:
 
 dependencies:
   flutter_svg: ^0.21.0-nullsafety.0
-  photo_view:
+  photo_view_pro:
     path: ../
   flutter:
     sdk: flutter

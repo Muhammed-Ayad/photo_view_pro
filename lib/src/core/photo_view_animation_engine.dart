@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'package:flutter/scheduler.dart';
 
 import 'package:flutter/widgets.dart';
-import 'package:photo_view/photo_view.dart';
-import 'package:photo_view/src/utils/photo_view_utils.dart';
+import 'package:photo_view_pro/photo_view.dart';
+import 'package:photo_view_pro/src/utils/photo_view_utils.dart';
 
 /// Manages the temporal transitions (animations) for [PhotoView].
 ///

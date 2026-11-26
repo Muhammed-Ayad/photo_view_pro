@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:photo_view/photo_view.dart';
+import 'package:photo_view_pro/photo_view.dart';
 
 class _TestImageStreamCompleter extends ImageStreamCompleter {
   void frame(ImageInfo info) => setImage(info);

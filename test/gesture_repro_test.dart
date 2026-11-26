@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:photo_view/photo_view.dart';
+import 'package:photo_view_pro/photo_view.dart';
 
 /// 400x400 viewport placed at (50, 60) on a larger screen, child 200x100.
 Widget _app({

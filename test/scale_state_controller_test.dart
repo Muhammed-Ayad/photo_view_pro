@@ -1,5 +1,5 @@
-import 'package:photo_view/photo_view.dart';
-import 'package:test/test.dart';
+import 'package:photo_view_pro/photo_view.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   late PhotoViewScaleStateController controller;

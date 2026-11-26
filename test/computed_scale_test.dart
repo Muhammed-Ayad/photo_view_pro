@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:photo_view/photo_view.dart';
+import 'package:photo_view_pro/photo_view.dart';
 
 Widget _app(PhotoViewController c, {dynamic initial, dynamic max}) =>
     Directionality(

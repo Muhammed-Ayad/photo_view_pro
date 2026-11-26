@@ -1,8 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:photo_view/src/controller/photo_view_controller_delegate.dart';
-import 'package:photo_view/src/utils/pointer_event_extensions.dart';
+import 'package:photo_view_pro/src/controller/photo_view_controller_delegate.dart';
+import 'package:photo_view_pro/src/utils/pointer_event_extensions.dart';
 
 /// A wrapper widget responsible for handling desktop-style pointer events for [PhotoView].
 ///

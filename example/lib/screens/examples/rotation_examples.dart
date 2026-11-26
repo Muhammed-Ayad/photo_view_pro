@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:photo_view/photo_view.dart';
+import 'package:photo_view_pro/photo_view.dart';
 import 'package:photo_view_example/screens/common/app_bar.dart';
 
 class GestureRotationExample extends StatelessWidget {

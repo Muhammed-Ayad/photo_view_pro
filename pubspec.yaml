@@ -1,19 +1,23 @@
-name: photo_view
-description: Photo View provides a gesture sensitive zoomable widget. Photo View is largely used to show interactive images and other stuff such as SVG.
-version: 0.15.0
-homepage: https://github.com/renancaraujo/photo_view
+name: photo_view_pro
+description: A zoomable, pannable and rotatable image and widget viewer for Flutter with gallery (loop), mouse wheel, trackpad, keyboard, double-tap-to-point zoom and desktop/web support. Maintained fork of photo_view.
+version: 1.0.0-dev.1
+repository: https://github.com/Muhammed-Ayad/photo_view_pro
+issue_tracker: https://github.com/Muhammed-Ayad/photo_view_pro/issues
+topics:
+  - image
+  - zoom
+  - gallery
+  - gestures
+  - photo
 
 environment:
-  sdk: ">=2.12.0 <4.0.0"
-  flutter: ">=1.6.0"
+  sdk: ">=2.19.0 <4.0.0"
+  flutter: ">=3.7.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
 dev_dependencies:
-  test: ^1.16.0-nullsafety.17
   flutter_test:
     sdk: flutter
-
-flutter:

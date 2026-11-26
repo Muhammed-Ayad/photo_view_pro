@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
-import 'package:photo_view/photo_view.dart'
+import 'package:photo_view_pro/photo_view.dart'
     show
         PhotoViewControllerBase,
         PhotoViewScaleState,
         PhotoViewScaleStateController,
         ScaleStateCycle;
-import 'package:photo_view/src/core/photo_view_core.dart';
-import 'package:photo_view/src/photo_view_scale_state.dart';
-import 'package:photo_view/src/utils/photo_view_utils.dart';
+import 'package:photo_view_pro/src/core/photo_view_core.dart';
+import 'package:photo_view_pro/src/photo_view_scale_state.dart';
+import 'package:photo_view_pro/src/utils/photo_view_utils.dart';
 
 /// An interface used by the Controller to delegate animation requests to the Core.
 ///

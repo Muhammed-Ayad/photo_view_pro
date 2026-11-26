@@ -1,133 +1,53 @@
-# Flutter Photo View 
+# photo_view_pro
 
-[![Tests status](https://img.shields.io/github/actions/workflow/status/bluefireteam/photo_view/ci.yml?branch=master)](https://github.com/bluefireteam/photo_view/actions) [![Pub](https://img.shields.io/pub/v/photo_view.svg?style=popout)](https://pub.dartlang.org/packages/photo_view) [![Chat](https://img.shields.io/discord/509714518008528896)](https://discord.gg/pxrBmy4)
+A zoomable, pannable and rotatable viewer for images and any widget in Flutter,
+with a swipeable gallery. Works on Android, iOS, web, Windows, macOS and Linux,
+with touch, mouse wheel, trackpad and keyboard input.
 
-A simple zoomable image/content widget for Flutter.
+Maintained by [Mohamed Ayad](https://github.com/Muhammed-Ayad).
+Based on [`photo_view`](https://github.com/bluefireteam/photo_view) (MIT).
+See [Credits](#credits).
 
-PhotoView enables images to become able to zoom and pan with user gestures such as pinch, rotate and drag.
+> Status: pre-release (`1.0.0-dev`). Work in progress.
+> Every fix and feature is tracked in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-It also can show any widget instead of an image, such as Container, Text or a SVG. 
+(The full feature list, usage guide and verification table are being written.
+See `docs/` as they land.)
 
-Even though being super simple to use, PhotoView is extremely customizable though its options and the controllers. 
+## Install
 
-
-## Installation
-
-Add `photo_view` as a dependency in your pubspec.yaml file.
-
-Import Photo View:
-```dart
-import 'package:photo_view/photo_view.dart';
+```yaml
+dependencies:
+  photo_view_pro:
+    git:
+      url: https://github.com/Muhammed-Ayad/photo_view_pro.git
 ```
 
-## Docs & API
-
-The [API Docs](https://pub.dartlang.org/documentation/photo_view/latest/photo_view/photo_view-library.html) some detailed information about how to use PhotoView.
-
-
-If you want to see it in practice, check the [example app](https://github.com/bluefireteam/photo_view/tree/master/example/lib) that explores most of Photo View's use cases or download the latest version apk on the [releases page](https://github.com/bluefireteam/photo_view/releases)
- 
-
-## (Very) Basic usage
-
-Given a `ImageProvider imageProvider` (such as [AssetImage](https://docs.flutter.io/flutter/painting/AssetImage-class.html) or [NetworkImage](https://docs.flutter.io/flutter/painting/NetworkImage-class.html)):
-
 ```dart
-@override
-Widget build(BuildContext context) {
-  return Container(
-    child: PhotoView(
-      imageProvider: AssetImage("assets/large-image.jpg"),
-    )
-  );
-}
+import 'package:photo_view_pro/photo_view_pro.dart';
 ```
 
-Result: 
-
-![In action](https://user-images.githubusercontent.com/6718144/56463745-45ec0380-63b0-11e9-8e56-0dba5deabb1a.gif)
-
-
-Read more about the `PhotoView` widget [here](https://pub.dartlang.org/documentation/photo_view/latest/photo_view/PhotoView-class.html).
-
-
-## Gallery
-
-To show several images and let user change between them, use `PhotoViewGallery`.
-
-Read more about the gallery [here](https://pub.dartlang.org/documentation/photo_view/latest/photo_view_gallery/PhotoViewGallery-class.html).
+## Quick start
 
 ```dart
-import 'package:photo_view/photo_view.dart';
-import 'package:photo_view/photo_view_gallery.dart';
-// ...
-
-
-@override
-Widget build(BuildContext context) {
-  return Container(
-    child: PhotoViewGallery.builder(
-      scrollPhysics: const BouncingScrollPhysics(),
-      builder: (BuildContext context, int index) {
-        return PhotoViewGalleryPageOptions(
-          imageProvider: AssetImage(widget.galleryItems[index].image),
-          initialScale: PhotoViewComputedScale.contained * 0.8,
-          heroAttributes: PhotoViewHeroAttributes(tag: galleryItems[index].id),
-        );
-      },
-      itemCount: galleryItems.length,
-      loadingBuilder: (context, event) => Center(
-        child: Container(
-          width: 20.0,
-          height: 20.0,
-          child: CircularProgressIndicator(
-            value: event == null
-                ? 0
-                : event.cumulativeBytesLoaded / event.expectedTotalBytes,
-          ),
-        ),
-      ),
-      backgroundDecoration: widget.backgroundDecoration,
-      pageController: widget.pageController,
-      onPageChanged: onPageChanged,
-    )
-  );
-}
+PhotoView(imageProvider: const AssetImage('assets/large-image.jpg'))
 ```
 
-Gallery sample in the example app: 
+## Credits
 
-![In action](https://user-images.githubusercontent.com/6718144/56463769-e93d1880-63b0-11e9-8586-55827c95b89c.gif)
+photo_view_pro builds on the work of many people. Thank you.
 
-See the code [here](https://github.com/bluefireteam/photo_view/blob/master/example/lib/screens/examples/gallery/gallery_example.dart).
+- **photo_view** by Renan C. Araújo and the Blue Fire team
+  ([bluefireteam/photo_view](https://github.com/bluefireteam/photo_view), MIT).
+- Pull requests merged from the original repository, with their original
+  commits and authorship kept:
+  - [#575](https://github.com/bluefireteam/photo_view/pull/575) reset image state when the provider changes, by [@saimskywalker](https://github.com/saimskywalker) (with a commit by [@khhily](https://github.com/khhily))
+  - [#572](https://github.com/bluefireteam/photo_view/pull/572) position calculation during simultaneous scale and pan, by [@quaaantumdev](https://github.com/quaaantumdev)
+  - [#571](https://github.com/bluefireteam/photo_view/pull/571) improved mouse support, by [@quaaantumdev](https://github.com/quaaantumdev)
+  - [#574](https://github.com/bluefireteam/photo_view/pull/574) page gap in the gallery, by [@hvesuk](https://github.com/hvesuk)
+  - [#568](https://github.com/bluefireteam/photo_view/pull/568) loadingBuilder for gallery page options, by [@linchen00](https://github.com/linchen00)
 
+## License
 
-
-## Usage with controllers
-
-When you need to interact with PhotoView's internal state values, `PhotoViewController` and `PhotoViewScaleStateController` are the way to.
-
-Controllers, when specified to PhotoView widget, enables the author(you) to listen for state updates through a `Stream` and change those values externally.
-
-Read more about controllers [here](https://pub.dartlang.org/documentation/photo_view/latest/photo_view/PhotoView-class.html#controllers).
-
-In the example app, we can see what can be achieved with controllers: 
-
-![In action](https://user-images.githubusercontent.com/6718144/56464051-3328fd00-63b7-11e9-9c4d-73b04f72a81e.gif)
-
-### More screenshots
-
-
-| **Custom background, <br>small image <br>and custom alignment** | **Limited scale** | **Hero animation** |
-| ------------- | ------------- | ------------- |
-| ![In action](https://user-images.githubusercontent.com/6718144/56464128-ff4ed700-63b8-11e9-802e-a933b3e79ea3.gif) | ![In action](https://user-images.githubusercontent.com/6718144/56464182-23f77e80-63ba-11e9-87a9-4838ef20af7e.gif) | ![In action](https://user-images.githubusercontent.com/6718144/56464202-9700f500-63ba-11e9-9f47-14e8bf441958.gif) |
-| **Part of the screen** | **Custom child** |
-| ![In action](https://user-images.githubusercontent.com/6718144/56464215-d92a3680-63ba-11e9-9c37-d4796e992123.gif) | ![In action](https://user-images.githubusercontent.com/6718144/56464225-1b537800-63bb-11e9-9c5b-ea8632c99969.gif) |
-
-## Support us
-
-You can support us by becoming a patron on Patreon, any support is much appreciated.
-
-[![Patreon](https://c5.patreon.com/external/logo/become_a_patron_button.png)](https://www.patreon.com/fireslime)
-
-
+MIT. See [LICENSE](LICENSE): it keeps the original copyright notice of
+Renan C. Araújo and adds Mohamed Ayad's.
