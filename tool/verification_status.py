@@ -47,6 +47,7 @@ STATUS = {
  358: ('no','question','long_press_test.dart','Use the built-in `onLongPress` instead of wrapping the gallery in a GestureDetector. The wrapping problem itself was not tested.'),
  220: ('no','question','long_press_test.dart','Same as #358: built-in `onLongPress`. The wrapping problem itself was not tested.'),
  566: ('n/a','feature','computed_scale_test.dart: initialScale fitWidth; long_press_test.dart: containedNoScaleUp','`fitWidth` fills the width; `containedNoScaleUp` never enlarges small images.'),
+ 519: ('yes','fixed','rotation_bounds_test.dart: rotated portrait child can be panned to its corners','Pan bounds now use the rotated bounding box of the child. Test failed before the fix (dx stuck at 0).'),
 }
 
 # Problems found by us while testing (not open upstream issues).

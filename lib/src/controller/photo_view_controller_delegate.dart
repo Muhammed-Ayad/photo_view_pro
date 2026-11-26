@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 import 'package:photo_view_pro/photo_view.dart'
     show
@@ -173,10 +175,26 @@ mixin PhotoViewControllerDelegate on State<PhotoViewCore> {
     scaleStateController.scaleState = nextScaleState;
   }
 
+  /// Size of the child's bounding box on screen (unscaled), taking the
+  /// current rotation into account.
+  Size get _rotatedChildSize {
+    final size = scaleBoundaries.childSize;
+    final r = controller.rotation;
+    if (r == 0.0) {
+      return size;
+    }
+    final c = math.cos(r).abs();
+    final s = math.sin(r).abs();
+    return Size(
+      size.width * c + size.height * s,
+      size.width * s + size.height * c,
+    );
+  }
+
   CornersRange cornersX({double? scale}) {
     final double _scale = scale ?? this.scale;
 
-    final double computedWidth = scaleBoundaries.childSize.width * _scale;
+    final double computedWidth = _rotatedChildSize.width * _scale;
     final double screenWidth = scaleBoundaries.outerSize.width;
 
     final double positionX = basePosition.x;
@@ -190,7 +208,7 @@ mixin PhotoViewControllerDelegate on State<PhotoViewCore> {
   CornersRange cornersY({double? scale}) {
     final double _scale = scale ?? this.scale;
 
-    final double computedHeight = scaleBoundaries.childSize.height * _scale;
+    final double computedHeight = _rotatedChildSize.height * _scale;
     final double screenHeight = scaleBoundaries.outerSize.height;
 
     final double positionY = basePosition.y;
@@ -205,8 +223,8 @@ mixin PhotoViewControllerDelegate on State<PhotoViewCore> {
     final double _scale = scale ?? this.scale;
     final Offset _position = position ?? this.position;
 
-    final double computedWidth = scaleBoundaries.childSize.width * _scale;
-    final double computedHeight = scaleBoundaries.childSize.height * _scale;
+    final double computedWidth = _rotatedChildSize.width * _scale;
+    final double computedHeight = _rotatedChildSize.height * _scale;
 
     final double screenWidth = scaleBoundaries.outerSize.width;
     final double screenHeight = scaleBoundaries.outerSize.height;

@@ -5,7 +5,7 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 14, Fixed (verified): 3, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 73, How-to, see docs: 7
+Summary: Added (verified): 14, Fixed (verified): 4, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 72, How-to, see docs: 7
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
@@ -83,7 +83,7 @@ Summary: Added (verified): 14, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#511](https://github.com/bluefireteam/photo_view/issues/511) | [BUG] Null check operator used on a null value | no | Related change, not proven | image_wrapper_test.dart: switching provider after an error does not crash | Same as #443. |
 | [#515](https://github.com/bluefireteam/photo_view/issues/515) | Is it possible to limit the movement of child widget upto the boundaries of PhotoView.customChild? | not yet | Not done | - | Not investigated yet. |
 | [#516](https://github.com/bluefireteam/photo_view/issues/516) | How can I make the second double tap to zoom out instead of zooming in? | n/a | How-to, see docs | issue_triage_test.dart: #516 documented default; #516/#540 custom scaleStateCycle | Default cycle is initial, covering, original size, initial. For a two-state toggle pass `scaleStateCycle`. Test shows it works. |
-| [#519](https://github.com/bluefireteam/photo_view/issues/519) | [BUG] Cannot rotate + zoom corners | not yet | Not done | - | Not investigated yet. |
+| [#519](https://github.com/bluefireteam/photo_view/issues/519) | [BUG] Cannot rotate + zoom corners | yes | Fixed (verified) | rotation_bounds_test.dart: rotated portrait child can be panned to its corners | Pan bounds now use the rotated bounding box of the child. Test failed before the fix (dx stuck at 0). |
 | [#520](https://github.com/bluefireteam/photo_view/issues/520) | Support Pinch Zoom on Desktop/Touchpad | no | Merged from upstream PR | none | Trackpad pinch handling comes from upstream PR #571. No test of ours yet. |
 | [#523](https://github.com/bluefireteam/photo_view/issues/523) | [BUG] Make PhotoViewController.scale should not be null | no | Not done | issue_triage_test.dart: #523 | Not reproduced: scale is non-null after the first frame. The request (non-nullable type) is an API change, not done. |
 | [#525](https://github.com/bluefireteam/photo_view/issues/525) | App crashes when zoom is pinched to maximum as a child of ColorFiltered widget | not yet | Not done | - | Not investigated yet. |

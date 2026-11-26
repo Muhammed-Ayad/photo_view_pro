@@ -21,6 +21,7 @@ Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credit
 - `onScaleStart`, `onScaleUpdate`, `controller.localToChild`.
 - `PhotoViewComputedScale.fitWidth`, `fitHeight`, `original`, `containedNoScaleUp`, `resolve`.
 - `onLongPress`.
+- Fix: pan bounds ignored rotation, so rotated images could not be panned to their corners (#519).
 
 ### Changed
 - Package name is `photo_view_pro`; import `package:photo_view_pro/photo_view_pro.dart`.
