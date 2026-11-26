@@ -5,7 +5,7 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 14, Fixed (verified): 5, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 70, How-to, see docs: 7
+Summary: Added (verified): 16, Fixed (verified): 5, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 68, How-to, see docs: 7
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
@@ -60,9 +60,9 @@ Summary: Added (verified): 14, Fixed (verified): 5, Merged from upstream PR: 3, 
 | [#417](https://github.com/bluefireteam/photo_view/issues/417) | If it's a photo taken and previewed, if progress is null, the screen will be black, and then the picture will be displayed[BUG] | not yet | Not done | - | Not investigated yet. |
 | [#419](https://github.com/bluefireteam/photo_view/issues/419) | Rounded corners | not yet | Not done | - | Not investigated yet. |
 | [#422](https://github.com/bluefireteam/photo_view/issues/422) | [FEATURE REQUEST] Let Users Over Drag At The Edges Instead of Clamping the Image Movement | n/a | Not done | none | Over-drag at the edges (bounce) not implemented. |
-| [#425](https://github.com/bluefireteam/photo_view/issues/425) | [FEATURE REQUEST] Double Tap to zoom in | not yet | Not done | - | Not investigated yet. |
+| [#425](https://github.com/bluefireteam/photo_view/issues/425) | [FEATURE REQUEST] Double Tap to zoom in | yes | Added (verified) | double_tap_drag_test.dart: zoom in/out, focal point fixed, single drag still pans, off with enableDoubleTap: false | Double tap then drag: down zooms in, up zooms out. Built on pointer events. Enabled together with enableDoubleTap. Test failed before the change. |
 | [#432](https://github.com/bluefireteam/photo_view/issues/432) | Detect changes in PageController.viewportFraction | not yet | Not done | - | Not investigated yet. |
-| [#434](https://github.com/bluefireteam/photo_view/issues/434) | Add double tap and drag to zoom | not yet | Not done | - | Not investigated yet. |
+| [#434](https://github.com/bluefireteam/photo_view/issues/434) | Add double tap and drag to zoom | yes | Added (verified) | double_tap_drag_test.dart | Same feature as #425. |
 | [#436](https://github.com/bluefireteam/photo_view/issues/436) | Samsung mobile phone double click zoom in and out of the problem [BUG] | not yet | Not done | - | Not investigated yet. |
 | [#440](https://github.com/bluefireteam/photo_view/issues/440) | [BUG]Gesture conflict | not yet | Not done | - | Not investigated yet. |
 | [#443](https://github.com/bluefireteam/photo_view/issues/443) | Null check operator used on a null value | no | Related change, not proven | image_wrapper_test.dart: switching provider after an error does not crash | Null-check crash in image wrapper; PR #575 reworks the state. Not reproduced on the unmodified code yet, so not claimed fixed. |

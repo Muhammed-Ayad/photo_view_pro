@@ -36,3 +36,6 @@ Run all versions: `tool/local_matrix.sh <version|current>` (copies lib/test to /
 
 ## Update 7:55 PM
 - Fixed #519 (rotated pan bounds) and #403 (clipBehavior). 67 tests, matrix green on 4 SDKs. Triage notes for #381, #192 (need device), #422 (not implemented). Next: #525, #425/#434, #422, more issues.
+
+## Update 8:45 PM
+- Added double tap + drag zoom (#425 #434), 78 tests, matrix green on all 4 SDKs. Remaining: #422 over-drag, #525, more triage, pana-style check, CI on GitHub (workflow exists, needs Actions run; private repo).

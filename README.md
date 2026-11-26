@@ -115,6 +115,7 @@ PhotoView(
 | `loop` | Gallery | `false` | wraps around |
 | `onScaleStart`, `onScaleUpdate` | PhotoView, page options | none | scale gesture callbacks |
 | `PhotoViewComputedScale.fitWidth/fitHeight/original` | scales | n/a | more computed scales; `.resolve(viewport, child)` returns the number |
+| double tap + drag | PhotoView, gallery | on with `enableDoubleTap` | drag down zooms in, up zooms out |
 | `onLongPress` | PhotoView, page options | none | long press with position and controller value |
 | `PhotoViewComputedScale.containedNoScaleUp` | scales | n/a | fit inside the viewport but never enlarge small content |
 | `controller.localToChild(point)` | controller | n/a | viewer point to child point |
@@ -136,7 +137,7 @@ flutter analyze
 `tool/local_matrix.sh <version>` runs analysis and tests against another Flutter
 SDK. CI (`.github/workflows/ci.yml`) runs Flutter 3.10.6, 3.19.6, 3.27.4 and
 stable on Linux, plus stable on Windows and macOS. Results so far (local run):
-73 tests pass on 3.10.6, 3.19.6, 3.27.4 and 3.50.1.
+78 tests pass on 3.10.6, 3.19.6, 3.27.4 and 3.50.1.
 
 Rule for fixes: reproduce with a failing test first, then fix. Every issue and its status
 is in [docs/VERIFICATION.md](docs/VERIFICATION.md). Anything not proven is marked so.

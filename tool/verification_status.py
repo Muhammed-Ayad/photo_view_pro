@@ -58,6 +58,8 @@ STATUS = {
  253: ('n/a','open','rotation_bounds_test.dart (same cause as #519)','Likely helped by the #519 fix. Not tested against the exact report.'),
  68: ('n/a','mitigated','triage4_test.dart: enablePanAlways / default clamp','Existing `enablePanAlways: true` turns clamping off (tested). No separate flag added.'),
  88: ('no','open','triage4_test.dart: tap inside customChild','Not reproduced: a GestureDetector inside customChild receives taps.'),
+ 425: ('yes','feature','double_tap_drag_test.dart: zoom in/out, focal point fixed, single drag still pans, off with enableDoubleTap: false','Double tap then drag: down zooms in, up zooms out. Built on pointer events. Enabled together with enableDoubleTap. Test failed before the change.'),
+ 434: ('yes','feature','double_tap_drag_test.dart','Same feature as #425.'),
 }
 
 # Problems found by us while testing (not open upstream issues).
