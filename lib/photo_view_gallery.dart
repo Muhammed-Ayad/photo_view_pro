@@ -17,6 +17,7 @@ import 'package:photo_view_pro/src/controller/photo_view_controller.dart';
 import 'package:photo_view_pro/src/controller/photo_view_scalestate_controller.dart';
 import 'package:photo_view_pro/src/core/photo_view_gesture_detector.dart';
 import 'package:photo_view_pro/src/photo_view_scale_state.dart';
+import 'package:photo_view_pro/src/photo_view_wheel_action.dart';
 import 'package:photo_view_pro/src/utils/photo_view_hero_attributes.dart';
 
 /// A type definition for a [Function] that receives a index after a page change in [PhotoViewGallery]
@@ -123,6 +124,8 @@ class PhotoViewGallery extends StatefulWidget {
     this.pageSnapping = true,
     this.loop = false,
     this.enableKeyboard = true,
+    this.enableDoubleTap = true,
+    this.wheelAction = PhotoViewWheelAction.zoom,
   })  : itemCount = null,
         builder = null,
         super(key: key);
@@ -151,6 +154,8 @@ class PhotoViewGallery extends StatefulWidget {
     this.pageSnapping = true,
     this.loop = false,
     this.enableKeyboard = true,
+    this.enableDoubleTap = true,
+    this.wheelAction = PhotoViewWheelAction.zoom,
   })  : pageOptions = null,
         assert(itemCount != null),
         assert(builder != null),
@@ -169,6 +174,12 @@ class PhotoViewGallery extends StatefulWidget {
   /// vertical gallery) while the gallery has focus. When the current image is
   /// zoomed in, the arrows pan it instead. Defaults to `true`.
   final bool enableKeyboard;
+
+  /// Mirror to [PhotoView.enableDoubleTap], applied to every page.
+  final bool enableDoubleTap;
+
+  /// Mirror to [PhotoView.wheelAction], applied to every page.
+  final PhotoViewWheelAction wheelAction;
 
   /// A list of options to describe the items in the gallery
   final List<PhotoViewGalleryPageOptions>? pageOptions;
@@ -346,6 +357,9 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             filterQuality: pageOption.filterQuality,
             basePosition: pageOption.basePosition,
             disableGestures: pageOption.disableGestures,
+            enableDoubleTap: widget.enableDoubleTap,
+            wheelAction: widget.wheelAction,
+            enableKeyboard: widget.enableKeyboard,
           )
         : PhotoView(
             key: ObjectKey(virtualIndex),
@@ -375,6 +389,9 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             filterQuality: pageOption.filterQuality,
             basePosition: pageOption.basePosition,
             disableGestures: pageOption.disableGestures,
+            enableDoubleTap: widget.enableDoubleTap,
+            wheelAction: widget.wheelAction,
+            enableKeyboard: widget.enableKeyboard,
             errorBuilder: pageOption.errorBuilder,
           );
 

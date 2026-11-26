@@ -3,6 +3,9 @@ analyzer:
     mixin_inherits_from_not_object: ignore
   exclude:
     - build/**
+    - android/**
+    - web/**
+    - linux/**
 linter:
   rules:
     - always_declare_return_types
