@@ -48,3 +48,6 @@ Run all versions: `tool/local_matrix.sh <version|current>` (copies lib/test to /
 
 ## Update 9:20 PM
 - Added resetOnRelease (#486), triage #116, #525. 81 tests, matrix green on 4 SDKs.
+
+## Update 10:30 PM
+- Fixed #346 (mouse swipe in gallery), #279 (gallery edge detection with non-centered basePosition). Example gif shrunk 10.6 MB to 2.4 MB (package archive now ~7 MB). 85 tests; matrix green on 4 SDKs.
