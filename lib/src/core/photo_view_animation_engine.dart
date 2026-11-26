@@ -28,6 +28,7 @@ class PhotoViewAnimationEngine {
     required this.controller,
     required this.vsync,
     required this.onBoundaries,
+    this.onBasePosition,
     required this.onScaleAnimationStatus,
   }) {
     // Initialize standard controller for time-based tweens
@@ -41,6 +42,12 @@ class PhotoViewAnimationEngine {
 
   /// Provider for the current layout boundaries (Viewport & Child Size).
   final ValueGetter<ScaleBoundaries> onBoundaries;
+
+  /// The alignment the content is scaled around (`PhotoView.basePosition`).
+  final ValueGetter<Alignment>? onBasePosition;
+
+  Offset _pivot(Size outerSize) =>
+      (onBasePosition?.call() ?? Alignment.center).alongSize(outerSize);
 
   /// Callback to notify Core when a standard animation starts/stops.
   final ValueChanged<AnimationStatus> onScaleAnimationStatus;
@@ -215,7 +222,7 @@ class PhotoViewAnimationEngine {
       _lastFocalPoint = effectiveFocalPoint;
 
       // Calculate Vector: Distance from Image Origin (Pivot + Pos) to Focal Point
-      final Offset pivotNode = Alignment.center.alongSize(boundaries.outerSize);
+      final Offset pivotNode = _pivot(boundaries.outerSize);
       _refVector = effectiveFocalPoint - (pivotNode + currentPos);
 
       // Start target from current reality
@@ -263,8 +270,7 @@ class PhotoViewAnimationEngine {
     if (diff.abs() < _kMinScaleSafety) {
       // Snap to exact target to avoid micro-drifting
       final double ratio = _zoomTarget! / _refScale;
-      final Offset pivotNode =
-          Alignment.center.alongSize(onBoundaries().outerSize);
+      final Offset pivotNode = _pivot(onBoundaries().outerSize);
 
       // Calculate final exact position
       final Offset idealPos =
@@ -286,8 +292,7 @@ class PhotoViewAnimationEngine {
 
     // Vector Math: Calculate new position to keep focal point stationary
     final double scaleRatio = newScale / _refScale;
-    final Offset pivotNode =
-        Alignment.center.alongSize(onBoundaries().outerSize);
+    final Offset pivotNode = _pivot(onBoundaries().outerSize);
 
     final Offset newPos =
         _lastFocalPoint! - (_refVector * scaleRatio) - pivotNode;

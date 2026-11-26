@@ -1,6 +1,6 @@
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from verification_status import STATUS
+from verification_status import STATUS, EXTRA
 root = os.path.dirname(os.path.dirname(__file__))
 issues = json.load(open(os.path.join(root, 'tool/issues_snapshot.json')))
 label = {'fixed': 'Fixed (verified)', 'feature': 'Added (verified)', 'merged': 'Merged from upstream PR',
@@ -19,5 +19,8 @@ out = ["# Verification table", "",
  "(or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.", "",
  "Summary: " + ", ".join(f"{label[k]}: {v}" for k, v in sorted(counts.items())), "",
  "| Issue | Title | Reproduced | Status | Test | Note |", "|---|---|---|---|---|---|"] + rows
+out += ["", "## Extra problems found while testing", "", "| Problem | Reproduced | Status | Test | Note |", "|---|---|---|---|---|"]
+for title, rep, st, test, note in EXTRA:
+    out.append(f"| {title} | {rep} | {label[st]} | {test} | {note} |")
 open(os.path.join(root, 'docs/VERIFICATION.md'), 'w').write("\n".join(out) + "\n")
 print(counts)

@@ -113,3 +113,12 @@ Summary: Added (verified): 12, Fixed (verified): 3, Merged from upstream PR: 4, 
 | [#569](https://github.com/bluefireteam/photo_view/issues/569) | tester.pumpAndSettle(...) times out when PhotoViewGallery is in widget tree | not yet | Not done | - | Not investigated yet. |
 | [#570](https://github.com/bluefireteam/photo_view/issues/570) | [BUG] _ImageWrapperState.build Null check operator used on a null value | no | Related change, not proven | image_wrapper_test.dart: switching provider after an error does not crash | Same as #443. |
 | [#573](https://github.com/bluefireteam/photo_view/issues/573) | [BUG] Hero animation breaks when source image fails (CachedNetworkImage / errorBuilder) | not yet | Not done | - | Not investigated yet. |
+
+## Extra problems found while testing
+
+| Problem | Reproduced | Status | Test | Note |
+|---|---|---|---|---|
+| Pinch zoom drifts when the viewer is not at the screen origin (global focal point mixed with a local origin) | yes | Fixed (verified) | gesture_repro_test.dart: REPRO pinch zoom keeps the focal point fixed | Failed before: point moved 23 px. Now uses the local focal point. Related to #116 (panning out of sync while zooming), not proven to be the same bug. |
+| Wheel / keyboard zoom (PR #571 engine) pivots around the viewport centre even when basePosition is not centered | yes | Fixed (verified) | desktop_input_test.dart: wheel zoom keeps the cursor point fixed, basePosition topLeft / bottomRight | Failed before: point moved from (75, 75) to (57, 93). Engine now takes basePosition. |
+| PhotoViewComputedScale ignored the multiplier in ==, so `contained * 2 == contained` | yes | Fixed (verified) | computed_scale_test.dart: multiplier is part of equality | Boundary recalculation could be skipped when only the multiplier changed. |
+| Gallery page gap (PR #574) math used the page index; wrong with loop | n/a | Fixed (verified) | gallery_loop_test.dart | Uses the virtual page index now. |

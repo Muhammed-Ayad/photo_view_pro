@@ -36,6 +36,7 @@ Future<void> _wheel(WidgetTester tester, Offset at, double dy) async {
 }
 
 void main() {
+  basePositionTests();
   testWidgets('wheel zooms in by default (issue #481)', (tester) async {
     final c = PhotoViewController();
     await tester.pumpWidget(_viewer(c));
@@ -150,4 +151,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(pages, [1, 0, 2]);
   });
+}
+
+void basePositionTests() {
+  for (final base in [Alignment.topLeft, Alignment.bottomRight]) {
+    testWidgets('wheel zoom keeps the cursor point fixed, basePosition $base',
+        (tester) async {
+      final c = PhotoViewController();
+      await tester.pumpWidget(Directionality(
+        textDirection: TextDirection.ltr,
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 400,
+            height: 400,
+            child: PhotoView.customChild(
+              controller: c,
+              childSize: const Size(200, 200),
+              basePosition: base,
+              maxScale: 20.0,
+              enablePanAlways: true,
+              child: const SizedBox(width: 200, height: 200),
+            ),
+          ),
+        ),
+      ));
+      await tester.pump();
+      const cursor = Offset(150, 150);
+      final before = c.localToChild(cursor)!;
+      for (var i = 0; i < 4; i++) {
+        await _wheel(tester, cursor, -100);
+      }
+      final after = c.localToChild(cursor)!;
+      expect((after - before).distance, lessThan(1.0),
+          reason: 'point moved from $before to $after');
+    });
+  }
 }

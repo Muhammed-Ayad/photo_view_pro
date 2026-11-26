@@ -341,6 +341,7 @@ class PhotoViewCoreState extends State<PhotoViewCore>
       controller: widget.controller,
       vsync: this,
       onBoundaries: () => widget.scaleBoundaries,
+      onBasePosition: () => widget.basePosition,
       onScaleAnimationStatus: onAnimationStatus,
     );
 
