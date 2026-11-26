@@ -42,7 +42,7 @@ void main() {
     expect(controller.scale, 2.0); // contained: 200px child -> 400px
 
     // Tap 100px right of the viewport center (viewport origin is 50,60).
-    final tap = const Offset(50 + 300, 60 + 200);
+    const tap = Offset(50 + 300, 60 + 200);
     await tester.tapAt(tap);
     await tester.pump(const Duration(milliseconds: 50));
     await tester.tapAt(tap);

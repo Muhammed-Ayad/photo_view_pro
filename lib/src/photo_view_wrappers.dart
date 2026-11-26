@@ -73,7 +73,6 @@ class _ImageWrapperState extends State<ImageWrapper> {
   ImageStreamListener? _imageStreamListener;
   ImageStream? _imageStream;
   ImageChunkEvent? _loadingProgress;
-  ImageInfo? _imageInfo;
   bool _loading = true;
   Size? _imageSize;
   Object? _lastException;
@@ -122,7 +121,6 @@ class _ImageWrapperState extends State<ImageWrapper> {
           info.image.height.toDouble(),
         );
         _loading = false;
-        _imageInfo = info;
 
         _loadingProgress = null;
         _lastException = null;

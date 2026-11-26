@@ -1,6 +1,6 @@
 library photo_view;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'package:photo_view/src/controller/photo_view_controller.dart';
 import 'package:photo_view/src/controller/photo_view_controller_base.dart';
@@ -519,7 +519,7 @@ class _PhotoViewState extends State<PhotoView>
       ) {
         final computedOuterSize = widget.customSize ?? constraints.biggest;
         final backgroundDecoration = widget.backgroundDecoration ??
-            const BoxDecoration(color: Colors.black);
+            const BoxDecoration(color: Color(0xFF000000));
 
         return widget._isCustomChild
             ? CustomChildWrapper(
