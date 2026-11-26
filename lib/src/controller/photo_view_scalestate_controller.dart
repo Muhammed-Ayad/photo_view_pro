@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart' show VoidCallback;
 import 'package:photo_view_pro/src/photo_view_scale_state.dart';
 import 'package:photo_view_pro/src/utils/ignorable_change_notifier.dart';
 
+/// Listener called when the scale changes, with the previous and next scale.
 typedef ScaleStateListener = void Function(double prevScale, double nextScale);
 
 /// A controller responsible only by [scaleState].

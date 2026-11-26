@@ -414,8 +414,14 @@ class PhotoView extends StatefulWidget {
   /// A pointer that will trigger a scale has stopped contacting the screen at a
   /// particular location.
   final PhotoViewImageScaleEndCallback? onScaleEnd;
+
+  /// Called when a pinch or pan gesture starts.
   final PhotoViewImageScaleStartCallback? onScaleStart;
+
+  /// Called on every update of a pinch or pan gesture.
   final PhotoViewImageScaleUpdateCallback? onScaleUpdate;
+
+  /// Called when the user long presses the viewer.
   final PhotoViewImageLongPressCallback? onLongPress;
 
   /// [HitTestBehavior] to be passed to the internal gesture detector.
@@ -430,6 +436,7 @@ class PhotoView extends StatefulWidget {
 
   // Removes gesture detector if `true`.
   // Useful when custom gesture detector is used in child widget.
+  /// Turns off every gesture, so the content can only be shown.
   final bool? disableGestures;
 
   /// Enable pan the widget even if it's smaller than the hole parent widget.

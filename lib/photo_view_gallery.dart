@@ -195,6 +195,7 @@ class PhotoViewGallery extends StatefulWidget {
   final ScrollPhysics? scrollPhysics;
 
   /// Mirror to [PhotoView.loadingBuilder]
+  /// Builds the widget shown while the image of this page loads.
   final LoadingBuilder? loadingBuilder;
 
   /// Mirror to [PhotoView.backgroundDecoration]
@@ -233,6 +234,7 @@ class PhotoViewGallery extends StatefulWidget {
   /// When user attempts to move it to the next element, focus will traverse to the next page in the page view.
   final bool allowImplicitScrolling;
 
+  /// Whether the pages snap to a full page after a swipe. See [PageView.pageSnapping].
   final bool pageSnapping;
 
   bool get _isBuilder => builder != null;
@@ -450,6 +452,7 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
 /// The [maxScale], [minScale] and [initialScale] options may be [double] or a [PhotoViewComputedScale] constant
 ///
 class PhotoViewGalleryPageOptions {
+  /// Options for a page that shows an [ImageProvider].
   PhotoViewGalleryPageOptions({
     Key? key,
     required this.imageProvider,
@@ -478,6 +481,7 @@ class PhotoViewGalleryPageOptions {
         childSize = null,
         assert(imageProvider != null);
 
+  /// Options for a page that shows any widget. [childSize] is required.
   PhotoViewGalleryPageOptions.customChild({
     required this.child,
     this.semanticLabel,
@@ -551,8 +555,14 @@ class PhotoViewGalleryPageOptions {
   /// Mirror to [PhotoView.onScaleUpdate]
   /// Mirror to [PhotoView.onLongPress]
   final PhotoViewImageScaleEndCallback? onScaleEnd;
+
+  /// Called when a pinch or pan gesture starts on this page.
   final PhotoViewImageScaleStartCallback? onScaleStart;
+
+  /// Called on every update of a pinch or pan gesture on this page.
   final PhotoViewImageScaleUpdateCallback? onScaleUpdate;
+
+  /// Called when the user long presses this page.
   final PhotoViewImageLongPressCallback? onLongPress;
 
   /// Mirror to [PhotoView.gestureDetectorBehavior]

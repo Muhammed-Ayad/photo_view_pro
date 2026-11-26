@@ -83,6 +83,7 @@ abstract class PhotoViewControllerBase<T extends PhotoViewControllerValue> {
 /// The state value stored and streamed by [PhotoViewController].
 @immutable
 class PhotoViewControllerValue {
+  /// Creates a snapshot of the viewer state.
   const PhotoViewControllerValue({
     required this.position,
     required this.scale,
@@ -90,9 +91,16 @@ class PhotoViewControllerValue {
     required this.rotationFocusPoint,
   });
 
+  /// Offset of the content from its base position, in logical pixels.
   final Offset position;
+
+  /// Current scale. Null until the viewer has computed its initial scale.
   final double? scale;
+
+  /// Rotation in radians.
   final double rotation;
+
+  /// The point the rotation is applied around, if any.
   final Offset? rotationFocusPoint;
 
   @override

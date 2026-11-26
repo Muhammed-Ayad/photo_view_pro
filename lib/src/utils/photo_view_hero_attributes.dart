@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 /// Data class that holds the attributes that are going to be passed to
 /// [PhotoViewImageWrapper]'s [Hero].
 class PhotoViewHeroAttributes {
+  /// Creates hero attributes. [tag] is required.
   const PhotoViewHeroAttributes({
     required this.tag,
     this.createRectTween,

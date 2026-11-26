@@ -11,12 +11,17 @@ class PhotoViewComputedScale {
   const PhotoViewComputedScale._internal(this._value, [this.multiplier = 1.0]);
 
   final String _value;
+
+  /// Factor applied to the computed scale.
   final double multiplier;
 
   @override
   String toString() => 'Enum.$_value';
 
+  /// Fits the whole content inside the viewer.
   static const contained = const PhotoViewComputedScale._internal('contained');
+
+  /// Fills the viewer, cropping the content when needed.
   static const covered = const PhotoViewComputedScale._internal('covered');
 
   /// The scale at which the child's width exactly fills the viewport width
@@ -67,10 +72,12 @@ class PhotoViewComputedScale {
     return base * multiplier;
   }
 
+  /// Returns this scale with its multiplier multiplied by [multiplier].
   PhotoViewComputedScale operator *(double multiplier) {
     return PhotoViewComputedScale._internal(_value, multiplier);
   }
 
+  /// Returns this scale with its multiplier divided by [divider].
   PhotoViewComputedScale operator /(double divider) {
     return PhotoViewComputedScale._internal(_value, 1 / divider);
   }

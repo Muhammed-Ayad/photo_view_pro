@@ -14,6 +14,7 @@ import 'package:photo_view_pro/src/utils/ignorable_change_notifier.dart';
 ///
 class PhotoViewController
     implements PhotoViewControllerBase<PhotoViewControllerValue> {
+  /// Creates a controller. [initialPosition], [initialRotation] and [initialScale] set the first value.
   PhotoViewController({
     Offset initialPosition = Offset.zero,
     double initialRotation = 0.0,
@@ -37,6 +38,7 @@ class PhotoViewController
 
   final IgnorableValueNotifier<PhotoViewControllerValue> _valueNotifier;
 
+  /// The value the controller starts with, used by [reset].
   late PhotoViewControllerValue initial;
 
   late StreamController<PhotoViewControllerValue> _outputCtrl;
