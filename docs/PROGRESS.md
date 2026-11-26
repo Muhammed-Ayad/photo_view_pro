@@ -29,3 +29,7 @@ Run all versions: `tool/local_matrix.sh <version|current>` (copies lib/test to /
 - README and CHANGELOG are written (update as features land); still: `example/README.md`, screenshots, API doc comments for new members.
 - Run the example on Linux desktop / Android build if possible; pana-style check (docs, example, platforms).
 - Do NOT publish to pub.dev. Do NOT post on the original repo. Repo stays private.
+
+## Update 6:55 PM
+- Added onLongPress (PhotoView + gallery) and containedNoScaleUp, with tests. 62 tests pass on Flutter 3.10.6, 3.19.6, 3.27.4 and current. Pushed.
+- Next: double-tap-and-drag zoom (#425, #434, needs a custom recognizer), trackpad tests for #571, more issue triage (#519, #403, #381, #192, #525, #422), example/README, API doc comments, README test count.
