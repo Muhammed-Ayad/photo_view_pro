@@ -21,7 +21,7 @@ Summary: Added (verified): 14, Fixed (verified): 4, Merged from upstream PR: 3, 
 | [#123](https://github.com/bluefireteam/photo_view/issues/123) | 360 Image View | not yet | Not done | - | Not investigated yet. |
 | [#140](https://github.com/bluefireteam/photo_view/issues/140) | Pixelated image (bad quality) when used with flutter_advanced_networkimage package | not yet | Not done | - | Not investigated yet. |
 | [#155](https://github.com/bluefireteam/photo_view/issues/155) | Tiles based images for hi res images | not yet | Not done | - | Not investigated yet. |
-| [#192](https://github.com/bluefireteam/photo_view/issues/192) | [BUG] PhotoView turns in black when zooming bigger than screen size | not yet | Not done | - | Not investigated yet. |
+| [#192](https://github.com/bluefireteam/photo_view/issues/192) | [BUG] PhotoView turns in black when zooming bigger than screen size | no | Not done | none | Black screen at very high zoom is a GPU/engine rendering report. Not reproducible in a widget test. Capping maxScale is the likely workaround. Needs a device. |
 | [#195](https://github.com/bluefireteam/photo_view/issues/195) | Make fling deceleration customizable | not yet | Not done | - | Not investigated yet. |
 | [#216](https://github.com/bluefireteam/photo_view/issues/216) | [BUG] in gallery, tap is always panning when zoomed | no | Not done | issue_triage2_test.dart: #216 | Not reproduced: a zoomed gallery page pans its image first and does not change page (tested with a touch drag). Real devices or fling may differ. |
 | [#220](https://github.com/bluefireteam/photo_view/issues/220) | [BUG] Wrapping PhotoViewGallery.builder inside GestureDetector, make GestureDetector not working on iOS | no | How-to, see docs | long_press_test.dart | Same as #358: built-in `onLongPress`. The wrapping problem itself was not tested. |
@@ -47,7 +47,7 @@ Summary: Added (verified): 14, Fixed (verified): 4, Merged from upstream PR: 3, 
 | [#367](https://github.com/bluefireteam/photo_view/issues/367) | Pass all page options directly to the page. | not yet | Not done | - | Not investigated yet. |
 | [#368](https://github.com/bluefireteam/photo_view/issues/368) | Improve page transition speed. | not yet | Not done | - | Not investigated yet. |
 | [#378](https://github.com/bluefireteam/photo_view/issues/378) | Loop gallery infinity | n/a | Added (verified) | gallery_loop_test.dart (3 tests) | `PhotoViewGallery(loop: true)`. |
-| [#381](https://github.com/bluefireteam/photo_view/issues/381) | [BUG] When the image width is below a certain size, a black background appears | not yet | Not done | - | Not investigated yet. |
+| [#381](https://github.com/bluefireteam/photo_view/issues/381) | [BUG] When the image width is below a certain size, a black background appears | no | Not done | none | Black background is a rendering report with no repro steps (2020, Flutter beta). Not reproducible in a widget test. Needs a device. |
 | [#383](https://github.com/bluefireteam/photo_view/issues/383) | [BUG] Unable to view the next picture | not yet | Not done | - | Not investigated yet. |
 | [#394](https://github.com/bluefireteam/photo_view/issues/394) | Double tap to zoom at mouse point or finger instead of base position. | yes | Fixed (verified) | gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point | Same fix as #82. |
 | [#395](https://github.com/bluefireteam/photo_view/issues/395) | [BUG] Double tap not returning to original scale when using PhotoViewGestureDetectorScope | not yet | Not done | - | Not investigated yet. |
@@ -59,7 +59,7 @@ Summary: Added (verified): 14, Fixed (verified): 4, Merged from upstream PR: 3, 
 | [#410](https://github.com/bluefireteam/photo_view/issues/410) | [BUG] customChild doesn't update | not yet | Not done | - | Not investigated yet. |
 | [#417](https://github.com/bluefireteam/photo_view/issues/417) | If it's a photo taken and previewed, if progress is null, the screen will be black, and then the picture will be displayed[BUG] | not yet | Not done | - | Not investigated yet. |
 | [#419](https://github.com/bluefireteam/photo_view/issues/419) | Rounded corners | not yet | Not done | - | Not investigated yet. |
-| [#422](https://github.com/bluefireteam/photo_view/issues/422) | [FEATURE REQUEST] Let Users Over Drag At The Edges Instead of Clamping the Image Movement | not yet | Not done | - | Not investigated yet. |
+| [#422](https://github.com/bluefireteam/photo_view/issues/422) | [FEATURE REQUEST] Let Users Over Drag At The Edges Instead of Clamping the Image Movement | n/a | Not done | none | Over-drag at the edges (bounce) not implemented. |
 | [#425](https://github.com/bluefireteam/photo_view/issues/425) | [FEATURE REQUEST] Double Tap to zoom in | not yet | Not done | - | Not investigated yet. |
 | [#432](https://github.com/bluefireteam/photo_view/issues/432) | Detect changes in PageController.viewportFraction | not yet | Not done | - | Not investigated yet. |
 | [#434](https://github.com/bluefireteam/photo_view/issues/434) | Add double tap and drag to zoom | not yet | Not done | - | Not investigated yet. |

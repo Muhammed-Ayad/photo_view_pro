@@ -48,6 +48,9 @@ STATUS = {
  220: ('no','question','long_press_test.dart','Same as #358: built-in `onLongPress`. The wrapping problem itself was not tested.'),
  566: ('n/a','feature','computed_scale_test.dart: initialScale fitWidth; long_press_test.dart: containedNoScaleUp','`fitWidth` fills the width; `containedNoScaleUp` never enlarges small images.'),
  519: ('yes','fixed','rotation_bounds_test.dart: rotated portrait child can be panned to its corners','Pan bounds now use the rotated bounding box of the child. Test failed before the fix (dx stuck at 0).'),
+ 381: ('no','open','none','Black background is a rendering report with no repro steps (2020, Flutter beta). Not reproducible in a widget test. Needs a device.'),
+ 192: ('no','open','none','Black screen at very high zoom is a GPU/engine rendering report. Not reproducible in a widget test. Capping maxScale is the likely workaround. Needs a device.'),
+ 422: ('n/a','open','none','Over-drag at the edges (bounce) not implemented.'),
 }
 
 # Problems found by us while testing (not open upstream issues).
