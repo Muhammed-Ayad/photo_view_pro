@@ -63,6 +63,7 @@ STATUS = {
  525: ('no','open','none','Crash/lag at max zoom inside ColorFiltered is a GPU memory report. Not reproducible in a widget test. Needs a device.'),
  116: ('no','open','triage5_test.dart: never faster than fingers','Not reproduced: two-finger pan moved 34 of 50 px (touch slop), never more than the fingers. Real-device feel not tested.'),
  486: ('yes','feature','reset_on_release_test.dart: resets when true, keeps zoom by default','New `resetOnRelease` on PhotoView (not on gallery page options yet).'),
+ 279: ('yes','fixed','gallery_baseposition_test.dart: pans first at the left edge, pages at the far edge','Edge detection used the wrong sign for non-centered basePosition, so the gallery paged instead of panning. Test failed before the fix (position stayed 0).'),
 }
 
 # Problems found by us while testing (not open upstream issues).

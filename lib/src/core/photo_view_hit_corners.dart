@@ -12,7 +12,7 @@ mixin HitCornersDetector on PhotoViewControllerDelegate {
     }
     final x = -position.dx;
     final cornersX = this.cornersX();
-    return HitCorners(x <= cornersX.min, x >= cornersX.max);
+    return HitCorners(x <= -cornersX.max, x >= -cornersX.min);
   }
 
   HitCorners _hitCornersY() {
@@ -23,7 +23,7 @@ mixin HitCornersDetector on PhotoViewControllerDelegate {
     }
     final y = -position.dy;
     final cornersY = this.cornersY();
-    return HitCorners(y <= cornersY.min, y >= cornersY.max);
+    return HitCorners(y <= -cornersY.max, y >= -cornersY.min);
   }
 
   bool _shouldMoveAxis(

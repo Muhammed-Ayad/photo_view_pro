@@ -5,7 +5,7 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 17, Fixed (verified): 5, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 67, How-to, see docs: 7
+Summary: Added (verified): 17, Fixed (verified): 6, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 66, How-to, see docs: 7
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
@@ -30,7 +30,7 @@ Summary: Added (verified): 17, Fixed (verified): 5, Merged from upstream PR: 3, 
 | [#262](https://github.com/bluefireteam/photo_view/issues/262) | Make tap positons regard the image, not the screen. | n/a | Added (verified) | callbacks_and_coordinates_test.dart: localToChild | `controller.localToChild(point)`. |
 | [#263](https://github.com/bluefireteam/photo_view/issues/263) | Allow PhotoViewGestureDetector to test and resolve gestures along any axis simultaniously. | not yet | Not done | - | Not investigated yet. |
 | [#276](https://github.com/bluefireteam/photo_view/issues/276) | How to handle Futures in PhotoViewGallery.builder ? | not yet | Not done | - | Not investigated yet. |
-| [#279](https://github.com/bluefireteam/photo_view/issues/279) | Large landscape photo left align problem | not yet | Not done | - | Not investigated yet. |
+| [#279](https://github.com/bluefireteam/photo_view/issues/279) | Large landscape photo left align problem | yes | Fixed (verified) | gallery_baseposition_test.dart: pans first at the left edge, pages at the far edge | Edge detection used the wrong sign for non-centered basePosition, so the gallery paged instead of panning. Test failed before the fix (position stayed 0). |
 | [#283](https://github.com/bluefireteam/photo_view/issues/283) | [BUG] Delay around 0.4s with GestureDetector in PhotoView.customChild | yes | Added (verified) | gesture_repro_test.dart: default tap delay / enableDoubleTap false | The 0.4 s tap delay is the double-tap window; `enableDoubleTap: false` removes it. |
 | [#284](https://github.com/bluefireteam/photo_view/issues/284) | [BUG] Zoom out the image will generate mosaic | not yet | Not done | - | Not investigated yet. |
 | [#296](https://github.com/bluefireteam/photo_view/issues/296) | How to zoom diabled? | n/a | How-to, see docs | issue_triage_test.dart: #296 minScale == maxScale | Use `minScale == maxScale`, or `disableGestures: true`. |
