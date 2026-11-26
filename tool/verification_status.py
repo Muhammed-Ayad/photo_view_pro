@@ -60,6 +60,7 @@ STATUS = {
  88: ('no','open','triage4_test.dart: tap inside customChild','Not reproduced: a GestureDetector inside customChild receives taps.'),
  425: ('yes','feature','double_tap_drag_test.dart: zoom in/out, focal point fixed, single drag still pans, off with enableDoubleTap: false','Double tap then drag: down zooms in, up zooms out. Built on pointer events. Enabled together with enableDoubleTap. Test failed before the change.'),
  434: ('yes','feature','double_tap_drag_test.dart','Same feature as #425.'),
+ 525: ('no','open','none','Crash/lag at max zoom inside ColorFiltered is a GPU memory report. Not reproducible in a widget test. Needs a device.'),
 }
 
 # Problems found by us while testing (not open upstream issues).

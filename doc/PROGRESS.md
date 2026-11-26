@@ -39,3 +39,9 @@ Run all versions: `tool/local_matrix.sh <version|current>` (copies lib/test to /
 
 ## Update 8:45 PM
 - Added double tap + drag zoom (#425 #434), 78 tests, matrix green on all 4 SDKs. Remaining: #422 over-drag, #525, more triage, pana-style check, CI on GitHub (workflow exists, needs Actions run; private repo).
+
+## Update 9:05 PM
+- docs/ renamed to doc/ (pub layout). .pubignore keeps PROGRESS/ANNOUNCEMENT/tool out of the package. `flutter pub publish --dry-run`: 0 warnings (archive 15 MB because of example/assets/neat.gif, 10 MB; consider shrinking before publishing).
+- public_member_api_docs lint: ~218 hits, mostly internal src files. Document the exported API (photo_view.dart, photo_view_gallery.dart, controller classes) if time allows.
+- CI workflow not verified on GitHub (private repo, no Actions access with the deploy key).
+- Still open: #422 over-drag, more triage.
