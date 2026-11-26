@@ -40,6 +40,9 @@ STATUS = {
  85:  ('n/a','question','issue_triage_test.dart: #85 strictScale (2 tests)','Already supported by `strictScale: true` (upstream #537); test proves no overshoot, and that overshoot springs back without it.'),
  296: ('n/a','question','issue_triage_test.dart: #296 minScale == maxScale','Use `minScale == maxScale`, or `disableGestures: true`.'),
  523: ('no','open','issue_triage_test.dart: #523','Not reproduced: scale is non-null after the first frame. The request (non-nullable type) is an API change, not done.'),
+ 510: ('no','open','issue_triage2_test.dart: #510','Not reproduced: with `enableRotation: false` a twisting pinch gave rotation 0.0 (viewer inside a Stack). Reporter may use a different setup.'),
+ 485: ('yes','question','issue_triage2_test.dart: #485','Double tap resets rotation to 0. That is how the scale-state animation works. Not changed; tell us if you want to keep the rotation.'),
+ 216: ('no','open','issue_triage2_test.dart: #216','Not reproduced: a zoomed gallery page pans its image first and does not change page (tested with a touch drag). Real devices or fling may differ.'),
 }
 
 # Problems found by us while testing (not open upstream issues).

@@ -5,7 +5,7 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 77, How-to, see docs: 4
+Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 76, How-to, see docs: 5
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
@@ -23,7 +23,7 @@ Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#155](https://github.com/bluefireteam/photo_view/issues/155) | Tiles based images for hi res images | not yet | Not done | - | Not investigated yet. |
 | [#192](https://github.com/bluefireteam/photo_view/issues/192) | [BUG] PhotoView turns in black when zooming bigger than screen size | not yet | Not done | - | Not investigated yet. |
 | [#195](https://github.com/bluefireteam/photo_view/issues/195) | Make fling deceleration customizable | not yet | Not done | - | Not investigated yet. |
-| [#216](https://github.com/bluefireteam/photo_view/issues/216) | [BUG] in gallery, tap is always panning when zoomed | not yet | Not done | - | Not investigated yet. |
+| [#216](https://github.com/bluefireteam/photo_view/issues/216) | [BUG] in gallery, tap is always panning when zoomed | no | Not done | issue_triage2_test.dart: #216 | Not reproduced: a zoomed gallery page pans its image first and does not change page (tested with a touch drag). Real devices or fling may differ. |
 | [#220](https://github.com/bluefireteam/photo_view/issues/220) | [BUG] Wrapping PhotoViewGallery.builder inside GestureDetector, make GestureDetector not working on iOS | not yet | Not done | - | Not investigated yet. |
 | [#253](https://github.com/bluefireteam/photo_view/issues/253) | Rotated image should be scrollable naturally | not yet | Not done | - | Not investigated yet. |
 | [#256](https://github.com/bluefireteam/photo_view/issues/256) | Support for HEIF and HEIC formats | not yet | Not done | - | Not investigated yet. |
@@ -69,7 +69,7 @@ Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#477](https://github.com/bluefireteam/photo_view/issues/477) | onScaleChanged scale state doesn't change immediately after page in gallery is changed. | not yet | Not done | - | Not investigated yet. |
 | [#480](https://github.com/bluefireteam/photo_view/issues/480) | web - mouse click hold drag swipe of image | no | Merged from upstream PR | none | Mouse drag panning comes from upstream PR #571 (desktop pointer handling). No test of ours yet. |
 | [#481](https://github.com/bluefireteam/photo_view/issues/481) | Zoom with mouse wheel | n/a | Added (verified) | desktop_input_test.dart: wheel zooms in by default; wheel zoom keeps the point under the cursor fixed | `wheelAction: PhotoViewWheelAction.zoom` (default). |
-| [#485](https://github.com/bluefireteam/photo_view/issues/485) | [BUG] Double tap to zoom reinit rotation | not yet | Not done | - | Not investigated yet. |
+| [#485](https://github.com/bluefireteam/photo_view/issues/485) | [BUG] Double tap to zoom reinit rotation | yes | How-to, see docs | issue_triage2_test.dart: #485 | Double tap resets rotation to 0. That is how the scale-state animation works. Not changed; tell us if you want to keep the rotation. |
 | [#486](https://github.com/bluefireteam/photo_view/issues/486) | [Feature] reset image size when fingers were released | not yet | Not done | - | Not investigated yet. |
 | [#487](https://github.com/bluefireteam/photo_view/issues/487) | Strange swiping experience release build vs. debug build | not yet | Not done | - | Not investigated yet. |
 | [#488](https://github.com/bluefireteam/photo_view/issues/488) | [BUG] when CupertinoPageRoute pop | not yet | Not done | - | Not investigated yet. |
@@ -79,7 +79,7 @@ Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#493](https://github.com/bluefireteam/photo_view/issues/493) | [BUG] Rotation of image not working in Web | not yet | Not done | - | Not investigated yet. |
 | [#507](https://github.com/bluefireteam/photo_view/issues/507) | Loading widget is not shown when the imageProvider changed[BUG] | not by us | Merged from upstream PR | image_wrapper_test.dart: shows the loading builder when the provider changes | Upstream PR #575 (tests come from that PR). |
 | [#509](https://github.com/bluefireteam/photo_view/issues/509) | PhotoViewGallery.builder uses customChild how to zoom pictures? | not yet | Not done | - | Not investigated yet. |
-| [#510](https://github.com/bluefireteam/photo_view/issues/510) | [BUG] Disable Rotation failed in the Stack widget. | not yet | Not done | - | Not investigated yet. |
+| [#510](https://github.com/bluefireteam/photo_view/issues/510) | [BUG] Disable Rotation failed in the Stack widget. | no | Not done | issue_triage2_test.dart: #510 | Not reproduced: with `enableRotation: false` a twisting pinch gave rotation 0.0 (viewer inside a Stack). Reporter may use a different setup. |
 | [#511](https://github.com/bluefireteam/photo_view/issues/511) | [BUG] Null check operator used on a null value | no | Related change, not proven | image_wrapper_test.dart: switching provider after an error does not crash | Same as #443. |
 | [#515](https://github.com/bluefireteam/photo_view/issues/515) | Is it possible to limit the movement of child widget upto the boundaries of PhotoView.customChild? | not yet | Not done | - | Not investigated yet. |
 | [#516](https://github.com/bluefireteam/photo_view/issues/516) | How can I make the second double tap to zoom out instead of zooming in? | n/a | How-to, see docs | issue_triage_test.dart: #516 documented default; #516/#540 custom scaleStateCycle | Default cycle is initial, covering, original size, initial. For a two-state toggle pass `scaleStateCycle`. Test shows it works. |
