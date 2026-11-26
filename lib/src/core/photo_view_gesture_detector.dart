@@ -137,6 +137,9 @@ class PhotoViewGestureRecognizer extends ScaleGestureRecognizer {
       _computeEvent(event);
       _updateDistances();
       _decideIfWeAcceptEvent(event);
+      if (_shouldYieldToParent(event)) {
+        return;
+      }
     }
     super.handleEvent(event);
   }
@@ -162,6 +165,23 @@ class PhotoViewGestureRecognizer extends ScaleGestureRecognizer {
       focalPoint += _pointerLocations[pointer]!;
     _currentFocalPoint =
         count > 0 ? focalPoint / count.toDouble() : Offset.zero;
+  }
+
+  /// A mouse has a much smaller pan slop than touch, so the scale recognizer
+  /// would win the arena before a parent [PageView] can start its drag. When
+  /// the content cannot move along the parent's axis, stay out of the way
+  /// (#346).
+  bool _shouldYieldToParent(PointerEvent event) {
+    if (event is! PointerMoveEvent ||
+        event.kind != PointerDeviceKind.mouse ||
+        _pointerLocations.length > 1) {
+      return false;
+    }
+    final move = _initialFocalPoint! - _currentFocalPoint!;
+    final main = validateAxis == Axis.vertical ? move.dy : move.dx;
+    final cross = validateAxis == Axis.vertical ? move.dx : move.dy;
+    return main.abs() >= cross.abs() &&
+        !hitDetector!.shouldMove(move, validateAxis!);
   }
 
   void _decideIfWeAcceptEvent(PointerEvent event) {

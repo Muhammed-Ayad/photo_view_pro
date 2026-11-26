@@ -5,7 +5,7 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 17, Fixed (verified): 6, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 66, How-to, see docs: 7
+Summary: Added (verified): 17, Fixed (verified): 7, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 65, How-to, see docs: 7
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
@@ -39,7 +39,7 @@ Summary: Added (verified): 17, Fixed (verified): 6, Merged from upstream PR: 3, 
 | [#332](https://github.com/bluefireteam/photo_view/issues/332) | Controllers are ideally unshareable. | not yet | Not done | - | Not investigated yet. |
 | [#333](https://github.com/bluefireteam/photo_view/issues/333) | [BUG 0.10.2]customChild‘s child's initState func will run three times | not yet | Not done | - | Not investigated yet. |
 | [#341](https://github.com/bluefireteam/photo_view/issues/341) | Exception occurs. | not yet | Not done | - | Not investigated yet. |
-| [#346](https://github.com/bluefireteam/photo_view/issues/346) | Flutter Web: Can't swipe images in Gallery | not yet | Not done | - | Not investigated yet. |
+| [#346](https://github.com/bluefireteam/photo_view/issues/346) | Flutter Web: Can't swipe images in Gallery | yes | Fixed (verified) | gallery_mouse_swipe_test.dart: mouse swipe changes page, mouse still pans zoomed page | Mouse drags were not scrolling the PageView (Flutter default) and the scale recognizer won the arena for a mouse. Fixed both. Test failed before the fix (page stayed 0). Real browser not tested. |
 | [#347](https://github.com/bluefireteam/photo_view/issues/347) | Question: How to reload failed image? | not yet | Not done | - | Not investigated yet. |
 | [#358](https://github.com/bluefireteam/photo_view/issues/358) | [BUG]Wrapping PhotoViewGallery.builder inside GestureDetector, make GestureDetector onLongPress not working on iOS | no | How-to, see docs | long_press_test.dart | Use the built-in `onLongPress` instead of wrapping the gallery in a GestureDetector. The wrapping problem itself was not tested. |
 | [#359](https://github.com/bluefireteam/photo_view/issues/359) | Show Assets from Multi image picker in PhotoViewGallery | not yet | Not done | - | Not investigated yet. |
@@ -48,7 +48,7 @@ Summary: Added (verified): 17, Fixed (verified): 6, Merged from upstream PR: 3, 
 | [#368](https://github.com/bluefireteam/photo_view/issues/368) | Improve page transition speed. | not yet | Not done | - | Not investigated yet. |
 | [#378](https://github.com/bluefireteam/photo_view/issues/378) | Loop gallery infinity | n/a | Added (verified) | gallery_loop_test.dart (3 tests) | `PhotoViewGallery(loop: true)`. |
 | [#381](https://github.com/bluefireteam/photo_view/issues/381) | [BUG] When the image width is below a certain size, a black background appears | no | Not done | none | Black background is a rendering report with no repro steps (2020, Flutter beta). Not reproducible in a widget test. Needs a device. |
-| [#383](https://github.com/bluefireteam/photo_view/issues/383) | [BUG] Unable to view the next picture | not yet | Not done | - | Not investigated yet. |
+| [#383](https://github.com/bluefireteam/photo_view/issues/383) | [BUG] Unable to view the next picture | no | Not done | gallery_mouse_swipe_test.dart: touch swipe through 3 pages | Not reproduced, same test as #541. |
 | [#394](https://github.com/bluefireteam/photo_view/issues/394) | Double tap to zoom at mouse point or finger instead of base position. | yes | Fixed (verified) | gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point | Same fix as #82. |
 | [#395](https://github.com/bluefireteam/photo_view/issues/395) | [BUG] Double tap not returning to original scale when using PhotoViewGestureDetectorScope | not yet | Not done | - | Not investigated yet. |
 | [#403](https://github.com/bluefireteam/photo_view/issues/403) | [BUG] The image zoomed is "under" the other widgets | yes | Fixed (verified) | clip_test.dart: zoomed content is clipped by default | PhotoView had no clip, so zoomed content painted over other widgets. New `clipBehavior` (default Clip.hardEdge). Test showed no ClipRect before. Visual overlap itself was not checked on a device. |
@@ -95,7 +95,7 @@ Summary: Added (verified): 17, Fixed (verified): 6, Merged from upstream PR: 3, 
 | [#538](https://github.com/bluefireteam/photo_view/issues/538) | [BUG] It only zooms into the center of the picture | yes | Fixed (verified) | gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point | Same fix as #82. |
 | [#539](https://github.com/bluefireteam/photo_view/issues/539) | [BUG] 537 is not published on pub dev | not yet | Not done | - | Not investigated yet. |
 | [#540](https://github.com/bluefireteam/photo_view/issues/540) | [BUG] the scaleStateCycle only works when the image is in minScale and also when tapped on the bottom corners of the screen | no | How-to, see docs | issue_triage_test.dart: #516/#540 custom scaleStateCycle is honored from any state | Not reproduced: a custom cycle works from the initial state and from the zoomed state in the test. |
-| [#541](https://github.com/bluefireteam/photo_view/issues/541) | [BUG] Swiping through gallery doesn't work sometimes | not yet | Not done | - | Not investigated yet. |
+| [#541](https://github.com/bluefireteam/photo_view/issues/541) | [BUG] Swiping through gallery doesn't work sometimes | no | Not done | gallery_mouse_swipe_test.dart: touch swipe through 3 pages | Not reproduced with touch: three pages swipe fine in a widget test. Intermittent real-device failures not tested. |
 | [#544](https://github.com/bluefireteam/photo_view/issues/544) | hello, when I use custom child,the image size can not be set | not yet | Not done | - | Not investigated yet. |
 | [#545](https://github.com/bluefireteam/photo_view/issues/545) | Do you support displaying long images(支持超长图片展示吗) | n/a | Added (verified) | computed_scale_test.dart: initialScale: fitWidth | Long images: use `fitWidth`. |
 | [#546](https://github.com/bluefireteam/photo_view/issues/546) | Example for getting pixel location on image, on onTap | n/a | Added (verified) | callbacks_and_coordinates_test.dart: localToChild | `controller.localToChild(tap.localPosition)` gives the pixel in the image. |

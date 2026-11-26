@@ -21,6 +21,7 @@ Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credit
 - `onScaleStart`, `onScaleUpdate`, `controller.localToChild`.
 - `PhotoViewComputedScale.fitWidth`, `fitHeight`, `original`, `containedNoScaleUp`, `resolve`.
 - `onLongPress`.
+- Fix: the gallery can be swiped with a mouse or trackpad (web and desktop) (#346).
 - Fix: with a non-centered `basePosition` the gallery paged instead of panning a zoomed image (#279).
 - `resetOnRelease`: animate back to the initial scale when the fingers are lifted (#486).
 - Double tap then drag to zoom (down zooms in, up zooms out), active when `enableDoubleTap` is true (#425, #434).

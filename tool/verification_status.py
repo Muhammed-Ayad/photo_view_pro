@@ -64,6 +64,9 @@ STATUS = {
  116: ('no','open','triage5_test.dart: never faster than fingers','Not reproduced: two-finger pan moved 34 of 50 px (touch slop), never more than the fingers. Real-device feel not tested.'),
  486: ('yes','feature','reset_on_release_test.dart: resets when true, keeps zoom by default','New `resetOnRelease` on PhotoView (not on gallery page options yet).'),
  279: ('yes','fixed','gallery_baseposition_test.dart: pans first at the left edge, pages at the far edge','Edge detection used the wrong sign for non-centered basePosition, so the gallery paged instead of panning. Test failed before the fix (position stayed 0).'),
+ 346: ('yes','fixed','gallery_mouse_swipe_test.dart: mouse swipe changes page, mouse still pans zoomed page','Mouse drags were not scrolling the PageView (Flutter default) and the scale recognizer won the arena for a mouse. Fixed both. Test failed before the fix (page stayed 0). Real browser not tested.'),
+ 541: ('no','open','gallery_mouse_swipe_test.dart: touch swipe through 3 pages','Not reproduced with touch: three pages swipe fine in a widget test. Intermittent real-device failures not tested.'),
+ 383: ('no','open','gallery_mouse_swipe_test.dart: touch swipe through 3 pages','Not reproduced, same test as #541.'),
 }
 
 # Problems found by us while testing (not open upstream issues).

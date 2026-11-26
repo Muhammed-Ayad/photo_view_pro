@@ -1,5 +1,6 @@
 library photo_view_pro_gallery;
 
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:photo_view_pro/photo_view.dart'
@@ -319,16 +320,27 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
     // Enable corner hit test
     final gallery = PhotoViewGestureDetectorScope(
       axis: widget.scrollDirection,
-      child: PageView.builder(
-        reverse: widget.reverse,
-        controller: _controller,
-        onPageChanged: widget.onPageChanged == null ? null : _onPageChanged,
-        itemCount: widget.loop ? itemCount * _loopRepeats : itemCount,
-        itemBuilder: _buildItem,
-        scrollDirection: widget.scrollDirection,
-        physics: widget.scrollPhysics,
-        allowImplicitScrolling: widget.allowImplicitScrolling,
-        pageSnapping: widget.pageSnapping,
+      child: ScrollConfiguration(
+        // Flutter 2.5+ leaves mouse and trackpad out of drag scrolling. A
+        // gallery should be swipeable with them too (#346).
+        behavior: ScrollConfiguration.of(context).copyWith(dragDevices: {
+          PointerDeviceKind.touch,
+          PointerDeviceKind.mouse,
+          PointerDeviceKind.stylus,
+          PointerDeviceKind.invertedStylus,
+          PointerDeviceKind.trackpad,
+        }),
+        child: PageView.builder(
+          reverse: widget.reverse,
+          controller: _controller,
+          onPageChanged: widget.onPageChanged == null ? null : _onPageChanged,
+          itemCount: widget.loop ? itemCount * _loopRepeats : itemCount,
+          itemBuilder: _buildItem,
+          scrollDirection: widget.scrollDirection,
+          physics: widget.scrollPhysics,
+          allowImplicitScrolling: widget.allowImplicitScrolling,
+          pageSnapping: widget.pageSnapping,
+        ),
       ),
     );
     if (!widget.enableKeyboard) {

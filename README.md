@@ -138,7 +138,7 @@ flutter analyze
 `tool/local_matrix.sh <version>` runs analysis and tests against another Flutter
 SDK. CI (`.github/workflows/ci.yml`) runs Flutter 3.10.6, 3.19.6, 3.27.4 and
 stable on Linux, plus stable on Windows and macOS. Results so far (local run):
-82 tests pass on 3.10.6, 3.19.6, 3.27.4 and 3.50.1.
+85 tests pass on 3.10.6, 3.19.6, 3.27.4 and 3.50.1.
 
 Rule for fixes: reproduce with a failing test first, then fix. Every issue and its status
 is in [doc/VERIFICATION.md](doc/VERIFICATION.md). Anything not proven is marked so.
