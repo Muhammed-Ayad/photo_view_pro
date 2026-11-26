@@ -69,6 +69,8 @@ STATUS = {
  383: ('no','open','gallery_mouse_swipe_test.dart: touch swipe through 3 pages','Not reproduced, same test as #541.'),
  313: ('no','open','gallery_resize_test.dart','Not reproduced: the gallery keeps page 2 when the size changes from portrait to landscape. Real rotation on a device not tested.'),
  509: ('n/a','question','gallery_zoom_test.dart','Use `PhotoViewGalleryPageOptions.customChild`; pinch zoom works (tested).'),
+ 395: ('no','open','double_tap_cycle_test.dart','Not reproduced: inside a PhotoViewGestureDetectorScope the double tap cycle goes 2.0, 4.0, 2.0, 4.0 (returns to start).'),
+ 263: ('n/a','open','none','Enhancement for cross-axis gesture arbitration with Dismissible. Not implemented.'),
 }
 
 # Problems found by us while testing (not open upstream issues).
