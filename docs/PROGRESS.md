@@ -33,3 +33,6 @@ Run all versions: `tool/local_matrix.sh <version|current>` (copies lib/test to /
 ## Update 6:55 PM
 - Added onLongPress (PhotoView + gallery) and containedNoScaleUp, with tests. 62 tests pass on Flutter 3.10.6, 3.19.6, 3.27.4 and current. Pushed.
 - Next: double-tap-and-drag zoom (#425, #434, needs a custom recognizer), trackpad tests for #571, more issue triage (#519, #403, #381, #192, #525, #422), example/README, API doc comments, README test count.
+
+## Update 7:55 PM
+- Fixed #519 (rotated pan bounds) and #403 (clipBehavior). 67 tests, matrix green on 4 SDKs. Triage notes for #381, #192 (need device), #422 (not implemented). Next: #525, #425/#434, #422, more issues.

@@ -271,6 +271,7 @@ class PhotoView extends StatefulWidget {
     this.errorBuilder,
     this.enablePanAlways,
     this.enableDoubleTap,
+    this.clipBehavior = Clip.hardEdge,
     this.wheelAction,
     this.enableKeyboard,
     this.strictScale,
@@ -313,6 +314,7 @@ class PhotoView extends StatefulWidget {
     this.disableGestures,
     this.enablePanAlways,
     this.enableDoubleTap,
+    this.clipBehavior = Clip.hardEdge,
     this.wheelAction,
     this.enableKeyboard,
     this.strictScale,
@@ -437,6 +439,11 @@ class PhotoView extends StatefulWidget {
   /// the double-tap window.
   final bool? enableDoubleTap;
 
+  /// How zoomed content that goes past the viewer is clipped. Defaults to
+  /// [Clip.hardEdge], so a zoomed image no longer paints over neighbouring
+  /// widgets. Use [Clip.none] for the old behaviour.
+  final Clip clipBehavior;
+
   /// What the mouse wheel does. Defaults to [PhotoViewWheelAction.zoom].
   final PhotoViewWheelAction? wheelAction;
 
@@ -544,7 +551,7 @@ class _PhotoViewState extends State<PhotoView>
         final backgroundDecoration = widget.backgroundDecoration ??
             const BoxDecoration(color: Color(0xFF000000));
 
-        return widget._isCustomChild
+        final Widget content = widget._isCustomChild
             ? CustomChildWrapper(
                 child: widget.child,
                 childSize: widget.childSize,
@@ -610,6 +617,9 @@ class _PhotoViewState extends State<PhotoView>
                 enableKeyboard: widget.enableKeyboard,
                 strictScale: widget.strictScale,
               );
+        return widget.clipBehavior == Clip.none
+            ? content
+            : ClipRect(clipBehavior: widget.clipBehavior, child: content);
       },
     );
   }

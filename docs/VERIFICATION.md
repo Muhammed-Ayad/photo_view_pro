@@ -5,7 +5,7 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 14, Fixed (verified): 4, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 72, How-to, see docs: 7
+Summary: Added (verified): 14, Fixed (verified): 5, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 71, How-to, see docs: 7
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
@@ -51,7 +51,7 @@ Summary: Added (verified): 14, Fixed (verified): 4, Merged from upstream PR: 3, 
 | [#383](https://github.com/bluefireteam/photo_view/issues/383) | [BUG] Unable to view the next picture | not yet | Not done | - | Not investigated yet. |
 | [#394](https://github.com/bluefireteam/photo_view/issues/394) | Double tap to zoom at mouse point or finger instead of base position. | yes | Fixed (verified) | gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point | Same fix as #82. |
 | [#395](https://github.com/bluefireteam/photo_view/issues/395) | [BUG] Double tap not returning to original scale when using PhotoViewGestureDetectorScope | not yet | Not done | - | Not investigated yet. |
-| [#403](https://github.com/bluefireteam/photo_view/issues/403) | [BUG] The image zoomed is "under" the other widgets | not yet | Not done | - | Not investigated yet. |
+| [#403](https://github.com/bluefireteam/photo_view/issues/403) | [BUG] The image zoomed is "under" the other widgets | yes | Fixed (verified) | clip_test.dart: zoomed content is clipped by default | PhotoView had no clip, so zoomed content painted over other widgets. New `clipBehavior` (default Clip.hardEdge). Test showed no ClipRect before. Visual overlap itself was not checked on a device. |
 | [#404](https://github.com/bluefireteam/photo_view/issues/404) | [RFC] Callbacks as Notifications | not yet | Not done | - | Not investigated yet. |
 | [#406](https://github.com/bluefireteam/photo_view/issues/406) | [BUG] AssertionError_throwNew when first launch the PhotoView; | not yet | Not done | - | Not investigated yet. |
 | [#407](https://github.com/bluefireteam/photo_view/issues/407) | How to add overlay on each photo when use PhotoViewGallery.builder | not yet | Not done | - | Not investigated yet. |

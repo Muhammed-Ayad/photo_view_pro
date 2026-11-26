@@ -21,6 +21,7 @@ Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credit
 - `onScaleStart`, `onScaleUpdate`, `controller.localToChild`.
 - `PhotoViewComputedScale.fitWidth`, `fitHeight`, `original`, `containedNoScaleUp`, `resolve`.
 - `onLongPress`.
+- `clipBehavior` (default `Clip.hardEdge`): zoomed content no longer paints over other widgets (#403). Use `Clip.none` for the old behaviour.
 - Fix: pan bounds ignored rotation, so rotated images could not be panned to their corners (#519).
 
 ### Changed

@@ -51,6 +51,7 @@ STATUS = {
  381: ('no','open','none','Black background is a rendering report with no repro steps (2020, Flutter beta). Not reproducible in a widget test. Needs a device.'),
  192: ('no','open','none','Black screen at very high zoom is a GPU/engine rendering report. Not reproducible in a widget test. Capping maxScale is the likely workaround. Needs a device.'),
  422: ('n/a','open','none','Over-drag at the edges (bounce) not implemented.'),
+ 403: ('yes','fixed','clip_test.dart: zoomed content is clipped by default','PhotoView had no clip, so zoomed content painted over other widgets. New `clipBehavior` (default Clip.hardEdge). Test showed no ClipRect before. Visual overlap itself was not checked on a device.'),
 }
 
 # Problems found by us while testing (not open upstream issues).
