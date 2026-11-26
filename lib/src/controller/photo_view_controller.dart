@@ -217,6 +217,16 @@ class PhotoViewController
     }
   }
 
+  /// Converts a point in the viewer's local coordinates (such as
+  /// `TapUpDetails.localPosition` in an `onTapUp` callback) to the matching
+  /// point in the child's coordinate space: for an image, pixel coordinates at
+  /// scale 1 relative to its top left corner. Takes zoom, pan and the base
+  /// position into account.
+  ///
+  /// Returns `null` while the controller is not attached to a [PhotoView].
+  Offset? localToChild(Offset localPosition) =>
+      _delegate?.localToChild(localPosition);
+
   /// Triggers a smooth, physics-based pan by the given [delta].
   ///
   /// If the controller is not yet attached to a [PhotoView], the command

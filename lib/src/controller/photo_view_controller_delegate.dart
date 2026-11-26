@@ -23,6 +23,11 @@ abstract class PhotoViewAnimationDelegate {
 
   /// Smoothly pans the content by a specific [delta] offset.
   void animatePositionBy({required Offset delta});
+
+  /// Converts a point in the viewer's local coordinates (for example
+  /// `TapUpDetails.localPosition`) to the matching point in the child's own
+  /// coordinate space (for an image: its pixels at scale 1).
+  Offset localToChild(Offset localPosition);
 }
 
 /// A  class to hold internal layout logic to sync both controller states

@@ -7,6 +7,8 @@ import 'package:photo_view_pro/photo_view.dart'
         PhotoViewImageTapDownCallback,
         PhotoViewImageTapUpCallback,
         PhotoViewImageScaleEndCallback,
+        PhotoViewImageScaleStartCallback,
+        PhotoViewImageScaleUpdateCallback,
         ScaleStateCycle;
 import 'package:photo_view_pro/src/controller/photo_view_controller_base.dart';
 import 'package:photo_view_pro/src/controller/photo_view_controller_delegate.dart';
@@ -37,6 +39,8 @@ class PhotoViewCore extends StatefulWidget {
     required this.onTapUp,
     required this.onTapDown,
     required this.onScaleEnd,
+    required this.onScaleStart,
+    required this.onScaleUpdate,
     required this.gestureDetectorBehavior,
     required this.controller,
     required this.scaleBoundaries,
@@ -63,6 +67,8 @@ class PhotoViewCore extends StatefulWidget {
     this.onTapUp,
     this.onTapDown,
     this.onScaleEnd,
+    this.onScaleStart,
+    this.onScaleUpdate,
     this.gestureDetectorBehavior,
     required this.controller,
     required this.scaleBoundaries,
@@ -99,6 +105,8 @@ class PhotoViewCore extends StatefulWidget {
   final PhotoViewImageTapUpCallback? onTapUp;
   final PhotoViewImageTapDownCallback? onTapDown;
   final PhotoViewImageScaleEndCallback? onScaleEnd;
+  final PhotoViewImageScaleStartCallback? onScaleStart;
+  final PhotoViewImageScaleUpdateCallback? onScaleUpdate;
 
   final HitTestBehavior? gestureDetectorBehavior;
   final bool tightMode;
@@ -143,11 +151,21 @@ class PhotoViewCoreState extends State<PhotoViewCore>
   }
 
   @override
+  Offset localToChild(Offset localPosition) {
+    final Size viewport = widget.scaleBoundaries.outerSize;
+    final Size child = widget.scaleBoundaries.childSize;
+    final Offset origin = widget.basePosition.alongSize(viewport);
+    final Offset childOrigin = widget.basePosition.alongSize(child);
+    return (localPosition - origin - controller.position) / scale + childOrigin;
+  }
+
+  @override
   void animatePositionBy({required Offset delta}) {
     _animationEngine.animatePositionBy(delta: delta);
   }
 
   void onScaleStart(ScaleStartDetails details) {
+    widget.onScaleStart?.call(context, details, controller.value);
     _animationEngine.stop(); // Stop any running animations when user touches
 
     _rotationBefore = controller.rotation;
@@ -194,6 +212,8 @@ class PhotoViewCoreState extends State<PhotoViewCore>
       rotationFocusPoint:
           widget.enableRotation ? details.localFocalPoint : null,
     );
+
+    widget.onScaleUpdate?.call(context, details, controller.value);
   }
 
   void onScaleEnd(ScaleEndDetails details) {

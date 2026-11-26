@@ -260,6 +260,8 @@ class PhotoView extends StatefulWidget {
     this.onTapUp,
     this.onTapDown,
     this.onScaleEnd,
+    this.onScaleStart,
+    this.onScaleUpdate,
     this.customSize,
     this.gestureDetectorBehavior,
     this.tightMode,
@@ -300,6 +302,8 @@ class PhotoView extends StatefulWidget {
     this.onTapUp,
     this.onTapDown,
     this.onScaleEnd,
+    this.onScaleStart,
+    this.onScaleUpdate,
     this.customSize,
     this.gestureDetectorBehavior,
     this.tightMode,
@@ -404,6 +408,8 @@ class PhotoView extends StatefulWidget {
   /// A pointer that will trigger a scale has stopped contacting the screen at a
   /// particular location.
   final PhotoViewImageScaleEndCallback? onScaleEnd;
+  final PhotoViewImageScaleStartCallback? onScaleStart;
+  final PhotoViewImageScaleUpdateCallback? onScaleUpdate;
 
   /// [HitTestBehavior] to be passed to the internal gesture detector.
   final HitTestBehavior? gestureDetectorBehavior;
@@ -553,6 +559,8 @@ class _PhotoViewState extends State<PhotoView>
                 onTapUp: widget.onTapUp,
                 onTapDown: widget.onTapDown,
                 onScaleEnd: widget.onScaleEnd,
+                onScaleStart: widget.onScaleStart,
+                onScaleUpdate: widget.onScaleUpdate,
                 outerSize: computedOuterSize,
                 gestureDetectorBehavior: widget.gestureDetectorBehavior,
                 tightMode: widget.tightMode,
@@ -583,6 +591,8 @@ class _PhotoViewState extends State<PhotoView>
                 onTapUp: widget.onTapUp,
                 onTapDown: widget.onTapDown,
                 onScaleEnd: widget.onScaleEnd,
+                onScaleStart: widget.onScaleStart,
+                onScaleUpdate: widget.onScaleUpdate,
                 outerSize: computedOuterSize,
                 gestureDetectorBehavior: widget.gestureDetectorBehavior,
                 tightMode: widget.tightMode,
@@ -636,6 +646,20 @@ typedef PhotoViewImageTapUpCallback = Function(
 typedef PhotoViewImageTapDownCallback = Function(
   BuildContext context,
   TapDownDetails details,
+  PhotoViewControllerValue controllerValue,
+);
+
+/// A type definition for a callback when a user starts a scale gesture
+typedef PhotoViewImageScaleStartCallback = Function(
+  BuildContext context,
+  ScaleStartDetails details,
+  PhotoViewControllerValue controllerValue,
+);
+
+/// A type definition for a callback on every update of a scale gesture
+typedef PhotoViewImageScaleUpdateCallback = Function(
+  BuildContext context,
+  ScaleUpdateDetails details,
   PhotoViewControllerValue controllerValue,
 );
 
