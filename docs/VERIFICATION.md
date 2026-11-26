@@ -5,11 +5,11 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 12, Fixed (verified): 3, Merged from upstream PR: 4, Related change, not proven: 4, Not done: 81
+Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 81
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
-| [#42](https://github.com/bluefireteam/photo_view/issues/42) | Add some padding between photos in gallery | not by us | Merged from upstream PR | none | Upstream PR #574 (`pageGap`). No test of ours yet. |
+| [#42](https://github.com/bluefireteam/photo_view/issues/42) | Add some padding between photos in gallery | n/a | Added (verified) | gallery_options_test.dart: pageGap shifts pages apart while swiping | Upstream PR #574 (`pageGap`) plus our crash fix (see extras). |
 | [#68](https://github.com/bluefireteam/photo_view/issues/68) | Flag to not clamp panning gesture | not yet | Not done | - | Not investigated yet. |
 | [#82](https://github.com/bluefireteam/photo_view/issues/82) | Doubletap should zoom to the region which has been tapped | yes | Fixed (verified) | gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point | Double tap now zooms to the tapped point. Failed before (position 0, expected -100). |
 | [#85](https://github.com/bluefireteam/photo_view/issues/85) | Suggestion: Option to strictly restrict zooming to min/max ranges | not yet | Not done | - | Not investigated yet. |
@@ -121,4 +121,5 @@ Summary: Added (verified): 12, Fixed (verified): 3, Merged from upstream PR: 4, 
 | Pinch zoom drifts when the viewer is not at the screen origin (global focal point mixed with a local origin) | yes | Fixed (verified) | gesture_repro_test.dart: REPRO pinch zoom keeps the focal point fixed | Failed before: point moved 23 px. Now uses the local focal point. Related to #116 (panning out of sync while zooming), not proven to be the same bug. |
 | Wheel / keyboard zoom (PR #571 engine) pivots around the viewport centre even when basePosition is not centered | yes | Fixed (verified) | desktop_input_test.dart: wheel zoom keeps the cursor point fixed, basePosition topLeft / bottomRight | Failed before: point moved from (75, 75) to (57, 93). Engine now takes basePosition. |
 | PhotoViewComputedScale ignored the multiplier in ==, so `contained * 2 == contained` | by reading the code (test not run on the old code) | Fixed (verified) | computed_scale_test.dart: multiplier is part of equality | Boundary recalculation could be skipped when only the multiplier changed. |
-| Gallery page gap (PR #574) math used the page index; wrong with loop | n/a | Related change, not proven | none | Switched to the virtual page index so it matches loop mode. No test for the gap yet, so not claimed as verified. |
+| Gallery with pageGap crashed with "Null check operator used on a null value" on the first frame (PR #574, `actualPage` used `page!`) | yes | Fixed (verified) | gallery_options_test.dart (both tests threw before the fix) | Same error text as upstream null-check issues #443/#511/#570, but a different spot; those are not proven to be this one. |
+| Gallery page gap math used the page index, wrong in loop mode | n/a | Related change, not proven | none | Switched to the virtual page index. No loop+gap test yet, so not claimed as verified. |

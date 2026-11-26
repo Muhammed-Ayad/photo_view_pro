@@ -288,7 +288,11 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
   }
 
   int get actualPage {
-    return _controller.hasClients ? _controller.page!.floor() : 0;
+    if (!_controller.hasClients) {
+      return 0;
+    }
+    // `page` is null until the first layout of the PageView.
+    return _controller.page?.floor() ?? _controller.initialPage;
   }
 
   int get itemCount {
