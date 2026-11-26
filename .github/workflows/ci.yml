@@ -1,26 +1,33 @@
-name: Test
+name: CI
 
 on:
   push:
-    branches:
-      - master
+    branches: [main]
   pull_request:
-    types: [opened, reopened, synchronize]
 
 jobs:
-  format:
-    runs-on: ubuntu-latest
-
+  test:
+    name: Flutter ${{ matrix.flutter }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        flutter: ["3.10.6", "3.19.6", "3.27.4", "stable"]
+        include:
+          - os: windows-latest
+            flutter: stable
+          - os: macos-latest
+            flutter: stable
     steps:
-      - name: Checkout
-        uses: actions/checkout@v2
-      - name: Install flutter
-        uses: subosito/flutter-action@v1
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
         with:
+          flutter-version: ${{ matrix.flutter == 'stable' && '' || matrix.flutter }}
           channel: stable
-      - name: Install packages
-        run: flutter pub get
-      - name: Check format
-        run: ./scripts/format.sh .
-      - name: Test
-        run: flutter test
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+        if: matrix.flutter == 'stable' && matrix.os == 'ubuntu-latest'
+      - run: flutter analyze lib test
+      - run: flutter test

@@ -439,11 +439,16 @@ class PhotoViewCoreState extends State<PhotoViewCore>
 
             final computedScale = useImageScale ? 1.0 : scale;
 
-            final matrix = Matrix4.identity()
-              ..translateByDouble(
-                  value.position.dx, value.position.dy, 0.0, 1.0)
-              ..scaleByDouble(computedScale, computedScale, computedScale, 1.0)
-              ..rotateZ(value.rotation);
+            // translate(position) * scale(computedScale) * rotateZ(rotation),
+            // written as a column-major matrix so that it works with every
+            // vector_math version (translate/scale are deprecated in newer
+            // ones and the *ByDouble variants do not exist in older ones).
+            final matrix = Matrix4(
+              computedScale, 0.0, 0.0, 0.0, //
+              0.0, computedScale, 0.0, 0.0, //
+              0.0, 0.0, computedScale, 0.0, //
+              value.position.dx, value.position.dy, 0.0, 1.0,
+            )..rotateZ(value.rotation);
 
             final Widget customChildLayout = CustomSingleChildLayout(
               delegate: _CenterWithOriginalSizeDelegate(
