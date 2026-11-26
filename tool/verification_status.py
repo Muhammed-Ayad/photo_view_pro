@@ -1,0 +1,38 @@
+"""Status of every upstream issue in photo_view_pro.
+
+Fields: reproduced (yes / no / n/a), status, test, note.
+status values:
+  fixed         fixed here, and a test proves it
+  feature       requested feature implemented here, and a test proves it
+  merged        fixed upstream by a PR merged here; no test of ours proves it yet
+  mitigated     related change merged, root cause not reproduced
+  question      a how-to question: answered in the docs, nothing to fix
+  open          not investigated yet or not done
+Only 'fixed' and 'feature' may be read as verified.
+"""
+STATUS = {
+ 82:  ('yes','fixed','gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point','Double tap now zooms to the tapped point. Failed before (position 0, expected -100).'),
+ 394: ('yes','fixed','gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point','Same fix as #82.'),
+ 538: ('yes','fixed','gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point','Same fix as #82.'),
+ 507: ('not by us','merged','image_wrapper_test.dart: shows the loading builder when the provider changes','Upstream PR #575 (tests come from that PR).'),
+ 378: ('n/a','feature','gallery_loop_test.dart (3 tests)','`PhotoViewGallery(loop: true)`.'),
+ 481: ('n/a','feature','desktop_input_test.dart: wheel zooms in by default; wheel zoom keeps the point under the cursor fixed','`wheelAction: PhotoViewWheelAction.zoom` (default).'),
+ 535: ('no','mitigated','desktop_input_test.dart (wheel and keyboard tests)','Desktop wheel/keyboard input works in widget tests. Not tried on a real desktop yet.'),
+ 520: ('no','merged','none','Trackpad pinch handling comes from upstream PR #571. No test of ours yet.'),
+ 480: ('no','merged','none','Mouse drag panning comes from upstream PR #571 (desktop pointer handling). No test of ours yet.'),
+ 527: ('n/a','feature','desktop_input_test.dart: gallery arrow keys change page','`PhotoViewGallery(enableKeyboard: true)` (default).'),
+ 283: ('yes','feature','gesture_repro_test.dart: default tap delay / enableDoubleTap false','The 0.4 s tap delay is the double-tap window; `enableDoubleTap: false` removes it.'),
+ 559: ('n/a','feature','callbacks_and_coordinates_test.dart: onScaleStart and onScaleUpdate','`onScaleStart` / `onScaleUpdate` callbacks.'),
+ 90:  ('n/a','feature','callbacks_and_coordinates_test.dart: onScaleStart and onScaleUpdate','Same as #559.'),
+ 262: ('n/a','feature','callbacks_and_coordinates_test.dart: localToChild','`controller.localToChild(point)`.'),
+ 546: ('n/a','feature','callbacks_and_coordinates_test.dart: localToChild','`controller.localToChild(tap.localPosition)` gives the pixel in the image.'),
+ 550: ('n/a','feature','computed_scale_test.dart','`PhotoViewComputedScale.resolve(viewport, child)` returns the concrete scale.'),
+ 533: ('n/a','feature','computed_scale_test.dart','Added `fitWidth`, `fitHeight`, `original`.'),
+ 566: ('n/a','feature','computed_scale_test.dart: initialScale: fitWidth','`initialScale: PhotoViewComputedScale.fitWidth`.'),
+ 545: ('n/a','feature','computed_scale_test.dart: initialScale: fitWidth','Long images: use `fitWidth`.'),
+ 42:  ('not by us','merged','none','Upstream PR #574 (`pageGap`). No test of ours yet.'),
+ 568: ('n/a','merged','none','Not an issue: upstream PR #568 merged (loadingBuilder per gallery page).'),
+ 443: ('no','mitigated','image_wrapper_test.dart: switching provider after an error does not crash','Null-check crash in image wrapper; PR #575 reworks the state. Not reproduced on the unmodified code yet, so not claimed fixed.'),
+ 570: ('no','mitigated','image_wrapper_test.dart: switching provider after an error does not crash','Same as #443.'),
+ 511: ('no','mitigated','image_wrapper_test.dart: switching provider after an error does not crash','Same as #443.'),
+}
