@@ -5,15 +5,15 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 14, Fixed (verified): 5, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 71, How-to, see docs: 7
+Summary: Added (verified): 14, Fixed (verified): 5, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 70, How-to, see docs: 7
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
 | [#42](https://github.com/bluefireteam/photo_view/issues/42) | Add some padding between photos in gallery | n/a | Added (verified) | gallery_options_test.dart: pageGap shifts pages apart while swiping | Upstream PR #574 (`pageGap`) plus our crash fix (see extras). |
-| [#68](https://github.com/bluefireteam/photo_view/issues/68) | Flag to not clamp panning gesture | not yet | Not done | - | Not investigated yet. |
+| [#68](https://github.com/bluefireteam/photo_view/issues/68) | Flag to not clamp panning gesture | n/a | Related change, not proven | triage4_test.dart: enablePanAlways / default clamp | Existing `enablePanAlways: true` turns clamping off (tested). No separate flag added. |
 | [#82](https://github.com/bluefireteam/photo_view/issues/82) | Doubletap should zoom to the region which has been tapped | yes | Fixed (verified) | gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point | Double tap now zooms to the tapped point. Failed before (position 0, expected -100). |
 | [#85](https://github.com/bluefireteam/photo_view/issues/85) | Suggestion: Option to strictly restrict zooming to min/max ranges | n/a | How-to, see docs | issue_triage_test.dart: #85 strictScale (2 tests) | Already supported by `strictScale: true` (upstream #537); test proves no overshoot, and that overshoot springs back without it. |
-| [#88](https://github.com/bluefireteam/photo_view/issues/88) | customChild is unable to receive touch event | not yet | Not done | - | Not investigated yet. |
+| [#88](https://github.com/bluefireteam/photo_view/issues/88) | customChild is unable to receive touch event | no | Not done | triage4_test.dart: tap inside customChild | Not reproduced: a GestureDetector inside customChild receives taps. |
 | [#90](https://github.com/bluefireteam/photo_view/issues/90) | Callbacks | n/a | Added (verified) | callbacks_and_coordinates_test.dart: onScaleStart and onScaleUpdate | Same as #559. |
 | [#99](https://github.com/bluefireteam/photo_view/issues/99) | Add position physics | not yet | Not done | - | Not investigated yet. |
 | [#101](https://github.com/bluefireteam/photo_view/issues/101) | Add scale physics | not yet | Not done | - | Not investigated yet. |

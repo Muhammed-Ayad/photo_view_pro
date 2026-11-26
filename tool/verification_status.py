@@ -56,6 +56,8 @@ STATUS = {
  410: ('no','open','triage3_test.dart: customChild updates','Not reproduced: a changed child shows up after pumpWidget.'),
  477: ('no','open','triage3_test.dart: scale state callback (single viewer only)','Not reproduced for a single viewer. The gallery page-change case was not tested.'),
  253: ('n/a','open','rotation_bounds_test.dart (same cause as #519)','Likely helped by the #519 fix. Not tested against the exact report.'),
+ 68: ('n/a','mitigated','triage4_test.dart: enablePanAlways / default clamp','Existing `enablePanAlways: true` turns clamping off (tested). No separate flag added.'),
+ 88: ('no','open','triage4_test.dart: tap inside customChild','Not reproduced: a GestureDetector inside customChild receives taps.'),
 }
 
 # Problems found by us while testing (not open upstream issues).
