@@ -52,6 +52,10 @@ STATUS = {
  192: ('no','open','none','Black screen at very high zoom is a GPU/engine rendering report. Not reproducible in a widget test. Capping maxScale is the likely workaround. Needs a device.'),
  422: ('n/a','open','none','Over-drag at the edges (bounce) not implemented.'),
  403: ('yes','fixed','clip_test.dart: zoomed content is clipped by default','PhotoView had no clip, so zoomed content painted over other widgets. New `clipBehavior` (default Clip.hardEdge). Test showed no ClipRect before. Visual overlap itself was not checked on a device.'),
+ 569: ('no','open','triage3_test.dart: pumpAndSettle with gallery','Not reproduced: pumpAndSettle finishes with a gallery of custom-child pages. Image-provider pages were not tried.'),
+ 410: ('no','open','triage3_test.dart: customChild updates','Not reproduced: a changed child shows up after pumpWidget.'),
+ 477: ('no','open','triage3_test.dart: scale state callback (single viewer only)','Not reproduced for a single viewer. The gallery page-change case was not tested.'),
+ 253: ('n/a','open','rotation_bounds_test.dart (same cause as #519)','Likely helped by the #519 fix. Not tested against the exact report.'),
 }
 
 # Problems found by us while testing (not open upstream issues).
