@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:photo_view_pro/photo_view_pro.dart';
@@ -36,6 +37,7 @@ Future<double> _leftOfPage0DuringDrag(WidgetTester tester, double gap) async {
 }
 
 void main() {
+  loadingBuilderTests();
   testWidgets('pageGap (PR #574) shifts pages apart while swiping',
       (tester) async {
     final noGap = await _leftOfPage0DuringDrag(tester, 0);
@@ -51,5 +53,64 @@ void main() {
     await tester.pumpWidget(_gallery(gap: 0));
     await tester.pump();
     expect(tester.getTopLeft(find.text('page0')).dx, left);
+  });
+}
+
+class _PendingCompleter extends ImageStreamCompleter {}
+
+class _PendingProvider extends ImageProvider<Object> {
+  final _PendingCompleter completer = _PendingCompleter();
+
+  @override
+  Future<Object> obtainKey(ImageConfiguration configuration) =>
+      SynchronousFuture<Object>(this);
+
+  @override
+  ImageStreamCompleter loadImage(Object key, ImageDecoderCallback decode) =>
+      completer;
+}
+
+void loadingBuilderTests() {
+  testWidgets(
+      'gallery page option loadingBuilder overrides the gallery loadingBuilder '
+      '(PR #568)', (tester) async {
+    await tester.pumpWidget(Directionality(
+      textDirection: TextDirection.ltr,
+      child: SizedBox(
+        width: 300,
+        height: 300,
+        child: PhotoViewGallery(
+          loadingBuilder: (_, __) => const Text('gallery loading'),
+          pageOptions: [
+            PhotoViewGalleryPageOptions(
+              imageProvider: _PendingProvider(),
+              loadingBuilder: (_, __) => const Text('page loading'),
+            ),
+          ],
+        ),
+      ),
+    ));
+    await tester.pump();
+    expect(find.text('page loading'), findsOneWidget);
+    expect(find.text('gallery loading'), findsNothing);
+  });
+
+  testWidgets('gallery loadingBuilder is used when the page has none',
+      (tester) async {
+    await tester.pumpWidget(Directionality(
+      textDirection: TextDirection.ltr,
+      child: SizedBox(
+        width: 300,
+        height: 300,
+        child: PhotoViewGallery(
+          loadingBuilder: (_, __) => const Text('gallery loading'),
+          pageOptions: [
+            PhotoViewGalleryPageOptions(imageProvider: _PendingProvider()),
+          ],
+        ),
+      ),
+    ));
+    await tester.pump();
+    expect(find.text('gallery loading'), findsOneWidget);
   });
 }
