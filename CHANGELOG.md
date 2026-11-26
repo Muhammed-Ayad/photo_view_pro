@@ -1,3 +1,31 @@
+## 1.0.0-dev.1 (unreleased)
+
+Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credits.
+
+### Merged from upstream pull requests (original authors kept)
+- #575 reset image state when the provider changes
+- #572 position calculation during simultaneous scale and pan
+- #571 mouse support (cursor, wheel, trackpad)
+- #574 page gap in the gallery
+- #568 loadingBuilder for gallery page options
+
+### Fixed
+- Pinch zoom drifted when the viewer was not at the screen origin.
+- Double tap zoomed to the center instead of the tapped point.
+- Wheel and keyboard zoom pivoted around the center when `basePosition` was not centered.
+- Gallery with `pageGap` threw a null check error on the first frame, and read `PageController.page` too early on older Flutter.
+- `PhotoViewComputedScale` equality ignored the multiplier.
+
+### Added
+- `enableDoubleTap`, `wheelAction`, `enableKeyboard`, gallery `loop`.
+- `onScaleStart`, `onScaleUpdate`, `controller.localToChild`.
+- `PhotoViewComputedScale.fitWidth`, `fitHeight`, `original`, `resolve`.
+
+### Changed
+- Package name is `photo_view_pro`; import `package:photo_view_pro/photo_view_pro.dart`.
+- No Material dependency. Minimum Dart 2.19 and Flutter 3.7.
+- Transform matrix built so it compiles on every supported Flutter version.
+
 <a name="0.15.0"></a>
 # [0.15.0](https://github.com/bluefireteam/photo_view/releases/tag/0.15.0) - 17 Apr 2024
 

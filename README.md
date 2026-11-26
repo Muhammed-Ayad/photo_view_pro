@@ -8,13 +8,27 @@ Maintained by [Mohamed Ayad](https://github.com/Muhammed-Ayad).
 Based on [`photo_view`](https://github.com/bluefireteam/photo_view) (MIT).
 See [Credits](#credits).
 
-> Status: pre-release (`1.0.0-dev`). Work in progress.
-> Every fix and feature is tracked in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+> Status: pre-release (`1.0.0-dev`), private repository, not on pub.dev.
+> What is proven and what is not is listed in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-(The full feature list, usage guide and verification table are being written.
-See `docs/` as they land.)
+## Features
+
+- Pinch zoom, pan, rotate, fling, double tap zoom. Double tap zooms **to the tapped point**.
+- Works with any widget (`PhotoView.customChild`), not only images.
+- `PhotoViewGallery` with swipe paging, hero animations, page gap and **loop mode**.
+- Desktop and web: mouse wheel zoom around the cursor, Ctrl/Shift modifiers,
+  trackpad pinch, grab cursor, keyboard shortcuts (`+` `-` `0`, arrows).
+- Gallery arrow-key navigation.
+- Controllers for scale, position, rotation and scale state, with streams.
+- Computed scales: `contained`, `covered`, `fitWidth`, `fitHeight`, `original`, each with a multiplier.
+- `controller.localToChild(point)` turns a tap into the pixel of the image.
+- `onScaleStart`, `onScaleUpdate`, `onScaleEnd`, `onTapUp`, `onTapDown` callbacks.
+- No Material dependency: works in Cupertino and plain widgets apps.
+- Tested on Flutter 3.10, 3.19, 3.27 and 3.50 (see [Testing](#testing)).
 
 ## Install
+
+Not on pub.dev. Use the git repository:
 
 ```yaml
 dependencies:
@@ -27,10 +41,110 @@ dependencies:
 import 'package:photo_view_pro/photo_view_pro.dart';
 ```
 
-## Quick start
+`photo_view.dart` and `photo_view_gallery.dart` can still be imported separately.
+
+## Usage
 
 ```dart
-PhotoView(imageProvider: const AssetImage('assets/large-image.jpg'))
+PhotoView(
+  imageProvider: const AssetImage('assets/large-image.jpg'),
+  minScale: PhotoViewComputedScale.contained,
+  maxScale: PhotoViewComputedScale.covered * 3,
+)
+```
+
+### Any widget
+
+```dart
+PhotoView.customChild(
+  childSize: const Size(220, 250),
+  child: const FlutterLogo(size: 220),
+)
+```
+
+### Gallery with loop
+
+```dart
+PhotoViewGallery.builder(
+  itemCount: images.length,
+  loop: true,          // swipe past the last image to get the first
+  pageGap: 12,         // space between pages while swiping
+  onPageChanged: (index) => setState(() => current = index), // real index
+  builder: (context, index) => PhotoViewGalleryPageOptions(
+    imageProvider: NetworkImage(images[index]),
+    initialScale: PhotoViewComputedScale.contained,
+    loadingBuilder: (context, event) => const Center(child: Text('Loading')),
+  ),
+)
+```
+
+With `loop: true` a supplied `PageController` reports virtual pages. Use the
+index from `onPageChanged` for the real one.
+
+### Tap to image pixel
+
+```dart
+final controller = PhotoViewController();
+
+PhotoView(
+  controller: controller,
+  imageProvider: provider,
+  onTapUp: (context, details, value) {
+    final pixel = controller.localToChild(details.localPosition);
+    // pixel is in image coordinates at scale 1
+  },
+)
+```
+
+### Long images
+
+```dart
+PhotoView(
+  imageProvider: provider,
+  initialScale: PhotoViewComputedScale.fitWidth, // fill the width, scroll down
+)
+```
+
+## Options added or changed compared with photo_view
+
+| Option | Where | Default | What it does |
+|---|---|---|---|
+| `enableDoubleTap` | PhotoView, Gallery | `true` | `false` removes the double tap recognizer, so `onTapUp` fires at once instead of after about 300 ms |
+| `wheelAction` | PhotoView, Gallery | `zoom` | `zoom`: wheel zooms at the cursor, Shift+wheel pans sideways. `pan`: wheel pans, Ctrl+wheel zooms |
+| `enableKeyboard` | PhotoView, Gallery | `true` | `+` `-` zoom, `0` resets, arrows pan when zoomed. In a gallery the arrows change page |
+| `loop` | Gallery | `false` | wraps around |
+| `onScaleStart`, `onScaleUpdate` | PhotoView, page options | none | scale gesture callbacks |
+| `PhotoViewComputedScale.fitWidth/fitHeight/original` | scales | n/a | more computed scales; `.resolve(viewport, child)` returns the number |
+| `controller.localToChild(point)` | controller | n/a | viewer point to child point |
+
+Behavior changes to know about when moving from photo_view:
+
+- Double tap now zooms to the tapped point (it zoomed to the center).
+- The mouse wheel zooms by default. Use `wheelAction: PhotoViewWheelAction.pan` for the scroll-to-pan behavior of upstream PR #571.
+- The default loading and error widgets are drawn without Material.
+- `PhotoViewComputedScale` equality includes the multiplier.
+
+## Testing
+
+```sh
+flutter test
+flutter analyze
+```
+
+`tool/local_matrix.sh <version>` runs analysis and tests against another Flutter
+SDK. CI (`.github/workflows/ci.yml`) runs Flutter 3.10.6, 3.19.6, 3.27.4 and
+stable on Linux, plus stable on Windows and macOS. Results so far (local run):
+41 tests pass on 3.10.6, 3.19.6, 3.27.4 and 3.50.1.
+
+Rule for fixes: reproduce with a failing test first, then fix. Every issue and its status
+is in [docs/VERIFICATION.md](docs/VERIFICATION.md). Anything not proven is marked so.
+
+## Example
+
+`example/` is a full app (builds for web and Linux). It has a "photo_view_pro features" screen.
+
+```sh
+cd example && flutter run -d chrome
 ```
 
 ## Credits
