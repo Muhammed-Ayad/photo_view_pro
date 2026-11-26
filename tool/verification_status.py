@@ -35,6 +35,11 @@ STATUS = {
  443: ('no','mitigated','image_wrapper_test.dart: switching provider after an error does not crash','Null-check crash in image wrapper; PR #575 reworks the state. Not reproduced on the unmodified code yet, so not claimed fixed.'),
  570: ('no','mitigated','image_wrapper_test.dart: switching provider after an error does not crash','Same as #443.'),
  511: ('no','mitigated','image_wrapper_test.dart: switching provider after an error does not crash','Same as #443.'),
+ 516: ('n/a','question','issue_triage_test.dart: #516 documented default; #516/#540 custom scaleStateCycle','Default cycle is initial, covering, original size, initial. For a two-state toggle pass `scaleStateCycle`. Test shows it works.'),
+ 540: ('no','question','issue_triage_test.dart: #516/#540 custom scaleStateCycle is honored from any state','Not reproduced: a custom cycle works from the initial state and from the zoomed state in the test.'),
+ 85:  ('n/a','question','issue_triage_test.dart: #85 strictScale (2 tests)','Already supported by `strictScale: true` (upstream #537); test proves no overshoot, and that overshoot springs back without it.'),
+ 296: ('n/a','question','issue_triage_test.dart: #296 minScale == maxScale','Use `minScale == maxScale`, or `disableGestures: true`.'),
+ 523: ('no','open','issue_triage_test.dart: #523','Not reproduced: scale is non-null after the first frame. The request (non-nullable type) is an API change, not done.'),
 }
 
 # Problems found by us while testing (not open upstream issues).

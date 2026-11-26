@@ -5,14 +5,14 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 81
+Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, Related change, not proven: 4, Not done: 77, How-to, see docs: 4
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
 | [#42](https://github.com/bluefireteam/photo_view/issues/42) | Add some padding between photos in gallery | n/a | Added (verified) | gallery_options_test.dart: pageGap shifts pages apart while swiping | Upstream PR #574 (`pageGap`) plus our crash fix (see extras). |
 | [#68](https://github.com/bluefireteam/photo_view/issues/68) | Flag to not clamp panning gesture | not yet | Not done | - | Not investigated yet. |
 | [#82](https://github.com/bluefireteam/photo_view/issues/82) | Doubletap should zoom to the region which has been tapped | yes | Fixed (verified) | gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point | Double tap now zooms to the tapped point. Failed before (position 0, expected -100). |
-| [#85](https://github.com/bluefireteam/photo_view/issues/85) | Suggestion: Option to strictly restrict zooming to min/max ranges | not yet | Not done | - | Not investigated yet. |
+| [#85](https://github.com/bluefireteam/photo_view/issues/85) | Suggestion: Option to strictly restrict zooming to min/max ranges | n/a | How-to, see docs | issue_triage_test.dart: #85 strictScale (2 tests) | Already supported by `strictScale: true` (upstream #537); test proves no overshoot, and that overshoot springs back without it. |
 | [#88](https://github.com/bluefireteam/photo_view/issues/88) | customChild is unable to receive touch event | not yet | Not done | - | Not investigated yet. |
 | [#90](https://github.com/bluefireteam/photo_view/issues/90) | Callbacks | n/a | Added (verified) | callbacks_and_coordinates_test.dart: onScaleStart and onScaleUpdate | Same as #559. |
 | [#99](https://github.com/bluefireteam/photo_view/issues/99) | Add position physics | not yet | Not done | - | Not investigated yet. |
@@ -33,7 +33,7 @@ Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#279](https://github.com/bluefireteam/photo_view/issues/279) | Large landscape photo left align problem | not yet | Not done | - | Not investigated yet. |
 | [#283](https://github.com/bluefireteam/photo_view/issues/283) | [BUG] Delay around 0.4s with GestureDetector in PhotoView.customChild | yes | Added (verified) | gesture_repro_test.dart: default tap delay / enableDoubleTap false | The 0.4 s tap delay is the double-tap window; `enableDoubleTap: false` removes it. |
 | [#284](https://github.com/bluefireteam/photo_view/issues/284) | [BUG] Zoom out the image will generate mosaic | not yet | Not done | - | Not investigated yet. |
-| [#296](https://github.com/bluefireteam/photo_view/issues/296) | How to zoom diabled? | not yet | Not done | - | Not investigated yet. |
+| [#296](https://github.com/bluefireteam/photo_view/issues/296) | How to zoom diabled? | n/a | How-to, see docs | issue_triage_test.dart: #296 minScale == maxScale | Use `minScale == maxScale`, or `disableGestures: true`. |
 | [#313](https://github.com/bluefireteam/photo_view/issues/313) | [BUG] Switching from portrait to landscape orientation in gallery mode skips ahead of selected image | not yet | Not done | - | Not investigated yet. |
 | [#323](https://github.com/bluefireteam/photo_view/issues/323) | Use InteractiveViewer | not yet | Not done | - | Not investigated yet. |
 | [#332](https://github.com/bluefireteam/photo_view/issues/332) | Controllers are ideally unshareable. | not yet | Not done | - | Not investigated yet. |
@@ -82,10 +82,10 @@ Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#510](https://github.com/bluefireteam/photo_view/issues/510) | [BUG] Disable Rotation failed in the Stack widget. | not yet | Not done | - | Not investigated yet. |
 | [#511](https://github.com/bluefireteam/photo_view/issues/511) | [BUG] Null check operator used on a null value | no | Related change, not proven | image_wrapper_test.dart: switching provider after an error does not crash | Same as #443. |
 | [#515](https://github.com/bluefireteam/photo_view/issues/515) | Is it possible to limit the movement of child widget upto the boundaries of PhotoView.customChild? | not yet | Not done | - | Not investigated yet. |
-| [#516](https://github.com/bluefireteam/photo_view/issues/516) | How can I make the second double tap to zoom out instead of zooming in? | not yet | Not done | - | Not investigated yet. |
+| [#516](https://github.com/bluefireteam/photo_view/issues/516) | How can I make the second double tap to zoom out instead of zooming in? | n/a | How-to, see docs | issue_triage_test.dart: #516 documented default; #516/#540 custom scaleStateCycle | Default cycle is initial, covering, original size, initial. For a two-state toggle pass `scaleStateCycle`. Test shows it works. |
 | [#519](https://github.com/bluefireteam/photo_view/issues/519) | [BUG] Cannot rotate + zoom corners | not yet | Not done | - | Not investigated yet. |
 | [#520](https://github.com/bluefireteam/photo_view/issues/520) | Support Pinch Zoom on Desktop/Touchpad | no | Merged from upstream PR | none | Trackpad pinch handling comes from upstream PR #571. No test of ours yet. |
-| [#523](https://github.com/bluefireteam/photo_view/issues/523) | [BUG] Make PhotoViewController.scale should not be null | not yet | Not done | - | Not investigated yet. |
+| [#523](https://github.com/bluefireteam/photo_view/issues/523) | [BUG] Make PhotoViewController.scale should not be null | no | Not done | issue_triage_test.dart: #523 | Not reproduced: scale is non-null after the first frame. The request (non-nullable type) is an API change, not done. |
 | [#525](https://github.com/bluefireteam/photo_view/issues/525) | App crashes when zoom is pinched to maximum as a child of ColorFiltered widget | not yet | Not done | - | Not investigated yet. |
 | [#527](https://github.com/bluefireteam/photo_view/issues/527) | [desktop application] Next/Previous image with keyboard | n/a | Added (verified) | desktop_input_test.dart: gallery arrow keys change page | `PhotoViewGallery(enableKeyboard: true)` (default). |
 | [#532](https://github.com/bluefireteam/photo_view/issues/532) | slowly load a big net img | not yet | Not done | - | Not investigated yet. |
@@ -94,7 +94,7 @@ Summary: Added (verified): 13, Fixed (verified): 3, Merged from upstream PR: 3, 
 | [#535](https://github.com/bluefireteam/photo_view/issues/535) | [BUG] Cannot zoom on desktop | no | Related change, not proven | desktop_input_test.dart (wheel and keyboard tests) | Desktop wheel/keyboard input works in widget tests. Not tried on a real desktop yet. |
 | [#538](https://github.com/bluefireteam/photo_view/issues/538) | [BUG] It only zooms into the center of the picture | yes | Fixed (verified) | gesture_repro_test.dart: REPRO #82/#394/#538 double tap zooms toward the tapped point | Same fix as #82. |
 | [#539](https://github.com/bluefireteam/photo_view/issues/539) | [BUG] 537 is not published on pub dev | not yet | Not done | - | Not investigated yet. |
-| [#540](https://github.com/bluefireteam/photo_view/issues/540) | [BUG] the scaleStateCycle only works when the image is in minScale and also when tapped on the bottom corners of the screen | not yet | Not done | - | Not investigated yet. |
+| [#540](https://github.com/bluefireteam/photo_view/issues/540) | [BUG] the scaleStateCycle only works when the image is in minScale and also when tapped on the bottom corners of the screen | no | How-to, see docs | issue_triage_test.dart: #516/#540 custom scaleStateCycle is honored from any state | Not reproduced: a custom cycle works from the initial state and from the zoomed state in the test. |
 | [#541](https://github.com/bluefireteam/photo_view/issues/541) | [BUG] Swiping through gallery doesn't work sometimes | not yet | Not done | - | Not investigated yet. |
 | [#544](https://github.com/bluefireteam/photo_view/issues/544) | hello, when I use custom child,the image size can not be set | not yet | Not done | - | Not investigated yet. |
 | [#545](https://github.com/bluefireteam/photo_view/issues/545) | Do you support displaying long images(支持超长图片展示吗) | n/a | Added (verified) | computed_scale_test.dart: initialScale: fitWidth | Long images: use `fitWidth`. |
