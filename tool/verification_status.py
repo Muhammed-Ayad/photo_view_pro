@@ -43,8 +43,8 @@ EXTRA = [
   'gesture_repro_test.dart: REPRO pinch zoom keeps the focal point fixed', 'Failed before: point moved 23 px. Now uses the local focal point. Related to #116 (panning out of sync while zooming), not proven to be the same bug.'),
  ('Wheel / keyboard zoom (PR #571 engine) pivots around the viewport centre even when basePosition is not centered', 'yes', 'fixed',
   'desktop_input_test.dart: wheel zoom keeps the cursor point fixed, basePosition topLeft / bottomRight', 'Failed before: point moved from (75, 75) to (57, 93). Engine now takes basePosition.'),
- ('PhotoViewComputedScale ignored the multiplier in ==, so `contained * 2 == contained`', 'yes', 'fixed',
+ ('PhotoViewComputedScale ignored the multiplier in ==, so `contained * 2 == contained`', 'by reading the code (test not run on the old code)', 'fixed',
   'computed_scale_test.dart: multiplier is part of equality', 'Boundary recalculation could be skipped when only the multiplier changed.'),
- ('Gallery page gap (PR #574) math used the page index; wrong with loop', 'n/a', 'fixed',
-  'gallery_loop_test.dart', 'Uses the virtual page index now.'),
+ ('Gallery page gap (PR #574) math used the page index; wrong with loop', 'n/a', 'mitigated',
+  'none', 'Switched to the virtual page index so it matches loop mode. No test for the gap yet, so not claimed as verified.'),
 ]
