@@ -68,6 +68,7 @@ STATUS = {
  541: ('no','open','gallery_mouse_swipe_test.dart: touch swipe through 3 pages','Not reproduced with touch: three pages swipe fine in a widget test. Intermittent real-device failures not tested.'),
  383: ('no','open','gallery_mouse_swipe_test.dart: touch swipe through 3 pages','Not reproduced, same test as #541.'),
  313: ('no','open','gallery_resize_test.dart','Not reproduced: the gallery keeps page 2 when the size changes from portrait to landscape. Real rotation on a device not tested.'),
+ 509: ('n/a','question','gallery_zoom_test.dart','Use `PhotoViewGalleryPageOptions.customChild`; pinch zoom works (tested).'),
 }
 
 # Problems found by us while testing (not open upstream issues).

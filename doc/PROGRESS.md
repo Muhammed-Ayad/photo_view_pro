@@ -51,3 +51,10 @@ Run all versions: `tool/local_matrix.sh <version|current>` (copies lib/test to /
 
 ## Update 10:30 PM
 - Fixed #346 (mouse swipe in gallery), #279 (gallery edge detection with non-centered basePosition). Example gif shrunk 10.6 MB to 2.4 MB (package archive now ~7 MB). 85 tests; matrix green on 4 SDKs.
+
+## Final state (Thu Nov 26, 11 PM)
+- 87 tests; analyze clean; matrix green on Flutter 3.10.6, 3.19.6, 3.27.4, current (last full 4-SDK run at 85 tests; 3 later commits only add tests/docs).
+- Fixed with failing test first: #519, #403, #279, #346 and earlier pinch drift, double-tap point, engine pivot, gallery pageGap crash.
+- Features with tests: double tap + drag zoom (#425 #434), resetOnRelease (#486), onLongPress, containedNoScaleUp, fitWidth/fitHeight, loop, wheelAction, keyboard, clipBehavior.
+- Not done: #422 over-drag/bounce, #381/#192/#525 (need device), most other open issues untriaged, CI never run on GitHub, no real-device/browser test.
+- Before publishing: decide announcement (doc/ANNOUNCEMENT_DRAFT.md), run `flutter pub publish --dry-run`, consider gallery-level resetOnRelease.

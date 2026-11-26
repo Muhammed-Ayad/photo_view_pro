@@ -5,7 +5,7 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 17, Fixed (verified): 7, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 65, How-to, see docs: 7
+Summary: Added (verified): 17, Fixed (verified): 7, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 64, How-to, see docs: 8
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
@@ -78,7 +78,7 @@ Summary: Added (verified): 17, Fixed (verified): 7, Merged from upstream PR: 3, 
 | [#492](https://github.com/bluefireteam/photo_view/issues/492) | How can I preload next image? | not yet | Not done | - | Not investigated yet. |
 | [#493](https://github.com/bluefireteam/photo_view/issues/493) | [BUG] Rotation of image not working in Web | not yet | Not done | - | Not investigated yet. |
 | [#507](https://github.com/bluefireteam/photo_view/issues/507) | Loading widget is not shown when the imageProvider changed[BUG] | not by us | Merged from upstream PR | image_wrapper_test.dart: shows the loading builder when the provider changes | Upstream PR #575 (tests come from that PR). |
-| [#509](https://github.com/bluefireteam/photo_view/issues/509) | PhotoViewGallery.builder uses customChild how to zoom pictures? | not yet | Not done | - | Not investigated yet. |
+| [#509](https://github.com/bluefireteam/photo_view/issues/509) | PhotoViewGallery.builder uses customChild how to zoom pictures? | n/a | How-to, see docs | gallery_zoom_test.dart | Use `PhotoViewGalleryPageOptions.customChild`; pinch zoom works (tested). |
 | [#510](https://github.com/bluefireteam/photo_view/issues/510) | [BUG] Disable Rotation failed in the Stack widget. | no | Not done | issue_triage2_test.dart: #510 | Not reproduced: with `enableRotation: false` a twisting pinch gave rotation 0.0 (viewer inside a Stack). Reporter may use a different setup. |
 | [#511](https://github.com/bluefireteam/photo_view/issues/511) | [BUG] Null check operator used on a null value | no | Related change, not proven | image_wrapper_test.dart: switching provider after an error does not crash | Same as #443. |
 | [#515](https://github.com/bluefireteam/photo_view/issues/515) | Is it possible to limit the movement of child widget upto the boundaries of PhotoView.customChild? | not yet | Not done | - | Not investigated yet. |
