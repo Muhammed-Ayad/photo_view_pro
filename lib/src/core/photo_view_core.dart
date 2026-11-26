@@ -55,6 +55,7 @@ class PhotoViewCore extends StatefulWidget {
     required this.disableGestures,
     required this.enablePanAlways,
     required this.enableDoubleTap,
+    required this.resetOnRelease,
     required this.wheelAction,
     required this.enableKeyboard,
     required this.strictScale,
@@ -84,6 +85,7 @@ class PhotoViewCore extends StatefulWidget {
     required this.disableGestures,
     required this.enablePanAlways,
     required this.enableDoubleTap,
+    required this.resetOnRelease,
     required this.wheelAction,
     required this.enableKeyboard,
     required this.strictScale,
@@ -118,6 +120,7 @@ class PhotoViewCore extends StatefulWidget {
   final bool disableGestures;
   final bool enablePanAlways;
   final bool enableDoubleTap;
+  final bool resetOnRelease;
   final PhotoViewWheelAction wheelAction;
   final bool enableKeyboard;
   final bool strictScale;
@@ -367,6 +370,11 @@ class PhotoViewCoreState extends State<PhotoViewCore>
         scale: minScale,
       );
       _animationEngine.animatePosition(_position, clampedPosition);
+      return;
+    }
+
+    if (widget.resetOnRelease) {
+      scaleStateController.scaleState = PhotoViewScaleState.initial;
       return;
     }
 

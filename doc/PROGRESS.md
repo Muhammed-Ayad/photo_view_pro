@@ -45,3 +45,6 @@ Run all versions: `tool/local_matrix.sh <version|current>` (copies lib/test to /
 - public_member_api_docs lint: ~218 hits, mostly internal src files. Document the exported API (photo_view.dart, photo_view_gallery.dart, controller classes) if time allows.
 - CI workflow not verified on GitHub (private repo, no Actions access with the deploy key).
 - Still open: #422 over-drag, more triage.
+
+## Update 9:20 PM
+- Added resetOnRelease (#486), triage #116, #525. 81 tests, matrix green on 4 SDKs.

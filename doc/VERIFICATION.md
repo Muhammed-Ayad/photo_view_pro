@@ -5,7 +5,7 @@ Every open issue of the original photo_view (snapshot in `tool/issues_snapshot.j
 Rules: an item is only marked **verified** when a test failed before the change and passes after it
 (or, for a new feature, a test exercises it). Anything else says so. Nothing is claimed as fixed without a test.
 
-Summary: Added (verified): 16, Fixed (verified): 5, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 68, How-to, see docs: 7
+Summary: Added (verified): 17, Fixed (verified): 5, Merged from upstream PR: 3, Related change, not proven: 5, Not done: 67, How-to, see docs: 7
 
 | Issue | Title | Reproduced | Status | Test | Note |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Summary: Added (verified): 16, Fixed (verified): 5, Merged from upstream PR: 3, 
 | [#90](https://github.com/bluefireteam/photo_view/issues/90) | Callbacks | n/a | Added (verified) | callbacks_and_coordinates_test.dart: onScaleStart and onScaleUpdate | Same as #559. |
 | [#99](https://github.com/bluefireteam/photo_view/issues/99) | Add position physics | not yet | Not done | - | Not investigated yet. |
 | [#101](https://github.com/bluefireteam/photo_view/issues/101) | Add scale physics | not yet | Not done | - | Not investigated yet. |
-| [#116](https://github.com/bluefireteam/photo_view/issues/116) | [BUG] while zooming in, panning is out fo sync | not yet | Not done | - | Not investigated yet. |
+| [#116](https://github.com/bluefireteam/photo_view/issues/116) | [BUG] while zooming in, panning is out fo sync | no | Not done | triage5_test.dart: never faster than fingers | Not reproduced: two-finger pan moved 34 of 50 px (touch slop), never more than the fingers. Real-device feel not tested. |
 | [#123](https://github.com/bluefireteam/photo_view/issues/123) | 360 Image View | not yet | Not done | - | Not investigated yet. |
 | [#140](https://github.com/bluefireteam/photo_view/issues/140) | Pixelated image (bad quality) when used with flutter_advanced_networkimage package | not yet | Not done | - | Not investigated yet. |
 | [#155](https://github.com/bluefireteam/photo_view/issues/155) | Tiles based images for hi res images | not yet | Not done | - | Not investigated yet. |
@@ -70,7 +70,7 @@ Summary: Added (verified): 16, Fixed (verified): 5, Merged from upstream PR: 3, 
 | [#480](https://github.com/bluefireteam/photo_view/issues/480) | web - mouse click hold drag swipe of image | no | Merged from upstream PR | none | Mouse drag panning comes from upstream PR #571 (desktop pointer handling). No test of ours yet. |
 | [#481](https://github.com/bluefireteam/photo_view/issues/481) | Zoom with mouse wheel | n/a | Added (verified) | desktop_input_test.dart: wheel zooms in by default; wheel zoom keeps the point under the cursor fixed | `wheelAction: PhotoViewWheelAction.zoom` (default). |
 | [#485](https://github.com/bluefireteam/photo_view/issues/485) | [BUG] Double tap to zoom reinit rotation | yes | How-to, see docs | issue_triage2_test.dart: #485 | Double tap resets rotation to 0. That is how the scale-state animation works. Not changed; tell us if you want to keep the rotation. |
-| [#486](https://github.com/bluefireteam/photo_view/issues/486) | [Feature] reset image size when fingers were released | not yet | Not done | - | Not investigated yet. |
+| [#486](https://github.com/bluefireteam/photo_view/issues/486) | [Feature] reset image size when fingers were released | yes | Added (verified) | reset_on_release_test.dart: resets when true, keeps zoom by default | New `resetOnRelease` on PhotoView (not on gallery page options yet). |
 | [#487](https://github.com/bluefireteam/photo_view/issues/487) | Strange swiping experience release build vs. debug build | not yet | Not done | - | Not investigated yet. |
 | [#488](https://github.com/bluefireteam/photo_view/issues/488) | [BUG] when CupertinoPageRoute pop | not yet | Not done | - | Not investigated yet. |
 | [#490](https://github.com/bluefireteam/photo_view/issues/490) | Can't use Image.file() | not yet | Not done | - | Not investigated yet. |

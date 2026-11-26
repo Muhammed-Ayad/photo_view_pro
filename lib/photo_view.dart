@@ -271,6 +271,7 @@ class PhotoView extends StatefulWidget {
     this.errorBuilder,
     this.enablePanAlways,
     this.enableDoubleTap,
+    this.resetOnRelease,
     this.clipBehavior = Clip.hardEdge,
     this.wheelAction,
     this.enableKeyboard,
@@ -314,6 +315,7 @@ class PhotoView extends StatefulWidget {
     this.disableGestures,
     this.enablePanAlways,
     this.enableDoubleTap,
+    this.resetOnRelease,
     this.clipBehavior = Clip.hardEdge,
     this.wheelAction,
     this.enableKeyboard,
@@ -438,6 +440,10 @@ class PhotoView extends StatefulWidget {
   /// recognizer is registered, so [onTapUp] fires immediately instead of after
   /// the double-tap window.
   final bool? enableDoubleTap;
+
+  /// When true, the viewer animates back to its initial scale and position
+  /// when the user lifts their fingers after zooming (#486). Defaults to false.
+  final bool? resetOnRelease;
 
   /// How zoomed content that goes past the viewer is clipped. Defaults to
   /// [Clip.hardEdge], so a zoomed image no longer paints over neighbouring
@@ -579,6 +585,7 @@ class _PhotoViewState extends State<PhotoView>
                 disableGestures: widget.disableGestures,
                 enablePanAlways: widget.enablePanAlways,
                 enableDoubleTap: widget.enableDoubleTap,
+                resetOnRelease: widget.resetOnRelease,
                 wheelAction: widget.wheelAction,
                 enableKeyboard: widget.enableKeyboard,
                 strictScale: widget.strictScale,
@@ -613,6 +620,7 @@ class _PhotoViewState extends State<PhotoView>
                 errorBuilder: widget.errorBuilder,
                 enablePanAlways: widget.enablePanAlways,
                 enableDoubleTap: widget.enableDoubleTap,
+                resetOnRelease: widget.resetOnRelease,
                 wheelAction: widget.wheelAction,
                 enableKeyboard: widget.enableKeyboard,
                 strictScale: widget.strictScale,

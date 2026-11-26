@@ -61,6 +61,8 @@ STATUS = {
  425: ('yes','feature','double_tap_drag_test.dart: zoom in/out, focal point fixed, single drag still pans, off with enableDoubleTap: false','Double tap then drag: down zooms in, up zooms out. Built on pointer events. Enabled together with enableDoubleTap. Test failed before the change.'),
  434: ('yes','feature','double_tap_drag_test.dart','Same feature as #425.'),
  525: ('no','open','none','Crash/lag at max zoom inside ColorFiltered is a GPU memory report. Not reproducible in a widget test. Needs a device.'),
+ 116: ('no','open','triage5_test.dart: never faster than fingers','Not reproduced: two-finger pan moved 34 of 50 px (touch slop), never more than the fingers. Real-device feel not tested.'),
+ 486: ('yes','feature','reset_on_release_test.dart: resets when true, keeps zoom by default','New `resetOnRelease` on PhotoView (not on gallery page options yet).'),
 }
 
 # Problems found by us while testing (not open upstream issues).
