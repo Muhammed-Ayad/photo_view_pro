@@ -58,3 +58,5 @@ Run all versions: `tool/local_matrix.sh <version|current>` (copies lib/test to /
 - Features with tests: double tap + drag zoom (#425 #434), resetOnRelease (#486), onLongPress, containedNoScaleUp, fitWidth/fitHeight, loop, wheelAction, keyboard, clipBehavior.
 - Triaged not reproduced: #395. Not done: #422 over-drag/bounce, #381/#192/#525 (need device), most other open issues untriaged, CI never run on GitHub, no real-device/browser test.
 - Before publishing: decide announcement (doc/ANNOUNCEMENT_DRAFT.md), run `flutter pub publish --dry-run`, consider gallery-level resetOnRelease.
+
+- #422 over-drag: deliberately not started. Needs a rubber-band clamp in onScaleUpdate, a bounce-back animation in onScaleEnd, an option plumbed through 5 files, and careful interaction with gallery paging. Do it as one focused task with tests for gallery paging at the edges.
