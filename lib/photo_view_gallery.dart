@@ -119,6 +119,7 @@ class PhotoViewGallery extends StatefulWidget {
     this.customSize,
     this.allowImplicitScrolling = false,
     this.pageSnapping = true,
+    this.loop = false,
   })  : itemCount = null,
         builder = null,
         super(key: key);
@@ -145,10 +146,20 @@ class PhotoViewGallery extends StatefulWidget {
     this.customSize,
     this.allowImplicitScrolling = false,
     this.pageSnapping = true,
+    this.loop = false,
   })  : pageOptions = null,
         assert(itemCount != null),
         assert(builder != null),
         super(key: key);
+
+  /// Whether the gallery wraps around: swiping past the last item shows the
+  /// first one and the other way round. Defaults to `false`.
+  ///
+  /// The gallery uses a large virtual page range, so a supplied
+  /// [pageController] reports virtual pages. [onPageChanged] always receives
+  /// the real index (`0 <= index < itemCount`). When no [pageController] is
+  /// given, the gallery starts on the first real item.
+  final bool loop;
 
   /// A list of options to describe the items in the gallery
   final List<PhotoViewGalleryPageOptions>? pageOptions;
@@ -212,8 +223,18 @@ class PhotoViewGallery extends StatefulWidget {
 }
 
 class _PhotoViewGalleryState extends State<PhotoViewGallery> {
-  late final PageController _controller =
-      widget.pageController ?? PageController();
+  static const int _loopRepeats = 10000;
+
+  late final PageController _controller = widget.pageController ??
+      PageController(
+        initialPage:
+            widget.loop && itemCount > 0 ? itemCount * (_loopRepeats ~/ 2) : 0,
+      );
+
+  int _realIndex(int index) => widget.loop ? index % itemCount : index;
+
+  void _onPageChanged(int index) =>
+      widget.onPageChanged?.call(_realIndex(index));
 
   void scaleStateChangedCallback(PhotoViewScaleState scaleState) {
     if (widget.scaleStateChangedCallback != null) {
@@ -240,8 +261,8 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
       child: PageView.builder(
         reverse: widget.reverse,
         controller: _controller,
-        onPageChanged: widget.onPageChanged,
-        itemCount: itemCount,
+        onPageChanged: widget.onPageChanged == null ? null : _onPageChanged,
+        itemCount: widget.loop ? itemCount * _loopRepeats : itemCount,
         itemBuilder: _buildItem,
         scrollDirection: widget.scrollDirection,
         physics: widget.scrollPhysics,
@@ -251,13 +272,14 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
     );
   }
 
-  Widget _buildItem(BuildContext context, int index) {
+  Widget _buildItem(BuildContext context, int virtualIndex) {
+    final index = _realIndex(virtualIndex);
     final pageOption = _buildPageOption(context, index);
     final isCustomChild = pageOption.child != null;
 
     final PhotoView photoView = isCustomChild
         ? PhotoView.customChild(
-            key: ObjectKey(index),
+            key: ObjectKey(virtualIndex),
             child: pageOption.child,
             childSize: pageOption.childSize,
             backgroundDecoration: widget.backgroundDecoration,
@@ -282,7 +304,7 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             disableGestures: pageOption.disableGestures,
           )
         : PhotoView(
-            key: ObjectKey(index),
+            key: ObjectKey(virtualIndex),
             imageProvider: pageOption.imageProvider,
             loadingBuilder: pageOption.loadingBuilder ?? widget.loadingBuilder,
             backgroundDecoration: widget.backgroundDecoration,
@@ -324,7 +346,7 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
           return child!;
         }
 
-        final delta = (page - index).clamp(-1.0, 1.0);
+        final delta = (page - virtualIndex).clamp(-1.0, 1.0);
         final shift = -delta * widget.pageGap;
 
         return Transform.translate(

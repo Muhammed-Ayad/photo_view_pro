@@ -122,7 +122,7 @@ class _ImageWrapperState extends State<ImageWrapper> {
           info.image.height.toDouble(),
         );
         _loading = false;
-        _imageInfo = _imageInfo;
+        _imageInfo = info;
 
         _loadingProgress = null;
         _lastException = null;
