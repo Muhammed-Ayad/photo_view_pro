@@ -45,6 +45,7 @@ class PhotoViewCore extends StatefulWidget {
     required this.filterQuality,
     required this.disableGestures,
     required this.enablePanAlways,
+    required this.enableDoubleTap,
     required this.strictScale,
   })  : customChild = null,
         super(key: key);
@@ -68,6 +69,7 @@ class PhotoViewCore extends StatefulWidget {
     required this.filterQuality,
     required this.disableGestures,
     required this.enablePanAlways,
+    required this.enableDoubleTap,
     required this.strictScale,
   })  : imageProvider = null,
         semanticLabel = null,
@@ -96,6 +98,7 @@ class PhotoViewCore extends StatefulWidget {
   final bool tightMode;
   final bool disableGestures;
   final bool enablePanAlways;
+  final bool enableDoubleTap;
   final bool strictScale;
 
   final FilterQuality filterQuality;
@@ -149,7 +152,7 @@ class PhotoViewCoreState extends State<PhotoViewCore>
     // Store the vector from the image's current position to the focal point.
     // This allows us to maintain the focal point relative to the image content during scaling.
     _normalizedPosition =
-        details.focalPoint - transformOrigin - controller.position;
+        details.localFocalPoint - transformOrigin - controller.position;
   }
 
   void onScaleUpdate(ScaleUpdateDetails details) {
@@ -162,7 +165,8 @@ class PhotoViewCoreState extends State<PhotoViewCore>
     final Offset delta = _normalizedPosition! * details.scale;
 
     // Calculate the new position so that the focal point remains fixed relative to the image.
-    final Offset newPosition = details.focalPoint - transformOrigin - delta;
+    final Offset newPosition =
+        details.localFocalPoint - transformOrigin - delta;
 
     if (widget.strictScale &&
         (newScale > widget.scaleBoundaries.maxScale ||
@@ -179,7 +183,8 @@ class PhotoViewCoreState extends State<PhotoViewCore>
           : clampPosition(position: newPosition),
       rotation:
           widget.enableRotation ? _rotationBefore! + details.rotation : null,
-      rotationFocusPoint: widget.enableRotation ? details.focalPoint : null,
+      rotationFocusPoint:
+          widget.enableRotation ? details.localFocalPoint : null,
     );
   }
 
@@ -226,6 +231,12 @@ class PhotoViewCoreState extends State<PhotoViewCore>
         clampPosition(position: _position + direction * 100.0),
       );
     }
+  }
+
+  Offset? _doubleTapLocal;
+
+  void onDoubleTapDown(TapDownDetails details) {
+    _doubleTapLocal = details.localPosition;
   }
 
   void onDoubleTap() {
@@ -288,11 +299,25 @@ class PhotoViewCoreState extends State<PhotoViewCore>
   }
 
   void animateOnScaleStateUpdate(double prevScale, double nextScale) {
+    Offset positionTo = Offset.zero;
+    final Offset? tap = _doubleTapLocal;
+    _doubleTapLocal = null;
+    if (tap != null && nextScale > prevScale && prevScale > 0) {
+      // Zoom toward the tapped point: keep the content under the finger fixed.
+      final Offset origin =
+          widget.basePosition.alongSize(widget.scaleBoundaries.outerSize);
+      final Offset rel = tap - origin;
+      final double ratio = nextScale / prevScale;
+      positionTo = clampPosition(
+        position: rel - (rel - controller.position) * ratio,
+        scale: nextScale,
+      );
+    }
     _animationEngine.animateStateChange(
       scaleFrom: prevScale,
       scaleTo: nextScale,
       positionFrom: controller.position,
-      positionTo: Offset.zero,
+      positionTo: positionTo,
       rotationFrom: controller.rotation,
       rotationTo: 0.0,
     );
@@ -373,7 +398,8 @@ class PhotoViewCoreState extends State<PhotoViewCore>
 
             child = PhotoViewGestureDetector(
               child: child,
-              onDoubleTap: nextScaleState,
+              onDoubleTap: widget.enableDoubleTap ? onDoubleTap : null,
+              onDoubleTapDown: onDoubleTapDown,
               onScaleStart: onScaleStart,
               onScaleUpdate: onScaleUpdate,
               onScaleEnd: onScaleEnd,

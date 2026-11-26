@@ -33,6 +33,7 @@ class ImageWrapper extends StatefulWidget {
     required this.disableGestures,
     required this.errorBuilder,
     required this.enablePanAlways,
+    required this.enableDoubleTap,
     required this.strictScale,
   }) : super(key: key);
 
@@ -61,6 +62,7 @@ class ImageWrapper extends StatefulWidget {
   final FilterQuality? filterQuality;
   final bool? disableGestures;
   final bool? enablePanAlways;
+  final bool? enableDoubleTap;
   final bool? strictScale;
 
   @override
@@ -215,6 +217,7 @@ class _ImageWrapperState extends State<ImageWrapper> {
       filterQuality: widget.filterQuality ?? FilterQuality.none,
       disableGestures: widget.disableGestures ?? false,
       enablePanAlways: widget.enablePanAlways ?? false,
+      enableDoubleTap: widget.enableDoubleTap ?? true,
     );
   }
 
@@ -265,6 +268,7 @@ class CustomChildWrapper extends StatelessWidget {
     required this.filterQuality,
     required this.disableGestures,
     required this.enablePanAlways,
+    required this.enableDoubleTap,
     required this.strictScale,
   }) : super(key: key);
 
@@ -293,6 +297,7 @@ class CustomChildWrapper extends StatelessWidget {
   final FilterQuality? filterQuality;
   final bool? disableGestures;
   final bool? enablePanAlways;
+  final bool? enableDoubleTap;
   final bool? strictScale;
 
   @override
@@ -324,6 +329,7 @@ class CustomChildWrapper extends StatelessWidget {
       filterQuality: filterQuality ?? FilterQuality.none,
       disableGestures: disableGestures ?? false,
       enablePanAlways: enablePanAlways ?? false,
+      enableDoubleTap: enableDoubleTap ?? true,
     );
   }
 }
