@@ -34,6 +34,8 @@ class ImageWrapper extends StatefulWidget {
     required this.errorBuilder,
     required this.enablePanAlways,
     required this.enableDoubleTap,
+    required this.wheelAction,
+    required this.enableKeyboard,
     required this.strictScale,
   }) : super(key: key);
 
@@ -63,6 +65,8 @@ class ImageWrapper extends StatefulWidget {
   final bool? disableGestures;
   final bool? enablePanAlways;
   final bool? enableDoubleTap;
+  final PhotoViewWheelAction? wheelAction;
+  final bool? enableKeyboard;
   final bool? strictScale;
 
   @override
@@ -216,6 +220,8 @@ class _ImageWrapperState extends State<ImageWrapper> {
       disableGestures: widget.disableGestures ?? false,
       enablePanAlways: widget.enablePanAlways ?? false,
       enableDoubleTap: widget.enableDoubleTap ?? true,
+      wheelAction: widget.wheelAction ?? PhotoViewWheelAction.zoom,
+      enableKeyboard: widget.enableKeyboard ?? true,
     );
   }
 
@@ -267,6 +273,8 @@ class CustomChildWrapper extends StatelessWidget {
     required this.disableGestures,
     required this.enablePanAlways,
     required this.enableDoubleTap,
+    required this.wheelAction,
+    required this.enableKeyboard,
     required this.strictScale,
   }) : super(key: key);
 
@@ -296,6 +304,8 @@ class CustomChildWrapper extends StatelessWidget {
   final bool? disableGestures;
   final bool? enablePanAlways;
   final bool? enableDoubleTap;
+  final PhotoViewWheelAction? wheelAction;
+  final bool? enableKeyboard;
   final bool? strictScale;
 
   @override
@@ -328,6 +338,8 @@ class CustomChildWrapper extends StatelessWidget {
       disableGestures: disableGestures ?? false,
       enablePanAlways: enablePanAlways ?? false,
       enableDoubleTap: enableDoubleTap ?? true,
+      wheelAction: wheelAction ?? PhotoViewWheelAction.zoom,
+      enableKeyboard: enableKeyboard ?? true,
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:photo_view_pro/photo_view.dart'
     show
@@ -15,6 +16,7 @@ import 'package:photo_view_pro/src/core/photo_view_gesture_detector.dart';
 import 'package:photo_view_pro/src/core/photo_view_hit_corners.dart';
 import 'package:photo_view_pro/src/core/photo_view_mouse_region.dart';
 import 'package:photo_view_pro/src/core/photo_view_scroll_handler.dart';
+import 'package:photo_view_pro/src/photo_view_wheel_action.dart';
 import 'package:photo_view_pro/src/utils/photo_view_utils.dart';
 
 const _defaultDecoration = const BoxDecoration(
@@ -46,6 +48,8 @@ class PhotoViewCore extends StatefulWidget {
     required this.disableGestures,
     required this.enablePanAlways,
     required this.enableDoubleTap,
+    required this.wheelAction,
+    required this.enableKeyboard,
     required this.strictScale,
   })  : customChild = null,
         super(key: key);
@@ -70,6 +74,8 @@ class PhotoViewCore extends StatefulWidget {
     required this.disableGestures,
     required this.enablePanAlways,
     required this.enableDoubleTap,
+    required this.wheelAction,
+    required this.enableKeyboard,
     required this.strictScale,
   })  : imageProvider = null,
         semanticLabel = null,
@@ -99,6 +105,8 @@ class PhotoViewCore extends StatefulWidget {
   final bool disableGestures;
   final bool enablePanAlways;
   final bool enableDoubleTap;
+  final PhotoViewWheelAction wheelAction;
+  final bool enableKeyboard;
   final bool strictScale;
 
   final FilterQuality filterQuality;
@@ -233,6 +241,53 @@ class PhotoViewCoreState extends State<PhotoViewCore>
     }
   }
 
+  final FocusNode _focusNode = FocusNode(debugLabel: 'PhotoView');
+
+  static const double _kKeyZoomFactor = 1.25;
+  static const double _kKeyPanStep = 100.0;
+
+  KeyEventResult _onKeyEvent(FocusNode node, KeyEvent event) {
+    if (event is KeyUpEvent) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.equal ||
+        key == LogicalKeyboardKey.add ||
+        key == LogicalKeyboardKey.numpadAdd) {
+      animateScaleBy(factor: _kKeyZoomFactor);
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.minus ||
+        key == LogicalKeyboardKey.numpadSubtract) {
+      animateScaleBy(factor: 1 / _kKeyZoomFactor);
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.digit0 || key == LogicalKeyboardKey.numpad0) {
+      scaleStateController.scaleState = PhotoViewScaleState.initial;
+      return KeyEventResult.handled;
+    }
+    // Arrow keys pan only while zoomed in. Otherwise they bubble up, so that
+    // a surrounding gallery can use them to change page.
+    final bool zoomed = scale > scaleBoundaries.initialScale + 0.001;
+    if (zoomed) {
+      Offset? delta;
+      if (key == LogicalKeyboardKey.arrowLeft) {
+        delta = const Offset(_kKeyPanStep, 0);
+      } else if (key == LogicalKeyboardKey.arrowRight) {
+        delta = const Offset(-_kKeyPanStep, 0);
+      } else if (key == LogicalKeyboardKey.arrowUp) {
+        delta = const Offset(0, _kKeyPanStep);
+      } else if (key == LogicalKeyboardKey.arrowDown) {
+        delta = const Offset(0, -_kKeyPanStep);
+      }
+      if (delta != null) {
+        animatePositionBy(delta: delta);
+        return KeyEventResult.handled;
+      }
+    }
+    return KeyEventResult.ignored;
+  }
+
   Offset? _doubleTapLocal;
 
   void onDoubleTapDown(TapDownDetails details) {
@@ -327,6 +382,7 @@ class PhotoViewCoreState extends State<PhotoViewCore>
   void dispose() {
     _attachedController?.detach();
     _animationEngine.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
@@ -414,6 +470,7 @@ class PhotoViewCoreState extends State<PhotoViewCore>
 
             child = PhotoViewScrollHandler(
               animationDelegate: this,
+              wheelAction: widget.wheelAction,
               child: child,
             );
 
@@ -426,6 +483,17 @@ class PhotoViewCoreState extends State<PhotoViewCore>
               viewportSize: scaleBoundaries.outerSize,
               child: child,
             );
+
+            if (widget.enableKeyboard) {
+              child = Focus(
+                focusNode: _focusNode,
+                onKeyEvent: _onKeyEvent,
+                child: Listener(
+                  onPointerDown: (_) => _focusNode.requestFocus(),
+                  child: child,
+                ),
+              );
+            }
 
             return child;
           } else {

@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:photo_view_pro/src/controller/photo_view_controller_delegate.dart';
+import 'package:photo_view_pro/src/photo_view_wheel_action.dart';
 import 'package:photo_view_pro/src/utils/pointer_event_extensions.dart';
 
 /// A wrapper widget responsible for handling desktop-style pointer events for [PhotoView].
@@ -32,7 +33,11 @@ class PhotoViewScrollHandler extends StatefulWidget {
     Key? key,
     required this.child,
     required this.animationDelegate,
+    this.wheelAction = PhotoViewWheelAction.zoom,
   }) : super(key: key);
+
+  /// What a plain mouse wheel does.
+  final PhotoViewWheelAction wheelAction;
 
   /// The widget subtree.
   final Widget child;
@@ -93,8 +98,13 @@ class _PhotoViewScrollHandlerState extends State<PhotoViewScrollHandler> {
     final ctrlPressed = keys.contains(LogicalKeyboardKey.controlLeft) ||
         keys.contains(LogicalKeyboardKey.controlRight);
 
-    // --- ZOOM (Ctrl + Scroll) ---
-    if (ctrlPressed) {
+    final bool shiftPressed = keys.contains(LogicalKeyboardKey.shiftLeft) ||
+        keys.contains(LogicalKeyboardKey.shiftRight);
+    final bool zoomByWheel =
+        widget.wheelAction == PhotoViewWheelAction.zoom && !shiftPressed;
+
+    // --- ZOOM (wheel in zoom mode, or Ctrl + Scroll) ---
+    if (ctrlPressed || zoomByWheel) {
       final double scrollDelta = event.scrollDelta.dy;
       if (scrollDelta == 0) {
         return;

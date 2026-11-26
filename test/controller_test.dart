@@ -1,8 +1,6 @@
-import 'dart:ui';
-
+import 'package:flutter_test/flutter_test.dart';
 import 'package:photo_view_pro/src/controller/photo_view_controller.dart';
 import 'package:photo_view_pro/src/controller/photo_view_controller_base.dart';
-import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   late PhotoViewController controller;

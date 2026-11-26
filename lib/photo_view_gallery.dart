@@ -1,5 +1,6 @@
 library photo_view_pro_gallery;
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:photo_view_pro/photo_view.dart'
     show
@@ -119,6 +120,7 @@ class PhotoViewGallery extends StatefulWidget {
     this.allowImplicitScrolling = false,
     this.pageSnapping = true,
     this.loop = false,
+    this.enableKeyboard = true,
   })  : itemCount = null,
         builder = null,
         super(key: key);
@@ -146,6 +148,7 @@ class PhotoViewGallery extends StatefulWidget {
     this.allowImplicitScrolling = false,
     this.pageSnapping = true,
     this.loop = false,
+    this.enableKeyboard = true,
   })  : pageOptions = null,
         assert(itemCount != null),
         assert(builder != null),
@@ -159,6 +162,11 @@ class PhotoViewGallery extends StatefulWidget {
   /// the real index (`0 <= index < itemCount`). When no [pageController] is
   /// given, the gallery starts on the first real item.
   final bool loop;
+
+  /// Whether the left and right arrow keys change page (up and down for a
+  /// vertical gallery) while the gallery has focus. When the current image is
+  /// zoomed in, the arrows pan it instead. Defaults to `true`.
+  final bool enableKeyboard;
 
   /// A list of options to describe the items in the gallery
   final List<PhotoViewGalleryPageOptions>? pageOptions;
@@ -230,6 +238,31 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             widget.loop && itemCount > 0 ? itemCount * (_loopRepeats ~/ 2) : 0,
       );
 
+  KeyEventResult _onKeyEvent(FocusNode node, KeyEvent event) {
+    if (event is KeyUpEvent || !_controller.hasClients) {
+      return KeyEventResult.ignored;
+    }
+    final bool horizontal = widget.scrollDirection == Axis.horizontal;
+    final key = event.logicalKey;
+    final bool next = horizontal
+        ? key == LogicalKeyboardKey.arrowRight
+        : key == LogicalKeyboardKey.arrowDown;
+    final bool previous = horizontal
+        ? key == LogicalKeyboardKey.arrowLeft
+        : key == LogicalKeyboardKey.arrowUp;
+    if (!next && !previous) {
+      return KeyEventResult.ignored;
+    }
+    final bool forward = widget.reverse ? previous : next;
+    const duration = Duration(milliseconds: 250);
+    if (forward) {
+      _controller.nextPage(duration: duration, curve: Curves.easeOut);
+    } else {
+      _controller.previousPage(duration: duration, curve: Curves.easeOut);
+    }
+    return KeyEventResult.handled;
+  }
+
   int _realIndex(int index) => widget.loop ? index % itemCount : index;
 
   void _onPageChanged(int index) =>
@@ -255,7 +288,7 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
   @override
   Widget build(BuildContext context) {
     // Enable corner hit test
-    return PhotoViewGestureDetectorScope(
+    final gallery = PhotoViewGestureDetectorScope(
       axis: widget.scrollDirection,
       child: PageView.builder(
         reverse: widget.reverse,
@@ -268,6 +301,14 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
         allowImplicitScrolling: widget.allowImplicitScrolling,
         pageSnapping: widget.pageSnapping,
       ),
+    );
+    if (!widget.enableKeyboard) {
+      return gallery;
+    }
+    return Focus(
+      autofocus: true,
+      onKeyEvent: _onKeyEvent,
+      child: gallery,
     );
   }
 

@@ -8,6 +8,7 @@ import 'package:photo_view_pro/src/controller/photo_view_scalestate_controller.d
 import 'package:photo_view_pro/src/core/photo_view_core.dart';
 import 'package:photo_view_pro/src/photo_view_computed_scale.dart';
 import 'package:photo_view_pro/src/photo_view_scale_state.dart';
+import 'package:photo_view_pro/src/photo_view_wheel_action.dart';
 import 'package:photo_view_pro/src/photo_view_wrappers.dart';
 import 'package:photo_view_pro/src/utils/photo_view_hero_attributes.dart';
 
@@ -19,6 +20,7 @@ export 'src/core/photo_view_gesture_detector.dart'
     show PhotoViewGestureDetectorScope;
 export 'src/photo_view_computed_scale.dart';
 export 'src/photo_view_scale_state.dart';
+export 'src/photo_view_wheel_action.dart';
 export 'src/utils/photo_view_hero_attributes.dart';
 
 /// A [StatefulWidget] that contains all the photo view rendering elements.
@@ -266,6 +268,8 @@ class PhotoView extends StatefulWidget {
     this.errorBuilder,
     this.enablePanAlways,
     this.enableDoubleTap,
+    this.wheelAction,
+    this.enableKeyboard,
     this.strictScale,
   })  : child = null,
         childSize = null,
@@ -303,6 +307,8 @@ class PhotoView extends StatefulWidget {
     this.disableGestures,
     this.enablePanAlways,
     this.enableDoubleTap,
+    this.wheelAction,
+    this.enableKeyboard,
     this.strictScale,
   })  : errorBuilder = null,
         imageProvider = null,
@@ -421,6 +427,14 @@ class PhotoView extends StatefulWidget {
   /// recognizer is registered, so [onTapUp] fires immediately instead of after
   /// the double-tap window.
   final bool? enableDoubleTap;
+
+  /// What the mouse wheel does. Defaults to [PhotoViewWheelAction.zoom].
+  final PhotoViewWheelAction? wheelAction;
+
+  /// Enables keyboard shortcuts while the viewer has focus (it takes focus
+  /// when clicked or tapped): `+` / `-` zoom, `0` resets, and the arrow keys
+  /// pan when the content is zoomed in. Defaults to `true`.
+  final bool? enableKeyboard;
 
   /// Enable strictScale will restrict user scale gesture to the maxScale and minScale values.
   final bool? strictScale;
@@ -546,6 +560,8 @@ class _PhotoViewState extends State<PhotoView>
                 disableGestures: widget.disableGestures,
                 enablePanAlways: widget.enablePanAlways,
                 enableDoubleTap: widget.enableDoubleTap,
+                wheelAction: widget.wheelAction,
+                enableKeyboard: widget.enableKeyboard,
                 strictScale: widget.strictScale,
               )
             : ImageWrapper(
@@ -575,6 +591,8 @@ class _PhotoViewState extends State<PhotoView>
                 errorBuilder: widget.errorBuilder,
                 enablePanAlways: widget.enablePanAlways,
                 enableDoubleTap: widget.enableDoubleTap,
+                wheelAction: widget.wheelAction,
+                enableKeyboard: widget.enableKeyboard,
                 strictScale: widget.strictScale,
               );
       },
