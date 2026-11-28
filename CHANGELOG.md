@@ -31,7 +31,7 @@ First stable release of `photo_view_pro`.
 
 Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credits.
 
-### Merged from upstream pull requests (original authors kept)
+### Incorporated into this fork from upstream pull requests (original authors kept)
 - #575 reset image state when the provider changes
 - #572 position calculation during simultaneous scale and pan
 - #571 mouse support (cursor, wheel, trackpad)
@@ -54,8 +54,8 @@ Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credit
 - `onLongPress`.
 - Fix: the gallery can be swiped with a mouse or trackpad (web and desktop) (#346).
 - Fix: with a non-centered `basePosition` the gallery paged instead of panning a zoomed image (#279).
-- `resetOnRelease`: animate back to the initial scale when the fingers are lifted (#486) (available on PhotoView and Gallery).
-- `strictScale`: restrict user scale gesture strictly between minScale and maxScale (available on PhotoView and Gallery).
+- `resetOnRelease`: animate back to the initial scale and position when the fingers are lifted (#486) (available on `PhotoView`, `PhotoViewGallery`, and `PhotoViewGalleryPageOptions`).
+- `strictScale`: restrict user scale gesture strictly between `minScale` and `maxScale` (available on `PhotoView`, `PhotoViewGallery`, and `PhotoViewGalleryPageOptions`).
 - Double tap then drag to zoom (down zooms in, up zooms out), active when `enableDoubleTap` is true (#425, #434).
 - `clipBehavior` (default `Clip.hardEdge`): zoomed content no longer paints over other widgets (#403). Use `Clip.none` for the old behaviour.
 - Fix: pan bounds ignored rotation, so rotated images could not be panned to their corners (#519).

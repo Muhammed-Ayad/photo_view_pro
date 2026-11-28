@@ -6,7 +6,7 @@ with touch, mouse wheel, trackpad and keyboard input.
 
 Maintained by [Mohamed Ayad](https://github.com/Muhammed-Ayad).
 Based on [`photo_view`](https://github.com/bluefireteam/photo_view) (MIT).
-See [Credits](#credits).
+See [Upstream contributions incorporated into this fork](#upstream-contributions-incorporated-into-this-fork).
 
 > Status: stable release (`1.0.0`).
 > Verification details are listed in [doc/VERIFICATION.md](doc/VERIFICATION.md).
@@ -114,7 +114,7 @@ PhotoView(
 | `onScaleStart`, `onScaleUpdate` | PhotoView, page options | none | scale gesture callbacks |
 | `PhotoViewComputedScale.fitWidth/fitHeight/original` | scales | n/a | more computed scales; `.resolve(viewport, child)` returns the number |
 | double tap + drag | PhotoView, gallery | on with `enableDoubleTap` | drag down zooms in, up zooms out |
-| `resetOnRelease` | PhotoView, Gallery | `false` | animate back to initial scale after a pinch |
+| `resetOnRelease` | PhotoView, Gallery, page options | `false` | animate back to initial scale and position after a pinch |
 | `onLongPress` | PhotoView, page options | none | long press with position and controller value |
 | `PhotoViewComputedScale.containedNoScaleUp` | scales | n/a | fit inside the viewport but never enlarge small content |
 | `controller.localToChild(point)` | controller | n/a | viewer point to child point |
@@ -149,14 +149,16 @@ is in [doc/VERIFICATION.md](doc/VERIFICATION.md). Anything not proven is marked 
 cd example && flutter run -d chrome
 ```
 
-## Credits
+## Upstream contributions incorporated into this fork
 
 photo_view_pro builds on the work of many people. Thank you.
 
 - **photo_view** by Renan C. Araújo and the Blue Fire team
   ([bluefireteam/photo_view](https://github.com/bluefireteam/photo_view), MIT).
-- Pull requests merged from the original repository, with their original
-  commits and authorship kept:
+- The following upstream pull requests from `bluefireteam/photo_view` were
+  incorporated into this fork with their original commits and authorship kept
+  (note: some of these pull requests remain open or unmerged in the upstream
+  repository):
   - [#575](https://github.com/bluefireteam/photo_view/pull/575) reset image state when the provider changes, by [@saimskywalker](https://github.com/saimskywalker) (with a commit by [@khhily](https://github.com/khhily))
   - [#572](https://github.com/bluefireteam/photo_view/pull/572) position calculation during simultaneous scale and pan, by [@quaaantumdev](https://github.com/quaaantumdev)
   - [#571](https://github.com/bluefireteam/photo_view/pull/571) improved mouse support, by [@quaaantumdev](https://github.com/quaaantumdev)
