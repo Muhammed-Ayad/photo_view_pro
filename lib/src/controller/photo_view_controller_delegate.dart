@@ -190,7 +190,7 @@ mixin PhotoViewControllerDelegate on State<PhotoViewCore> {
 
   /// Size of the child's bounding box on screen (unscaled), taking the
   /// current rotation into account.
-  Size get _rotatedChildSize {
+  Size get rotatedChildSize {
     final size = scaleBoundaries.childSize;
     final r = controller.rotation;
     if (r == 0.0) {
@@ -207,7 +207,7 @@ mixin PhotoViewControllerDelegate on State<PhotoViewCore> {
   CornersRange cornersX({double? scale}) {
     final double _scale = scale ?? this.scale;
 
-    final double computedWidth = _rotatedChildSize.width * _scale;
+    final double computedWidth = rotatedChildSize.width * _scale;
     final double screenWidth = scaleBoundaries.outerSize.width;
 
     final double positionX = basePosition.x;
@@ -221,7 +221,7 @@ mixin PhotoViewControllerDelegate on State<PhotoViewCore> {
   CornersRange cornersY({double? scale}) {
     final double _scale = scale ?? this.scale;
 
-    final double computedHeight = _rotatedChildSize.height * _scale;
+    final double computedHeight = rotatedChildSize.height * _scale;
     final double screenHeight = scaleBoundaries.outerSize.height;
 
     final double positionY = basePosition.y;
@@ -236,8 +236,8 @@ mixin PhotoViewControllerDelegate on State<PhotoViewCore> {
     final double _scale = scale ?? this.scale;
     final Offset _position = position ?? this.position;
 
-    final double computedWidth = _rotatedChildSize.width * _scale;
-    final double computedHeight = _rotatedChildSize.height * _scale;
+    final double computedWidth = rotatedChildSize.width * _scale;
+    final double computedHeight = rotatedChildSize.height * _scale;
 
     final double screenWidth = scaleBoundaries.outerSize.width;
     final double screenHeight = scaleBoundaries.outerSize.height;

@@ -35,7 +35,9 @@ class IgnorableChangeNotifier extends ChangeNotifier {
   }
 
   void removeIgnorableListener(listener) {
-    assert(_debugAssertNotDisposed());
+    if (_ignorableListeners == null) {
+      return;
+    }
     _ignorableListeners!.remove(listener);
   }
 

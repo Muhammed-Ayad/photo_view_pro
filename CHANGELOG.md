@@ -1,3 +1,18 @@
+## 1.0.0-dev.2
+
+### Fixed
+- `PhotoView`: Cancel and re-subscribe `scaleStateController` stream listener when swapping controllers in `didUpdateWidget`, and safely defer disposal of replaced internal controllers.
+- `PhotoViewGallery`: Properly dispose internally created `PageController`, handle `pageController` updates in `didUpdateWidget`, and guard `loop: true` when `itemCount == 0`.
+- `PhotoViewAnimationEngine`: Reuse physics `Ticker` instances instead of creating new ones on every wheel/pan sequence, guard null `controller.scale` during ticks, and clamp `animatePositionBy` using `basePosition` and `rotation`.
+- `HitCornersDetector`: Use `rotatedChildSize` instead of unrotated `childSize` so rotated images pan before paging in `PhotoViewGallery`.
+- `IgnorableChangeNotifier`: Guard `removeIgnorableListener` when called after `dispose()`.
+
+### Changed & Refactored
+- Extracted double-tap-and-drag pointer tracking from `PhotoViewCoreState` into `PhotoViewDoubleTapDragTracker` for cleaner separation of concerns.
+- Unified `onScaleEnd` boundary rebound animations through `animateStateChange` to prevent animation state clobbering.
+- Added 7 lifecycle and regression tests (103 tests passing).
+- Updated `README.md` for pub.dev installation (`^1.0.0-dev.2`) and current verification status.
+
 ## 1.0.0-dev.1 (unreleased)
 
 Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credits.

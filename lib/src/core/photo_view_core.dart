@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:photo_view_pro/photo_view.dart'
@@ -16,6 +15,7 @@ import 'package:photo_view_pro/src/controller/photo_view_controller_base.dart';
 import 'package:photo_view_pro/src/controller/photo_view_controller_delegate.dart';
 import 'package:photo_view_pro/src/controller/photo_view_scalestate_controller.dart';
 import 'package:photo_view_pro/src/core/photo_view_animation_engine.dart';
+import 'package:photo_view_pro/src/core/photo_view_double_tap_drag.dart';
 import 'package:photo_view_pro/src/core/photo_view_gesture_detector.dart';
 import 'package:photo_view_pro/src/core/photo_view_hit_corners.dart';
 import 'package:photo_view_pro/src/core/photo_view_mouse_region.dart';
@@ -172,119 +172,24 @@ class PhotoViewCoreState extends State<PhotoViewCore>
     _animationEngine.animatePositionBy(delta: delta);
   }
 
-  // Double tap and drag to zoom (#425, #434). Driven by raw pointer events so
-  // it never takes part in the gesture arena.
-  static const Duration _kDtdWindow = Duration(milliseconds: 300);
-  static const double _kDtdTapSlop = 40.0;
-  static const double _kDtdDragSlop = 8.0;
-  static const double _kDtdPixelsPerEFold = 120.0;
-  Duration? _dtdLastTapUpTime;
-  Offset? _dtdLastTapUpPos;
-  Duration? _dtdDownTime;
-  Offset? _dtdDownPos;
-  bool _dtdMoved = false;
-  bool _dtdCandidate = false;
-  bool _dtdActive = false;
-  bool _dtdSuppressFling = false;
-  double _dtdScaleBefore = 1.0;
-  Offset _dtdPositionBefore = Offset.zero;
-  int _dtdPointers = 0;
-
-  void _dtdPointerDown(PointerDownEvent e) {
-    _dtdPointers++;
-    _dtdSuppressFling = false;
-    if (_dtdPointers > 1) {
-      _dtdCandidate = false;
-      _dtdActive = false;
-      _dtdLastTapUpTime = null;
-      return;
-    }
-    _dtdDownTime = e.timeStamp;
-    _dtdDownPos = e.localPosition;
-    _dtdMoved = false;
-    final lastTime = _dtdLastTapUpTime;
-    final lastPos = _dtdLastTapUpPos;
-    _dtdCandidate = widget.enableDoubleTap &&
-        lastTime != null &&
-        lastPos != null &&
-        e.timeStamp - lastTime <= _kDtdWindow &&
-        (e.localPosition - lastPos).distance <= _kDtdTapSlop;
-    _dtdActive = false;
-    if (_dtdCandidate) {
-      _dtdScaleBefore = scale;
-      _dtdPositionBefore = controller.position;
-    }
-  }
-
-  void _dtdPointerMove(PointerMoveEvent e) {
-    final down = _dtdDownPos;
-    if (_dtdPointers != 1 || down == null) {
-      return;
-    }
-    if ((e.localPosition - down).distance > _kDtdTapSlop / 2) {
-      _dtdMoved = true;
-    }
-    if (!_dtdCandidate) {
-      return;
-    }
-    final double dy = e.localPosition.dy - down.dy;
-    if (!_dtdActive) {
-      if (dy.abs() < _kDtdDragSlop) {
-        return;
-      }
-      _dtdActive = true;
-      _dtdSuppressFling = true;
-      _animationEngine.stop();
-    }
-    final bounds = widget.scaleBoundaries;
-    final double newScale =
-        (_dtdScaleBefore * math.exp(dy / _kDtdPixelsPerEFold))
-            .clamp(bounds.minScale, bounds.maxScale);
-    final double ratio = newScale / _dtdScaleBefore;
-    final Offset origin =
-        widget.basePosition.alongSize(widget.scaleBoundaries.outerSize);
-    // Keep the point under the finger fixed.
-    final Offset newPosition =
-        down - origin - (down - origin - _dtdPositionBefore) * ratio;
-    updateScaleStateFromNewScale(newScale);
-    updateMultiple(
-      scale: newScale,
-      position: widget.enablePanAlways
-          ? newPosition
-          : clampPosition(position: newPosition, scale: newScale),
-    );
-  }
-
-  void _dtdPointerUp(PointerUpEvent e) {
-    _dtdPointers = math.max(0, _dtdPointers - 1);
-    if (_dtdPointers != 0) {
-      return;
-    }
-    if (_dtdActive) {
-      _dtdActive = false;
-      _dtdCandidate = false;
-      _dtdLastTapUpTime = null;
-      return;
-    }
-    final downTime = _dtdDownTime;
-    if (!_dtdMoved &&
-        !_dtdCandidate &&
-        downTime != null &&
-        e.timeStamp - downTime <= _kDtdWindow) {
-      _dtdLastTapUpTime = e.timeStamp;
-      _dtdLastTapUpPos = e.localPosition;
-    } else {
-      _dtdLastTapUpTime = null;
-    }
-    _dtdCandidate = false;
-  }
-
-  void _dtdPointerCancel(PointerCancelEvent e) {
-    _dtdPointers = math.max(0, _dtdPointers - 1);
-    _dtdActive = false;
-    _dtdCandidate = false;
-    _dtdLastTapUpTime = null;
-  }
+  late final PhotoViewDoubleTapDragTracker _dtdTracker =
+      PhotoViewDoubleTapDragTracker(
+    isEnabled: () => widget.enableDoubleTap,
+    readScale: () => scale,
+    readPosition: () => controller.position,
+    readBoundaries: () => widget.scaleBoundaries,
+    readBasePosition: () => widget.basePosition,
+    onDragActivated: () => _animationEngine.stop(),
+    onScaleUpdate: (newScale, newPosition) {
+      updateScaleStateFromNewScale(newScale);
+      updateMultiple(
+        scale: newScale,
+        position: widget.enablePanAlways
+            ? newPosition
+            : clampPosition(position: newPosition, scale: newScale),
+      );
+    },
+  );
 
   void onScaleStart(ScaleStartDetails details) {
     widget.onScaleStart?.call(context, details, controller.value);
@@ -304,7 +209,7 @@ class PhotoViewCoreState extends State<PhotoViewCore>
   }
 
   void onScaleUpdate(ScaleUpdateDetails details) {
-    if (_dtdActive) {
+    if (_dtdTracker.isActive) {
       return;
     }
     final double newScale = _scaleBefore! * details.scale;
@@ -352,24 +257,36 @@ class PhotoViewCoreState extends State<PhotoViewCore>
     //animate back to maxScale if gesture exceeded the maxScale specified
     if (_scale > maxScale) {
       final double scaleComebackRatio = maxScale / _scale;
-      _animationEngine.animateScale(_scale, maxScale);
       final Offset clampedPosition = clampPosition(
         position: _position * scaleComebackRatio,
         scale: maxScale,
       );
-      _animationEngine.animatePosition(_position, clampedPosition);
+      _animationEngine.animateStateChange(
+        scaleFrom: _scale,
+        scaleTo: maxScale,
+        positionFrom: _position,
+        positionTo: clampedPosition,
+        rotationFrom: controller.rotation,
+        rotationTo: controller.rotation,
+      );
       return;
     }
 
     //animate back to minScale if gesture fell smaller than the minScale specified
     if (_scale < minScale) {
       final double scaleComebackRatio = minScale / _scale;
-      _animationEngine.animateScale(_scale, minScale);
       final Offset clampedPosition = clampPosition(
         position: _position * scaleComebackRatio,
         scale: minScale,
       );
-      _animationEngine.animatePosition(_position, clampedPosition);
+      _animationEngine.animateStateChange(
+        scaleFrom: _scale,
+        scaleTo: minScale,
+        positionFrom: _position,
+        positionTo: clampedPosition,
+        rotationFrom: controller.rotation,
+        rotationTo: controller.rotation,
+      );
       return;
     }
 
@@ -378,7 +295,7 @@ class PhotoViewCoreState extends State<PhotoViewCore>
       return;
     }
 
-    if (_dtdSuppressFling) {
+    if (_dtdTracker.suppressFling) {
       return;
     }
 
@@ -476,6 +393,8 @@ class PhotoViewCoreState extends State<PhotoViewCore>
       vsync: this,
       onBoundaries: () => widget.scaleBoundaries,
       onBasePosition: () => widget.basePosition,
+      onClampPosition: (position, scale) =>
+          clampPosition(position: position, scale: scale),
       onScaleAnimationStatus: onAnimationStatus,
     );
 
@@ -663,10 +582,10 @@ class PhotoViewCoreState extends State<PhotoViewCore>
 
             return Listener(
               behavior: HitTestBehavior.translucent,
-              onPointerDown: _dtdPointerDown,
-              onPointerMove: _dtdPointerMove,
-              onPointerUp: _dtdPointerUp,
-              onPointerCancel: _dtdPointerCancel,
+              onPointerDown: _dtdTracker.handlePointerDown,
+              onPointerMove: _dtdTracker.handlePointerMove,
+              onPointerUp: _dtdTracker.handlePointerUp,
+              onPointerCancel: _dtdTracker.handlePointerCancel,
               child: child,
             );
           } else {

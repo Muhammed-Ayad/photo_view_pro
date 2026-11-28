@@ -261,11 +261,48 @@ class PhotoViewGallery extends StatefulWidget {
 class _PhotoViewGalleryState extends State<PhotoViewGallery> {
   static const int _loopRepeats = 10000;
 
-  late final PageController _controller = widget.pageController ??
-      PageController(
+  late bool _ownsPageController;
+  late PageController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _initPageController();
+  }
+
+  void _initPageController() {
+    if (widget.pageController == null) {
+      _ownsPageController = true;
+      _controller = PageController(
         initialPage:
             widget.loop && itemCount > 0 ? itemCount * (_loopRepeats ~/ 2) : 0,
       );
+    } else {
+      _ownsPageController = false;
+      _controller = widget.pageController!;
+    }
+  }
+
+  @override
+  void didUpdateWidget(PhotoViewGallery oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.pageController != oldWidget.pageController) {
+      if (_ownsPageController) {
+        final oldController = _controller;
+        WidgetsBinding.instance
+            .addPostFrameCallback((_) => oldController.dispose());
+      }
+      _initPageController();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_ownsPageController) {
+      _controller.dispose();
+    }
+    super.dispose();
+  }
 
   KeyEventResult _onKeyEvent(FocusNode node, KeyEvent event) {
     if (event is KeyUpEvent || !_controller.hasClients) {
@@ -292,7 +329,12 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
     return KeyEventResult.handled;
   }
 
-  int _realIndex(int index) => widget.loop ? index % itemCount : index;
+  int _realIndex(int index) {
+    if (itemCount == 0) {
+      return 0;
+    }
+    return widget.loop ? index % itemCount : index;
+  }
 
   void _onPageChanged(int index) =>
       widget.onPageChanged?.call(_realIndex(index));

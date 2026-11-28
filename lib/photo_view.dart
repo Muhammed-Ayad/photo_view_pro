@@ -1,5 +1,7 @@
 library photo_view_pro;
 
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import 'package:photo_view_pro/src/controller/photo_view_controller.dart';
@@ -486,6 +488,7 @@ class _PhotoViewState extends State<PhotoView>
   late PhotoViewControllerBase _controller;
   late bool _controlledScaleStateController;
   late PhotoViewScaleStateController _scaleStateController;
+  StreamSubscription<PhotoViewScaleState>? _scaleStateSubscription;
 
   @override
   void initState() {
@@ -507,35 +510,61 @@ class _PhotoViewState extends State<PhotoView>
       _scaleStateController = widget.scaleStateController!;
     }
 
-    _scaleStateController.outputScaleStateStream.listen(scaleStateListener);
+    _subscribeToScaleState();
+  }
+
+  void _subscribeToScaleState() {
+    _scaleStateSubscription?.cancel();
+    _scaleStateSubscription =
+        _scaleStateController.outputScaleStateStream.listen(scaleStateListener);
   }
 
   @override
   void didUpdateWidget(PhotoView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
     if (widget.controller == null) {
       if (!_controlledController) {
         _controlledController = true;
         _controller = PhotoViewController();
       }
     } else {
-      _controlledController = false;
+      if (_controlledController) {
+        final oldController = _controller;
+        WidgetsBinding.instance
+            .addPostFrameCallback((_) => oldController.dispose());
+        _controlledController = false;
+      }
       _controller = widget.controller!;
     }
 
+    final previousScaleStateController = _scaleStateController;
     if (widget.scaleStateController == null) {
       if (!_controlledScaleStateController) {
         _controlledScaleStateController = true;
         _scaleStateController = PhotoViewScaleStateController();
       }
     } else {
-      _controlledScaleStateController = false;
+      if (_controlledScaleStateController) {
+        _scaleStateSubscription?.cancel();
+        _scaleStateSubscription = null;
+        final oldScaleStateController = _scaleStateController;
+        WidgetsBinding.instance
+            .addPostFrameCallback((_) => oldScaleStateController.dispose());
+        _controlledScaleStateController = false;
+      }
       _scaleStateController = widget.scaleStateController!;
     }
-    super.didUpdateWidget(oldWidget);
+
+    if (_scaleStateController != previousScaleStateController) {
+      _subscribeToScaleState();
+    }
   }
 
   @override
   void dispose() {
+    _scaleStateSubscription?.cancel();
+    _scaleStateSubscription = null;
     if (_controlledController) {
       _controller.dispose();
     }

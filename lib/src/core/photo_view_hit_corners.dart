@@ -5,7 +5,7 @@ import 'package:photo_view_pro/src/controller/photo_view_controller_delegate.dar
 
 mixin HitCornersDetector on PhotoViewControllerDelegate {
   HitCorners _hitCornersX() {
-    final double childWidth = scaleBoundaries.childSize.width * scale;
+    final double childWidth = rotatedChildSize.width * scale;
     final double screenWidth = scaleBoundaries.outerSize.width;
     if (screenWidth >= childWidth) {
       return const HitCorners(true, true);
@@ -16,7 +16,7 @@ mixin HitCornersDetector on PhotoViewControllerDelegate {
   }
 
   HitCorners _hitCornersY() {
-    final double childHeight = scaleBoundaries.childSize.height * scale;
+    final double childHeight = rotatedChildSize.height * scale;
     final double screenHeight = scaleBoundaries.outerSize.height;
     if (screenHeight >= childHeight) {
       return const HitCorners(true, true);

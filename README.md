@@ -8,8 +8,8 @@ Maintained by [Mohamed Ayad](https://github.com/Muhammed-Ayad).
 Based on [`photo_view`](https://github.com/bluefireteam/photo_view) (MIT).
 See [Credits](#credits).
 
-> Status: pre-release (`1.0.0-dev`), private repository, not on pub.dev.
-> What is proven and what is not is listed in [doc/VERIFICATION.md](doc/VERIFICATION.md).
+> Status: pre-release (`1.0.0-dev.2`).
+> Verification details are listed in [doc/VERIFICATION.md](doc/VERIFICATION.md).
 
 ## Features
 
@@ -28,13 +28,11 @@ See [Credits](#credits).
 
 ## Install
 
-Not on pub.dev. Use the git repository:
+Add `photo_view_pro` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  photo_view_pro:
-    git:
-      url: https://github.com/Muhammed-Ayad/photo_view_pro.git
+  photo_view_pro: ^1.0.0-dev.2
 ```
 
 ```dart
@@ -137,8 +135,8 @@ flutter analyze
 
 `tool/local_matrix.sh <version>` runs analysis and tests against another Flutter
 SDK. CI (`.github/workflows/ci.yml`) runs Flutter 3.10.6, 3.19.6, 3.27.4 and
-stable on Linux, plus stable on Windows and macOS. Results so far (local run):
-88 tests pass on 3.10.6, 3.19.6, 3.27.4 and 3.50.1. (Currently 96 tests pass on stable).
+stable on Linux, plus stable on Windows and macOS. Currently 103 tests pass on
+Flutter stable.
 
 Rule for fixes: reproduce with a failing test first, then fix. Every issue and its status
 is in [doc/VERIFICATION.md](doc/VERIFICATION.md). Anything not proven is marked so.

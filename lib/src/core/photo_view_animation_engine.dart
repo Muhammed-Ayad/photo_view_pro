@@ -29,6 +29,7 @@ class PhotoViewAnimationEngine {
     required this.vsync,
     required this.onBoundaries,
     this.onBasePosition,
+    this.onClampPosition,
     required this.onScaleAnimationStatus,
   }) {
     // Initialize standard controller for time-based tweens
@@ -45,6 +46,9 @@ class PhotoViewAnimationEngine {
 
   /// The alignment the content is scaled around (`PhotoView.basePosition`).
   final ValueGetter<Alignment>? onBasePosition;
+
+  /// Optional clamping callback that accounts for alignment and rotation.
+  final Offset Function(Offset position, double scale)? onClampPosition;
 
   Offset _pivot(Size outerSize) =>
       (onBasePosition?.call() ?? Alignment.center).alongSize(outerSize);
@@ -142,6 +146,8 @@ class PhotoViewAnimationEngine {
     stop();
     _scaleAnimation =
         Tween<double>(begin: from, end: to).animate(_standardCtrl);
+    _positionAnimation = null;
+    _rotationAnimation = null;
     _standardCtrl
       ..value = 0.0
       ..fling(velocity: 0.4);
@@ -149,8 +155,10 @@ class PhotoViewAnimationEngine {
 
   void animatePosition(Offset from, Offset to) {
     stop();
+    _scaleAnimation = null;
     _positionAnimation =
         Tween<Offset>(begin: from, end: to).animate(_standardCtrl);
+    _rotationAnimation = null;
     _standardCtrl
       ..value = 0.0
       ..fling(velocity: 0.4);
@@ -158,6 +166,8 @@ class PhotoViewAnimationEngine {
 
   void animateRotation(double from, double to) {
     stop();
+    _scaleAnimation = null;
+    _positionAnimation = null;
     _rotationAnimation =
         Tween<double>(begin: from, end: to).animate(_standardCtrl);
     _standardCtrl
@@ -244,10 +254,11 @@ class PhotoViewAnimationEngine {
       return;
     }
 
-    // 5. Start Physics Loop
-    if (_zoomTicker == null || !_zoomTicker!.isActive) {
+    // 5. Start Physics Loop (reuse existing ticker to avoid leaking Tickers)
+    _zoomTicker ??= vsync.createTicker(_onZoomTick);
+    if (!_zoomTicker!.isActive) {
       _lastZoomFrameTime = null;
-      _zoomTicker = vsync.createTicker(_onZoomTick)..start();
+      _zoomTicker!.start();
     }
   }
 
@@ -263,7 +274,7 @@ class PhotoViewAnimationEngine {
         : (elapsed - _lastZoomFrameTime!).inMicroseconds / 1000000.0;
     _lastZoomFrameTime = elapsed;
 
-    final double currentScale = controller.scale!;
+    final double currentScale = controller.scale ?? onBoundaries().initialScale;
     final double diff = _zoomTarget! - currentScale;
 
     // Stop if close enough
@@ -328,17 +339,19 @@ class PhotoViewAnimationEngine {
     final boundaries = onBoundaries();
     final double currentScale = controller.scale ?? boundaries.initialScale;
 
-    _panTarget = _clampPosition(rawTarget, currentScale, boundaries);
+    _panTarget = onClampPosition?.call(rawTarget, currentScale) ??
+        _clampPosition(rawTarget, currentScale, boundaries);
 
     // Optimization: Don't run ticker if target is negligible
     if ((_panTarget! - controller.position).distance < 0.5) {
       return;
     }
 
-    // 5. Start Physics Loop
-    if (_panTicker == null || !_panTicker!.isActive) {
+    // 5. Start Physics Loop (reuse existing ticker to avoid leaking Tickers)
+    _panTicker ??= vsync.createTicker(_onPanTick);
+    if (!_panTicker!.isActive) {
       _lastPanFrameTime = null;
-      _panTicker = vsync.createTicker(_onPanTick)..start();
+      _panTicker!.start();
     }
   }
 
