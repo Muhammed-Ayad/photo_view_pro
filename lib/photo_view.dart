@@ -134,7 +134,7 @@ export 'src/utils/photo_view_hero_attributes.dart';
 /// )
 /// ```
 ///
-/// **Note: If you don't want to the zoomed image do not overlaps the size of the container, use [ClipRect](https://docs.flutter.io/flutter/widgets/ClipRect-class.html)**
+/// **Note:** By default, zoomed content is clipped to the viewer's boundaries ([clipBehavior] defaults to [Clip.hardEdge]). Set [clipBehavior] to [Clip.none] to allow content to overflow.
 ///
 /// ## Controllers
 ///
@@ -222,8 +222,8 @@ export 'src/utils/photo_view_hero_attributes.dart';
 ///               scaleStateController: scaleStateController,
 ///             );
 ///         ),
-///         FlatButton(
-///           child: Text("Go to original size"),
+///         TextButton(
+///           child: const Text("Go to original size"),
 ///           onPressed: goBack,
 ///         );
 ///       ],
@@ -434,9 +434,8 @@ class PhotoView extends StatefulWidget {
   /// Quality levels for image filters.
   final FilterQuality? filterQuality;
 
-  // Removes gesture detector if `true`.
-  // Useful when custom gesture detector is used in child widget.
-  /// Turns off every gesture, so the content can only be shown.
+  /// Turns off every gesture, so the content can only be viewed.
+  /// Useful when a custom gesture detector is used in the child widget.
   final bool? disableGestures;
 
   /// Enable pan the widget even if it's smaller than the hole parent widget.

@@ -128,6 +128,8 @@ class PhotoViewGallery extends StatefulWidget {
     this.enableKeyboard = true,
     this.enableDoubleTap = true,
     this.wheelAction = PhotoViewWheelAction.zoom,
+    this.resetOnRelease,
+    this.strictScale,
   })  : itemCount = null,
         builder = null,
         super(key: key);
@@ -158,6 +160,8 @@ class PhotoViewGallery extends StatefulWidget {
     this.enableKeyboard = true,
     this.enableDoubleTap = true,
     this.wheelAction = PhotoViewWheelAction.zoom,
+    this.resetOnRelease,
+    this.strictScale,
   })  : pageOptions = null,
         assert(itemCount != null),
         assert(builder != null),
@@ -182,6 +186,14 @@ class PhotoViewGallery extends StatefulWidget {
 
   /// Mirror to [PhotoView.wheelAction], applied to every page.
   final PhotoViewWheelAction wheelAction;
+
+  /// Mirror to [PhotoView.resetOnRelease], applied to every page unless overridden
+  /// by [PhotoViewGalleryPageOptions.resetOnRelease].
+  final bool? resetOnRelease;
+
+  /// Mirror to [PhotoView.strictScale], applied to every page unless overridden
+  /// by [PhotoViewGalleryPageOptions.strictScale].
+  final bool? strictScale;
 
   /// A list of options to describe the items in the gallery
   final List<PhotoViewGalleryPageOptions>? pageOptions;
@@ -389,6 +401,8 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             enableDoubleTap: widget.enableDoubleTap,
             wheelAction: widget.wheelAction,
             enableKeyboard: widget.enableKeyboard,
+            resetOnRelease: pageOption.resetOnRelease ?? widget.resetOnRelease,
+            strictScale: pageOption.strictScale ?? widget.strictScale,
           )
         : PhotoView(
             key: ObjectKey(virtualIndex),
@@ -422,6 +436,8 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             enableDoubleTap: widget.enableDoubleTap,
             wheelAction: widget.wheelAction,
             enableKeyboard: widget.enableKeyboard,
+            resetOnRelease: pageOption.resetOnRelease ?? widget.resetOnRelease,
+            strictScale: pageOption.strictScale ?? widget.strictScale,
             errorBuilder: pageOption.errorBuilder,
           );
 
@@ -443,7 +459,9 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
         final shift = -delta * widget.pageGap;
 
         return Transform.translate(
-          offset: Offset(shift, 0),
+          offset: widget.scrollDirection == Axis.horizontal
+              ? Offset(shift, 0)
+              : Offset(0, shift),
           child: child,
         );
       },
@@ -489,6 +507,8 @@ class PhotoViewGalleryPageOptions {
     this.disableGestures,
     this.loadingBuilder,
     this.errorBuilder,
+    this.resetOnRelease,
+    this.strictScale,
   })  : child = null,
         childSize = null,
         assert(imageProvider != null);
@@ -516,6 +536,8 @@ class PhotoViewGalleryPageOptions {
     this.tightMode,
     this.filterQuality,
     this.disableGestures,
+    this.resetOnRelease,
+    this.strictScale,
   })  : loadingBuilder = null,
         errorBuilder = null,
         imageProvider = null;
@@ -593,4 +615,10 @@ class PhotoViewGalleryPageOptions {
 
   /// Mirror to [PhotoView.errorBuilder]
   final ImageErrorWidgetBuilder? errorBuilder;
+
+  /// Mirror to [PhotoView.resetOnRelease]
+  final bool? resetOnRelease;
+
+  /// Mirror to [PhotoView.strictScale]
+  final bool? strictScale;
 }

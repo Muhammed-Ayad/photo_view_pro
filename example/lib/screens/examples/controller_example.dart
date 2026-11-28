@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:photo_view_pro/photo_view.dart';
 import 'package:photo_view_example/screens/common/app_bar.dart';
+import 'package:photo_view_pro/photo_view.dart';
 
 class ControllerExample extends StatefulWidget {
   @override

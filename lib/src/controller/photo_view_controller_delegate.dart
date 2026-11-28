@@ -56,6 +56,19 @@ mixin PhotoViewControllerDelegate on State<PhotoViewCore> {
     scaleStateController.addIgnorableListener(_blindScaleStateListener);
   }
 
+  void updateDelegate(PhotoViewCore oldWidget) {
+    if (widget.controller != oldWidget.controller) {
+      oldWidget.controller.removeIgnorableListener(_blindScaleListener);
+      widget.controller.addIgnorableListener(_blindScaleListener);
+    }
+    if (widget.scaleStateController != oldWidget.scaleStateController) {
+      oldWidget.scaleStateController
+          .removeIgnorableListener(_blindScaleStateListener);
+      widget.scaleStateController
+          .addIgnorableListener(_blindScaleStateListener);
+    }
+  }
+
   void _blindScaleStateListener() {
     if (!scaleStateController.hasChanged) {
       return;

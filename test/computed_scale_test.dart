@@ -42,6 +42,27 @@ void main() {
         PhotoViewComputedScale.contained * 2);
   });
 
+  test('chained operators preserve cumulative multiplier', () {
+    final s1 = PhotoViewComputedScale.contained * 2 * 3;
+    expect(s1.multiplier, 6.0);
+    expect(s1.resolve(viewport, tall), 6.0);
+
+    final s2 = (PhotoViewComputedScale.contained * 6) / 2;
+    expect(s2.multiplier, 3.0);
+    expect(s2.resolve(viewport, tall), 3.0);
+
+    final s3 = (PhotoViewComputedScale.contained / 2) / 2;
+    expect(s3.multiplier, 0.25);
+    expect(s3.resolve(viewport, tall), 0.25);
+
+    final s4 = (PhotoViewComputedScale.contained / 2) * 4;
+    expect(s4.multiplier, 2.0);
+    expect(s4.resolve(viewport, tall), 2.0);
+
+    expect(s4, PhotoViewComputedScale.contained * 2);
+    expect(s4.hashCode, (PhotoViewComputedScale.contained * 2).hashCode);
+  });
+
   testWidgets('default initial scale is contained', (tester) async {
     final c = PhotoViewController();
     await tester.pumpWidget(_app(c));

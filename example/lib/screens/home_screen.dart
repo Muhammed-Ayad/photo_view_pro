@@ -174,10 +174,8 @@ class HomeScreen extends StatelessWidget {
   Widget _buildItem(context,
       {required String text, required VoidCallback onPressed}) {
     return TextButton(
-      style: ButtonStyle(
-        padding: MaterialStateProperty.all(
-          const EdgeInsets.symmetric(vertical: 25.0, horizontal: 20.0),
-        ),
+      style: TextButton.styleFrom(
+        padding: const EdgeInsets.symmetric(vertical: 25.0, horizontal: 20.0),
       ),
       child: Text(
         text,

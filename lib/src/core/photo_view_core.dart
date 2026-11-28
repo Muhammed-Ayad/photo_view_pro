@@ -495,6 +495,8 @@ class PhotoViewCoreState extends State<PhotoViewCore>
   void didUpdateWidget(covariant PhotoViewCore oldWidget) {
     super.didUpdateWidget(oldWidget);
 
+    updateDelegate(oldWidget);
+
     final newAttachedController = widget.controller;
     if (newAttachedController != _attachedController) {
       _attachedController?.detach();

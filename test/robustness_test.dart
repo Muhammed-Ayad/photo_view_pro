@@ -57,17 +57,44 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('swapping the controller works', (tester) async {
+  testWidgets('swapping the controller works and keeps scaleState in sync',
+      (tester) async {
     final a = PhotoViewController();
     final b = PhotoViewController();
-    await tester.pumpWidget(_wrap(_view(c: a), w: 300, h: 300));
+    final sc = PhotoViewScaleStateController();
+    await tester.pumpWidget(_wrap(
+      PhotoView.customChild(
+        controller: a,
+        scaleStateController: sc,
+        childSize: const Size(100, 50),
+        child: const SizedBox(width: 100, height: 50),
+      ),
+      w: 300,
+      h: 300,
+    ));
     await tester.pump();
-    await tester.pumpWidget(_wrap(_view(c: b), w: 300, h: 300));
+    expect(sc.scaleState, PhotoViewScaleState.initial);
+
+    await tester.pumpWidget(_wrap(
+      PhotoView.customChild(
+        controller: b,
+        scaleStateController: sc,
+        childSize: const Size(100, 50),
+        child: const SizedBox(width: 100, height: 50),
+      ),
+      w: 300,
+      h: 300,
+    ));
     await tester.pump();
     expect(b.scale, 3.0);
     b.scale = 6.0;
     await tester.pump();
     expect(b.scale, 6.0);
+    expect(sc.scaleState, PhotoViewScaleState.zoomedIn);
+
+    a.scale = 1.0;
+    await tester.pump();
+    expect(sc.scaleState, PhotoViewScaleState.zoomedIn);
     expect(tester.takeException(), isNull);
   });
 }

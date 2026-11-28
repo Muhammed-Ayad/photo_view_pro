@@ -14,7 +14,9 @@ Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credit
 - Double tap zoomed to the center instead of the tapped point.
 - Wheel and keyboard zoom pivoted around the center when `basePosition` was not centered.
 - Gallery with `pageGap` threw a null check error on the first frame, and read `PageController.page` too early on older Flutter.
-- `PhotoViewComputedScale` equality ignored the multiplier.
+- Vertical gallery `pageGap` now translates along the Y-axis instead of X-axis.
+- `PhotoViewComputedScale` equality ignored the multiplier, and chained operators (`*` and `/`) now preserve cumulative multiplier.
+- Controller swap now properly rebinds scale and scale-state listeners in `PhotoViewControllerDelegate`.
 
 ### Added
 - `enableDoubleTap`, `wheelAction`, `enableKeyboard`, gallery `loop`.
@@ -23,7 +25,8 @@ Fork of photo_view 0.15.0 (plus unreleased upstream work). See README for credit
 - `onLongPress`.
 - Fix: the gallery can be swiped with a mouse or trackpad (web and desktop) (#346).
 - Fix: with a non-centered `basePosition` the gallery paged instead of panning a zoomed image (#279).
-- `resetOnRelease`: animate back to the initial scale when the fingers are lifted (#486).
+- `resetOnRelease`: animate back to the initial scale when the fingers are lifted (#486) (available on PhotoView and Gallery).
+- `strictScale`: restrict user scale gesture strictly between minScale and maxScale (available on PhotoView and Gallery).
 - Double tap then drag to zoom (down zooms in, up zooms out), active when `enableDoubleTap` is true (#425, #434).
 - `clipBehavior` (default `Clip.hardEdge`): zoomed content no longer paints over other widgets (#403). Use `Clip.none` for the old behaviour.
 - Fix: pan bounds ignored rotation, so rotated images could not be panned to their corners (#519).

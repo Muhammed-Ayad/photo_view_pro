@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:photo_view_pro/photo_view.dart';
-import 'package:photo_view_pro/photo_view_gallery.dart';
 import 'package:photo_view_example/screens/common/app_bar.dart';
 import 'package:photo_view_example/screens/examples/gallery/gallery_example_item.dart';
+import 'package:photo_view_pro/photo_view.dart';
+import 'package:photo_view_pro/photo_view_gallery.dart';
 
 class GalleryExample extends StatefulWidget {
   @override

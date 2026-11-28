@@ -170,6 +170,10 @@ class _PhotoViewMouseRegionState extends State<PhotoViewMouseRegion> {
   }
 
   bool _hitTestImage(Offset screenPoint) {
+    if (widget.controllerScale <= 0) {
+      return false;
+    }
+
     // Un-apply Pivot
     double dx = screenPoint.dx - _cachedPivot.dx;
     double dy = screenPoint.dy - _cachedPivot.dy;

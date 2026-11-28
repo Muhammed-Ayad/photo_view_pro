@@ -74,12 +74,13 @@ class PhotoViewComputedScale {
 
   /// Returns this scale with its multiplier multiplied by [multiplier].
   PhotoViewComputedScale operator *(double multiplier) {
-    return PhotoViewComputedScale._internal(_value, multiplier);
+    return PhotoViewComputedScale._internal(
+        _value, this.multiplier * multiplier);
   }
 
   /// Returns this scale with its multiplier divided by [divider].
   PhotoViewComputedScale operator /(double divider) {
-    return PhotoViewComputedScale._internal(_value, 1 / divider);
+    return PhotoViewComputedScale._internal(_value, multiplier / divider);
   }
 
   @override
