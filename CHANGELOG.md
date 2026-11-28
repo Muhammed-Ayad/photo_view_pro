@@ -1,3 +1,11 @@
+## 1.0.1
+
+Documentation improvements only; no changes to package functionality or public API.
+
+### Documentation
+- Clarified `resetOnRelease` and `strictScale` availability across `PhotoView`, `PhotoViewGallery`, and `PhotoViewGalleryPageOptions` in `README.md` and `CHANGELOG.md`.
+- Renamed the `Credits` section in `README.md` to `Upstream contributions incorporated into this fork`, clarifying that some referenced upstream pull requests remain open or unmerged in `bluefireteam/photo_view`.
+
 ## 1.0.0
 
 First stable release of `photo_view_pro`.

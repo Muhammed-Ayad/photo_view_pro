@@ -8,7 +8,7 @@ Maintained by [Mohamed Ayad](https://github.com/Muhammed-Ayad).
 Based on [`photo_view`](https://github.com/bluefireteam/photo_view) (MIT).
 See [Upstream contributions incorporated into this fork](#upstream-contributions-incorporated-into-this-fork).
 
-> Status: stable release (`1.0.0`).
+> Status: stable release (`1.0.1`).
 > Verification details are listed in [doc/VERIFICATION.md](doc/VERIFICATION.md).
 
 ## Features
