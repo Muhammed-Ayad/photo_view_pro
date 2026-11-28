@@ -25,7 +25,7 @@ import 'package:photo_view_pro/src/utils/photo_view_hero_attributes.dart';
 /// A type definition for a [Function] that receives a index after a page change in [PhotoViewGallery]
 typedef PhotoViewGalleryPageChangedCallback = void Function(int index);
 
-/// A type definition for a [Function] that defines a page in [PhotoViewGallery.build]
+/// A type definition for a [Function] that defines a page in [PhotoViewGallery.builder]
 typedef PhotoViewGalleryBuilder = PhotoViewGalleryPageOptions Function(
     BuildContext context, int index);
 

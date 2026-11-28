@@ -6,11 +6,11 @@ import 'package:photo_view_pro/src/controller/photo_view_controller_delegate.dar
 /// The interface in which controllers will be implemented.
 ///
 /// It concerns storing the state ([PhotoViewControllerValue]) and streaming its updates.
-/// [PhotoViewImageWrapper] will respond to user gestures setting thew fields in the instance of a controller.
+/// [PhotoView] will respond to user gestures setting thew fields in the instance of a controller.
 ///
 /// Any instance of a controller must be disposed after unmount. So if you instantiate a [PhotoViewController] or your custom implementation, do not forget to dispose it when not using it anymore.
 ///
-/// The controller exposes value fields like [scale] or [rotationFocus]. Usually those fields will be only getters and setters serving as hooks to the internal [PhotoViewControllerValue].
+/// The controller exposes value fields like [scale] or [rotationFocusPoint]. Usually those fields will be only getters and setters serving as hooks to the internal [PhotoViewControllerValue].
 ///
 /// The default implementation used by [PhotoView] is [PhotoViewController].
 ///
@@ -73,7 +73,7 @@ abstract class PhotoViewControllerBase<T extends PhotoViewControllerValue> {
   });
 
   /// Attaches an animation delegate to this controller.
-  /// This is used internally by [PhotoViewCore] to enable physics-based animations.
+  /// This is used internally to enable physics-based animations.
   void attach(PhotoViewAnimationDelegate delegate);
 
   /// Detaches the animation delegate.

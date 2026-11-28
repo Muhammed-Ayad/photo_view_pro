@@ -1,3 +1,17 @@
+## 1.0.0
+
+First stable release of `photo_view_pro`.
+
+### Fixed
+- `PhotoViewAnimationEngine` & `PhotoViewCore`: Properly update the animation engine's active controller reference via `updateController()` in `didUpdateWidget` and safely stop active animations/tickers, preventing disposed-controller access errors during internal/external controller replacement.
+
+### Added
+- Added 9 lifecycle regression tests covering internal/external controller swaps, mid-animation replacement, post-replacement animations, and teardown (112 tests passing).
+
+### Documentation & Quality
+- Resolved all Dart documentation reference warnings across public API docs (`dart doc` zero warnings).
+- Improved `pubspec.yaml` metadata description and tightened static analysis types/style (`VoidCallback` listener typing, flow-control braces).
+
 ## 1.0.0-dev.2
 
 ### Fixed

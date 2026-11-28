@@ -25,20 +25,36 @@ import 'package:photo_view_pro/src/utils/photo_view_utils.dart';
 ///    scrolling and zooming. Driven by [Ticker] and exponential decay math.
 class PhotoViewAnimationEngine {
   PhotoViewAnimationEngine({
-    required this.controller,
+    required PhotoViewControllerBase controller,
     required this.vsync,
     required this.onBoundaries,
     this.onBasePosition,
     this.onClampPosition,
     required this.onScaleAnimationStatus,
-  }) {
+  }) : _controller = controller {
     // Initialize standard controller for time-based tweens
     _standardCtrl = AnimationController(vsync: vsync)
       ..addListener(_onStandardAnimationTick)
       ..addStatusListener(_onStandardAnimationStatus);
   }
 
-  final PhotoViewControllerBase controller;
+  PhotoViewControllerBase _controller;
+  PhotoViewControllerBase get controller => _controller;
+
+  /// Updates the active controller used by animations and physics tickers.
+  ///
+  /// Safely stops any ongoing animations to prevent writes to the previous controller.
+  void updateController(PhotoViewControllerBase newController) {
+    if (identical(_controller, newController)) {
+      return;
+    }
+    stop();
+    _scaleAnimation = null;
+    _positionAnimation = null;
+    _rotationAnimation = null;
+    _controller = newController;
+  }
+
   final TickerProvider vsync;
 
   /// Provider for the current layout boundaries (Viewport & Child Size).
@@ -94,6 +110,7 @@ class PhotoViewAnimationEngine {
   Offset? _lastFocalPoint;
 
   void dispose() {
+    stop();
     _standardCtrl.dispose();
     _panTicker?.dispose();
     _zoomTicker?.dispose();
@@ -107,9 +124,12 @@ class PhotoViewAnimationEngine {
 
     _panTicker?.stop();
     _panTarget = null;
+    _lastPanFrameTime = null;
 
     _zoomTicker?.stop();
     _zoomTarget = null;
+    _lastZoomFrameTime = null;
+    _lastFocalPoint = null;
   }
 
   // ==========================================================================

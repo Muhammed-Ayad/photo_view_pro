@@ -1,6 +1,6 @@
 name: photo_view_pro
-description: A zoomable, pannable and rotatable image and widget viewer for Flutter with gallery (loop), mouse wheel, trackpad, keyboard, double-tap-to-point zoom and desktop/web support. Maintained fork of photo_view.
-version: 1.0.0-dev.2
+description: A Flutter image viewer with interactive zoom, pan, rotation, and gallery support.
+version: 1.0.0
 homepage: https://github.com/Muhammed-Ayad/photo_view_pro
 repository: https://github.com/Muhammed-Ayad/photo_view_pro
 issue_tracker: https://github.com/Muhammed-Ayad/photo_view_pro/issues

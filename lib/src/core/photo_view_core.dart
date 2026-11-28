@@ -418,6 +418,7 @@ class PhotoViewCoreState extends State<PhotoViewCore>
 
     final newAttachedController = widget.controller;
     if (newAttachedController != _attachedController) {
+      _animationEngine.updateController(newAttachedController);
       _attachedController?.detach();
       newAttachedController.attach(this);
       _attachedController = newAttachedController;
